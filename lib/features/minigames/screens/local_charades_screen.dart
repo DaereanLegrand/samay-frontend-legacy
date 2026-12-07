@@ -46,7 +46,7 @@ import 'package:sensors_plus/sensors_plus.dart';
 class LocalCharadesScreen extends ConsumerStatefulWidget {
   const LocalCharadesScreen({super.key, required this.gameType});
 
-  /// The game this screen plays (always [MinigameType.charades]; carried so the
+  /// The game this screen plays (always [MinigameType.charadas]; carried so the
   /// route table and the lobby stay game-generic).
   final MinigameType gameType;
 
@@ -244,7 +244,7 @@ class _LocalCharadesScreenState extends ConsumerState<LocalCharadesScreen> {
     if (_scores.isEmpty) return;
     final summary = LocalMatchSummary(
       id: 'charades-${DateTime.now().microsecondsSinceEpoch}',
-      gameType: MinigameType.charades,
+      gameType: MinigameType.charadas,
       playerNames: [for (final p in _players) p.name],
       scores: {
         for (final p in _players) p.name: _scores[p.id] ?? 0,

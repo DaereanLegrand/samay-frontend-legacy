@@ -385,8 +385,8 @@ class _LocalLobbyScreenState extends ConsumerState<LocalLobbyScreen> {
   /// Where this game's local play screen lives: charadas and botella have
   /// their own turn shapes, the prompt games share one surface.
   static String _playRoute(MinigameType gameType) => switch (gameType) {
-    MinigameType.charades => RoutePaths.localCharades(gameType.value),
-    MinigameType.drunkBottle => RoutePaths.localBottle(gameType.value),
+    MinigameType.charadas => RoutePaths.localCharades(gameType.value),
+    MinigameType.compass => RoutePaths.localBottle(gameType.value),
     _ => RoutePaths.localMatch(gameType.value),
   };
 
@@ -648,7 +648,7 @@ class _GameKnobs extends ConsumerWidget {
     final roster = ref.watch(localRosterProvider(gameType));
     final notifier = ref.read(localRosterProvider(gameType).notifier);
 
-    if (gameType == MinigameType.charades) {
+    if (gameType == MinigameType.charadas) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

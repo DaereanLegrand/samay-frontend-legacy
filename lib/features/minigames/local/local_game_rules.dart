@@ -62,7 +62,7 @@ class TwoLiesRoundShape extends LocalRoundShape {
     required super.subjectId,
     this.statementCount = 3,
     this.truthCount = 1,
-  }) : super(gameType: MinigameType.twoLiesOneTruth);
+  }) : super(gameType: MinigameType.twoTruths);
 
   final int statementCount;
   final int truthCount;
@@ -81,7 +81,7 @@ class DrunkBottleRoundShape extends LocalRoundShape {
     required this.spinnerId,
     required this.targetId,
     required this.angle,
-  }) : super(gameType: MinigameType.drunkBottle);
+  }) : super(gameType: MinigameType.compass);
 
   /// Who spun the bottle (the round's judge).
   final String spinnerId;
@@ -103,7 +103,7 @@ class CharadesRoundShape extends LocalRoundShape {
     required this.actorId,
     required this.word,
     required this.seconds,
-  }) : super(gameType: MinigameType.charades);
+  }) : super(gameType: MinigameType.charadas);
 
   /// The player holding the phone (the round's subject).
   final String actorId;
@@ -163,13 +163,13 @@ LocalRoundShape localRoundShapeFor({
         promptType: promptType,
         prompt: prompt,
       );
-    case MinigameType.twoLiesOneTruth:
+    case MinigameType.twoTruths:
       return TwoLiesRoundShape(
         round: round,
         judgeId: judge.id,
         subjectId: subject.id,
       );
-    case MinigameType.drunkBottle:
+    case MinigameType.compass:
       final seats = [
         for (final p in players)
           if (p.id != judge.id) p,
@@ -183,7 +183,7 @@ LocalRoundShape localRoundShapeFor({
         targetId: target?.id ?? judge.id,
         angle: rng.nextDouble() * 360,
       );
-    case MinigameType.charades:
+    case MinigameType.charadas:
       final words = [
         for (final p in pack.promptsOfType('word'))
           if (!excludeIds.contains(p.id) && p.body.trim().isNotEmpty) p.body,

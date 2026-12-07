@@ -43,7 +43,7 @@ class CharadesScreen extends ConsumerWidget {
     final roster =
         ref.watch(minigameParticipantsProvider(sessionId)).valueOrNull ??
         const <MinigameParticipant>[];
-    final nameLower = minigameGameNameLower(l10n, MinigameType.charades.value);
+    final nameLower = minigameGameNameLower(l10n, MinigameType.charadas.value);
 
     final title = state.when(
       loading: () => minigameStatusTitle(
@@ -90,7 +90,7 @@ class CharadesScreen extends ConsumerWidget {
         body: VHeaderBar(
           titleWidget: title,
           title: title == null ? nameLower : null,
-          actions: const [MinigameHowToButton(type: MinigameType.charades)],
+          actions: const [MinigameHowToButton(type: MinigameType.charadas)],
           child: state.when(
             loading: () => const VLoadingView(),
             error: (e, _) => Center(child: Text(e.toAppError().message)),

@@ -304,9 +304,9 @@ class PromptPackContent {
 MinigameType? _minigameTypeFor(String wire) {
   return switch (wire) {
     'truth_dare' => MinigameType.truthDare,
-    'drunk_bottle' => MinigameType.drunkBottle,
-    'two_lies_one_truth' => MinigameType.twoLiesOneTruth,
-    'charades' => MinigameType.charades,
+    'compass' => MinigameType.compass,
+    'two_truths' => MinigameType.twoTruths,
+    'charadas' => MinigameType.charadas,
     _ => null,
   };
 }

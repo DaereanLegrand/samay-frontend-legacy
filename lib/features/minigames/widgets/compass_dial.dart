@@ -20,7 +20,7 @@ class CompassSeat {
 /// device from the same server-provided [angle].
 ///
 /// Angles are degrees clockwise from 12 o'clock, matching the server's
-/// `bottle_angle` so the wedge that contains the needle is the announced seat.
+/// `compass_angle` so the wedge that contains the needle is the announced seat.
 class CompassDial extends StatelessWidget {
   const CompassDial({
     super.key,

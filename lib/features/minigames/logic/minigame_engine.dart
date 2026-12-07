@@ -3,7 +3,7 @@
 /// The DB owns randomness (server-random subject/prompt draws) and the prompt
 /// bank; this pure-Dart layer owns the game-agnostic turn skeleton parsing,
 /// the round-robin judge rotation and the completed-round records — the
-/// shared shape every game (poke_chain, questions, truth_dare, drunk_bottle,
+/// shared shape every game (poke_chain, questions, truth_dare, compass,
 /// challenge) builds its rounds on.
 ///
 /// A game state row from `get_minigame_game_state` / `init_*` / `advance_*`
@@ -238,9 +238,9 @@ enum ReactionKind {
   /// Statement picks used by "2 mentiras, 1 verdad": the voter taps which of
   /// the subject's three statements they believe. The integer after `vote_` is
   /// the statement's position, so the wire stays stable across locales.
-  voteOne('vote_0'),
-  voteTwo('vote_1'),
-  voteThree('vote_2');
+  voteOne('pick_0'),
+  voteTwo('pick_1'),
+  voteThree('pick_2');
 
   const ReactionKind(this.wire);
 
@@ -279,9 +279,9 @@ ReactionKind? reactionKindFromWire(String? value) {
     'demon' => ReactionKind.demon,
     'heart' => ReactionKind.heart,
     'pasar' => ReactionKind.pass,
-    'vote_0' => ReactionKind.voteOne,
-    'vote_1' => ReactionKind.voteTwo,
-    'vote_2' => ReactionKind.voteThree,
+    'pick_0' => ReactionKind.voteOne,
+    'pick_1' => ReactionKind.voteTwo,
+    'pick_2' => ReactionKind.voteThree,
     _ => null,
   };
 }
@@ -711,40 +711,40 @@ class GameTurnSkeleton {
               Map<String, dynamic>.from(json['reactions_event'] as Map),
             )
           : null,
-      compassSpinning: json['bottle_spinning'] == true,
-      compassChosenId: json['bottle_selected_id'] as String?,
-      compassSeq: _asInt(json['bottle_seq']),
-      compassSeats: json['bottle_seats'] is List
+      compassSpinning: json['compass_spinning'] == true,
+      compassChosenId: json['compass_chosen_id'] as String?,
+      compassSeq: _asInt(json['compass_seq']),
+      compassSeats: json['compass_seats'] is List
           ? [
-              for (final s in json['bottle_seats'] as List)
+              for (final s in json['compass_seats'] as List)
                 if (s is String && s.isNotEmpty) s,
             ]
           : const [],
-      compassAngle: json['bottle_angle'] is num
-          ? (json['bottle_angle'] as num).toDouble()
+      compassAngle: json['compass_angle'] is num
+          ? (json['compass_angle'] as num).toDouble()
           : null,
-      compassDare: json['bottle_dare'] as String?,
-      compassDareTier: json['bottle_dare_category'] as String?,
-      compassThrownBy: json['bottle_spun_by'] as String?,
-      charadesStage: json['charades_phase'] as String?,
-      charadesHolderId: json['charades_turn_id'] as String?,
-      charadesWord: json['charades_word'] as String?,
-      charadesDeck: json['charades_category'] as String?,
+      compassDare: json['compass_prompt'] as String?,
+      compassDareTier: json['compass_tier'] as String?,
+      compassThrownBy: json['compass_thrown_by'] as String?,
+      charadesStage: json['charadas_stage'] as String?,
+      charadesHolderId: json['charadas_holder_id'] as String?,
+      charadesWord: json['charadas_word'] as String?,
+      charadesDeck: json['charadas_deck'] as String?,
       charadesDeadline: DateTime.tryParse(
-        json['charades_ends_at'] as String? ?? '',
+        json['charadas_deadline'] as String? ?? '',
       ),
-      charadesSeconds: _asInt(json['charades_seconds']) > 0
-          ? _asInt(json['charades_seconds'])
+      charadesSeconds: _asInt(json['charadas_seconds']) > 0
+          ? _asInt(json['charadas_seconds'])
           : 60,
-      charadesHits: _asInt(json['charades_hits']),
-      charadesMisses: _asInt(json['charades_misses']),
-      charadesScores: _parseRoundMap(json['charades_scores']),
-      charadesLog: _parseCharadesLog(json['charades_log']),
-      charadesSeq: _asInt(json['charades_seq']),
+      charadesHits: _asInt(json['charadas_hits']),
+      charadesMisses: _asInt(json['charadas_misses']),
+      charadesScores: _parseRoundMap(json['charadas_scores']),
+      charadesLog: _parseCharadesLog(json['charadas_log']),
+      charadesSeq: _asInt(json['charadas_seq']),
     );
   }
 
-  /// Parses the `charades_log` array of `{word, correct}` entries
+  /// Parses the `charadas_log` array of `{word, correct}` entries
   /// (tolerant — malformed entries drop).
   static List<({String word, bool correct})> _parseCharadesLog(Object? value) {
     if (value is! List) return const [];

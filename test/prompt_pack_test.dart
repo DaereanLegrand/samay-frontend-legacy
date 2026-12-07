@@ -138,7 +138,7 @@ void main() {
     test('parses the wire shape (snake_case)', () {
       final info = PromptPackInfo.fromJson({
         'id': 'abc',
-        'game_type': 'charades',
+        'game_type': 'charadas',
         'name': 'Paquete extra',
         'tier_requirement': 'pro',
         'pack_version': 3,
@@ -146,7 +146,7 @@ void main() {
         'locked': true,
       });
       expect(info.id, 'abc');
-      expect(info.gameType, 'charades');
+      expect(info.gameType, 'charadas');
       expect(info.name, 'Paquete extra');
       expect(info.tierRequirement, 'pro');
       expect(info.packVersion, 3);
@@ -177,12 +177,12 @@ void main() {
     test('accepts camelCase keys too', () {
       final info = PromptPackInfo.fromJson(const {
         'id': 'abc',
-        'gameType': 'drunk_bottle',
+        'gameType': 'compass',
         'tierRequirement': 'vip',
         'packVersion': 2,
         'promptCount': 7,
       });
-      expect(info.gameType, 'drunk_bottle');
+      expect(info.gameType, 'compass');
       expect(info.tierRequirement, 'vip');
       expect(info.packVersion, 2);
       expect(info.promptCount, 7);
@@ -319,12 +319,12 @@ void main() {
         return {
           'status': 'ok',
           'packs': [
-            {'id': 'abc', 'game_type': 'charades', 'locked': true},
+            {'id': 'abc', 'game_type': 'charadas', 'locked': true},
           ],
         };
       });
       final packs = await service.listPacks();
-      expect(packs.single.gameType, 'charades');
+      expect(packs.single.gameType, 'charadas');
       expect(packs.single.locked, isTrue);
     });
 
@@ -503,7 +503,7 @@ void main() {
       final service = _FakePromptPackService();
       final repo = PacksRepository(service: service, cache: cache);
 
-      final packs = await repo.localPacksFor(MinigameType.charades);
+      final packs = await repo.localPacksFor(MinigameType.charadas);
       expect(packs, isEmpty);
     });
 
@@ -534,13 +534,13 @@ void main() {
           _info().toJson(),
           _info(
             id: 'c0000000-0000-4000-8000-000000000004',
-            gameType: 'charades',
+            gameType: 'charadas',
           ).toJson(),
         ]
         ..packs[_info().id] = _contentJson()
         ..packs['c0000000-0000-4000-8000-000000000004'] = _contentJson(
           id: 'c0000000-0000-4000-8000-000000000004',
-          gameType: 'charades',
+          gameType: 'charadas',
         );
       final service = _FakePromptPackService();
       final repo = PacksRepository(service: service, cache: cache);
@@ -549,7 +549,7 @@ void main() {
       expect(packs, hasLength(2));
       expect(
         packs.map((p) => p.gameType),
-        containsAll([MinigameType.truthDare, MinigameType.charades]),
+        containsAll([MinigameType.truthDare, MinigameType.charadas]),
       );
     });
   });

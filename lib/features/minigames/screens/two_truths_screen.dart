@@ -37,7 +37,7 @@ class TwoTruthsScreen extends ConsumerWidget {
         const <MinigameParticipant>[];
     final nameLower = minigameGameNameLower(
       l10n,
-      MinigameType.twoLiesOneTruth.value,
+      MinigameType.twoTruths.value,
     );
 
     final title = state.when(
@@ -84,7 +84,7 @@ class TwoTruthsScreen extends ConsumerWidget {
           titleWidget: title,
           title: title == null ? nameLower : null,
           actions: const [
-            MinigameHowToButton(type: MinigameType.twoLiesOneTruth),
+            MinigameHowToButton(type: MinigameType.twoTruths),
           ],
           child: state.when(
             loading: () => const VLoadingView(),

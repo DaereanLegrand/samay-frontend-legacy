@@ -535,17 +535,17 @@ class _GameCard extends StatelessWidget {
       (l) => l.minigamesGameTruthDare,
       (l) => l.minigamesGameTruthDareTagline,
     ),
-    MinigameType.drunkBottle => (
+    MinigameType.compass => (
       minigameIcon(type),
       (l) => l.minigamesGameDrunkBottle,
       (l) => l.minigamesGameDrunkBottleTagline,
     ),
-    MinigameType.twoLiesOneTruth => (
+    MinigameType.twoTruths => (
       minigameIcon(type),
       (l) => l.minigamesGameTwoLiesOneTruth,
       (l) => l.minigamesGameTwoLiesOneTruthTagline,
     ),
-    MinigameType.charades => (
+    MinigameType.charadas => (
       minigameIcon(type),
       (l) => l.minigamesGameCharades,
       (l) => l.minigamesGameCharadesTagline,

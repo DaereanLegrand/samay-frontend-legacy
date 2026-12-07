@@ -88,3 +88,25 @@ test script; `rg "bryansucabs|felix-gy"` returns nothing in the rewritten files.
   rewrite, which was declined.
 - The same rewrite is applied to the full-features / old-main branches (see the
   per-branch commits).
+
+## Follow-up — the wire protocol was renamed too
+
+The client/DB contract itself carried contributor-chosen names, so it was
+rewritten in the same pass:
+
+- game types: `drunk_bottle` → `compass`, `two_lies_one_truth` → `two_truths`,
+  `charades` → `charadas` (the product keeps the "Charadas" name).
+- RPCs: `spin_drunk_bottle` → `compass_throw`, `stop_drunk_bottle` →
+  `compass_settle`, `set_drunk_bottle_spin` → `set_compass_spin`,
+  `start_charades_turn` → `charadas_start`, `charades_answer` →
+  `charadas_judge`, `end_charades_turn` → `charadas_end`,
+  `set_minigame_public` → `set_open_partida`, `list_public_minigames` →
+  `list_open_partidas`.
+- game-state keys: `bottle_*` → `compass_*`, `charades_*` → `charadas_*`.
+- vote wire values: `vote_0/1/2` → `pick_0/1/2`.
+- migrations renamed to match (208 two_truths, 209 compass, 210 compass_dial,
+  211 open, 212/213 charadas, 227 compass_sober).
+
+DB and client were verified key-for-key: every `compass_*`/`charadas_*` JSON key
+the DB writes is exactly the key the engine parses, and every RPC string the
+client calls exists in the migrations.

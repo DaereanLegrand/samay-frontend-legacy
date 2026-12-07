@@ -13,9 +13,9 @@ import 'package:uuid/uuid.dart';
 /// `.value` is the wire value used by the RPC and the `game_type` column.
 enum MinigameType {
   truthDare('truth_dare'),
-  drunkBottle('drunk_bottle'),
-  twoLiesOneTruth('two_lies_one_truth'),
-  charades('charades');
+  compass('compass'),
+  twoTruths('two_truths'),
+  charadas('charadas');
 
   const MinigameType(this.value);
 
@@ -1013,7 +1013,7 @@ class MinigameService {
   /// Submits the current-turn subject's E2EE answer via the
   /// `submit_minigame_answer` SECURITY DEFINER RPC (202_minigame_play_v2).
   /// Gates: caller IS the state.subject_id, by_turns mode, round not already
-  /// answered/passed, prompt revealed — EXCEPT `two_lies_one_truth`, which is
+  /// answered/passed, prompt revealed — EXCEPT `two_truths`, which is
   /// prompt-less (217): the subject freely writes their 3 statements. The
   /// answer rides the payload as
   /// CIPHERTEXT only (the server never sees plaintext) and streams to every
@@ -1608,10 +1608,10 @@ class MinigameService {
   Future<void> spinDrunkBottle(String sessionId) async {
     _requireUser();
     final res = await client.rpc(
-      'spin_drunk_bottle',
+      'compass_throw',
       params: {'p_session_id': sessionId},
     );
-    _expectCompassStatus(res, 'spin_drunk_bottle');
+    _expectCompassStatus(res, 'compass_throw');
   }
 
   /// Brújula: any participant may stop a running throw. The backend picks the
@@ -1620,10 +1620,10 @@ class MinigameService {
   Future<void> stopDrunkBottle(String sessionId) async {
     _requireUser();
     final res = await client.rpc(
-      'stop_drunk_bottle',
+      'compass_settle',
       params: {'p_session_id': sessionId},
     );
-    _expectCompassStatus(res, 'stop_drunk_bottle');
+    _expectCompassStatus(res, 'compass_settle');
   }
 
   /// Charadas: the caller takes the phone for a turn. The backend deals the
@@ -1636,14 +1636,14 @@ class MinigameService {
   }) async {
     _requireUser();
     final res = await client.rpc(
-      'start_charades_turn',
+      'charadas_start',
       params: {
         'p_session_id': sessionId,
         'p_category': category,
         'p_seconds': seconds,
       },
     );
-    _expectCharadesStatus(res, 'start_charades_turn');
+    _expectCharadesStatus(res, 'charadas_start');
   }
 
   /// Charadas: score the current word ([correct] = guessed) and deal the next.
@@ -1651,10 +1651,10 @@ class MinigameService {
   Future<void> charadesAnswer(String sessionId, {required bool correct}) async {
     _requireUser();
     final res = await client.rpc(
-      'charades_answer',
+      'charadas_judge',
       params: {'p_session_id': sessionId, 'p_correct': correct},
     );
-    _expectCharadesStatus(res, 'charades_answer');
+    _expectCharadesStatus(res, 'charadas_judge');
   }
 
   /// Charadas: close the running turn and bank its hits. The holder can stop
@@ -1663,10 +1663,10 @@ class MinigameService {
   Future<void> endCharadesTurn(String sessionId) async {
     _requireUser();
     final res = await client.rpc(
-      'end_charades_turn',
+      'charadas_end',
       params: {'p_session_id': sessionId},
     );
-    _expectCharadesStatus(res, 'end_charades_turn');
+    _expectCharadesStatus(res, 'charadas_end');
   }
 
   /// Throws [UnauthorizedError] unless a session is signed in.

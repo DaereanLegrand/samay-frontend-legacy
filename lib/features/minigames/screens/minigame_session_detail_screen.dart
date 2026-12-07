@@ -43,9 +43,9 @@ import 'package:samay/core/theme/app_palette_context.dart';
 /// anything unknown falls back to Verdad o Reto so older sessions still open.
 String _playRoute(String? gameType, String sessionId) {
   return switch (gameType) {
-    'two_lies_one_truth' => RoutePaths.twoTruths(sessionId),
-    'drunk_bottle' => RoutePaths.brujula(sessionId),
-    'charades' => RoutePaths.charades(sessionId),
+    'two_truths' => RoutePaths.twoTruths(sessionId),
+    'compass' => RoutePaths.brujula(sessionId),
+    'charadas' => RoutePaths.charades(sessionId),
     _ => RoutePaths.truthDare(sessionId),
   };
 }
@@ -613,7 +613,7 @@ class _LobbySection extends ConsumerWidget {
     final isCountdown = skeleton?.isCountdown ?? false;
     final gameType = session?['game_type'] as String?;
     final notEnoughForCompass =
-        gameType == 'drunk_bottle' &&
+        gameType == 'compass' &&
         participantIds.length < kBrujulaMinPlayers;
 
     // Everyone except the host must mark ready before the match can begin.

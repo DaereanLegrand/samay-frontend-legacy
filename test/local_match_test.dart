@@ -306,7 +306,7 @@ void main() {
     test('JSON round-trips', () {
       final summary = LocalMatchSummary(
         id: 'match-1',
-        gameType: MinigameType.twoLiesOneTruth,
+        gameType: MinigameType.twoTruths,
         playerNames: const ['Ana', 'Beto'],
         scores: const {'Ana': 2, 'Beto': 1},
         rounds: 3,
@@ -325,7 +325,7 @@ void main() {
       final store = InMemoryLocalMatchStore();
       final older = LocalMatchSummary(
         id: 'old',
-        gameType: MinigameType.charades,
+        gameType: MinigameType.charadas,
         playerNames: const ['Ana'],
         scores: const {'Ana': 1},
         rounds: 1,
@@ -333,7 +333,7 @@ void main() {
       );
       final newer = LocalMatchSummary(
         id: 'new',
-        gameType: MinigameType.charades,
+        gameType: MinigameType.charadas,
         playerNames: const ['Ana'],
         scores: const {'Ana': 2},
         rounds: 2,
@@ -376,9 +376,9 @@ void main() {
       expect((round1 as TruthDareRoundShape).promptType, 'reto');
     });
 
-    test('two_lies_one_truth describes 3 statements with 1 truth', () {
+    test('two_truths describes 3 statements with 1 truth', () {
       final shape = localRoundShapeFor(
-        gameType: MinigameType.twoLiesOneTruth,
+        gameType: MinigameType.twoTruths,
         pack: _truthDarePack(),
         players: players,
         round: 0,
@@ -393,10 +393,10 @@ void main() {
       expect(twoLies.truthCount, 1);
     });
 
-    test('drunk_bottle spin is deterministic and never targets the spinner', () {
+    test('compass spin is deterministic and never targets the spinner', () {
       DrunkBottleRoundShape spin() =>
           localRoundShapeFor(
-                gameType: MinigameType.drunkBottle,
+                gameType: MinigameType.compass,
                 pack: _truthDarePack(),
                 players: players,
                 round: 0,
@@ -416,7 +416,7 @@ void main() {
 
     test('charades describes a word and a timer', () {
       final shape = localRoundShapeFor(
-        gameType: MinigameType.charades,
+        gameType: MinigameType.charadas,
         pack: _truthDarePack(),
         players: players,
         round: 0,
@@ -518,7 +518,7 @@ void main() {
       final store = HiveLocalMatchStore(openBox: () async => box);
       final older = LocalMatchSummary(
         id: 'old',
-        gameType: MinigameType.drunkBottle,
+        gameType: MinigameType.compass,
         playerNames: const ['Ana', 'Beto'],
         scores: const {'Ana': 1, 'Beto': 0},
         rounds: 1,
@@ -558,13 +558,13 @@ void main() {
     test('summary JSON tolerates a missing finished_at', () {
       final copy = LocalMatchSummary.fromJson({
         'id': 'm',
-        'game_type': 'charades',
+        'game_type': 'charadas',
         'player_names': ['Ana'],
         'scores': {'Ana': 0},
         'rounds': 1,
       });
       expect(copy.finishedAt, DateTime.utc(1970));
-      expect(copy.gameType, MinigameType.charades);
+      expect(copy.gameType, MinigameType.charadas);
     });
 
     test('fromJson falls back to truth_dare on an unknown game type', () {

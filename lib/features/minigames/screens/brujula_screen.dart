@@ -38,7 +38,7 @@ class BrujulaScreen extends ConsumerWidget {
         const <MinigameParticipant>[];
     final nameLower = minigameGameNameLower(
       l10n,
-      MinigameType.drunkBottle.value,
+      MinigameType.compass.value,
     );
 
     final title = state.when(
@@ -88,7 +88,7 @@ class BrujulaScreen extends ConsumerWidget {
         body: VHeaderBar(
           titleWidget: title,
           title: title == null ? nameLower : null,
-          actions: const [MinigameHowToButton(type: MinigameType.drunkBottle)],
+          actions: const [MinigameHowToButton(type: MinigameType.compass)],
           child: state.when(
             loading: () => const VLoadingView(),
             error: (e, _) => Center(child: Text(e.toAppError().message)),

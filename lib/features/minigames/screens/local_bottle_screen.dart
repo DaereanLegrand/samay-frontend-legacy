@@ -28,7 +28,7 @@ import 'package:samay/shared/widgets/v_header_bar.dart';
 class LocalBottleScreen extends ConsumerStatefulWidget {
   const LocalBottleScreen({super.key, required this.gameType});
 
-  /// The game this screen plays (always [MinigameType.drunkBottle]).
+  /// The game this screen plays (always [MinigameType.compass]).
   final MinigameType gameType;
 
   @override
@@ -149,7 +149,7 @@ class _LocalBottleScreenState extends ConsumerState<LocalBottleScreen>
     // landed on, so a night of draws is not lost.
     final summary = LocalMatchSummary(
       id: 'bottle-${DateTime.now().microsecondsSinceEpoch}',
-      gameType: MinigameType.drunkBottle,
+      gameType: MinigameType.compass,
       playerNames: [for (final p in _players) p.name],
       scores: {
         for (final p in _players) p.name: p.id == _landedId ? 1 : 0,

@@ -32,7 +32,7 @@ IconData notificationIconForType(String type) {
     'attendance_confirmed' => Icons.check_circle,
     'minigame_invite' => Icons.sports_esports,
     // Generic "it's your turn" across every minigame (truth_dare,
-    // drunk_bottle, two_lies_one_truth, charades).
+    // compass, two_truths, charades).
     'minigame_turn' => Icons.sports_esports,
     'poke_received' => Icons.bolt,
     // Server emits a single `feature_request` carrying data.status; the spec

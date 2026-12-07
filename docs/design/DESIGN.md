@@ -43,7 +43,7 @@ token changes in code, change it here in the same commit.
   literals outside the token files: the scrim stops in the sanctioned
   functional gradients of `truth_dare_screen.dart` (`Color(0xFF000000)` /
   `Color(0xE6000000)` and `Colors.transparent` at lines 106, 116) and the
-  bottle artwork in `widgets/bottle_board.dart` (glass/metal gradients, lines
+  compass dial art in `widgets/compass_dial.dart` and the single-device bottle in `widgets/bottle_board.dart` (glass/metal gradients, lines
   303-446). `Colors.transparent` / `Colors.white` still appear as semantic
   clears and marks in `local_lobby_screen.dart` (557, 747, 1029, 1421),
   `minigame_session_detail_screen.dart` (995, 1000), `bottle_board.dart:170`

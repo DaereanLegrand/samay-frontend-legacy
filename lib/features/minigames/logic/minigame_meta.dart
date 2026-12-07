@@ -10,12 +10,12 @@ import 'package:samay/l10n/app_localizations.dart';
 String minigameGameName(AppLocalizations l10n, String? gameType) {
   return switch (gameType) {
     'truth_dare' => l10n.minigamesGameTruthDare,
-    'drunk_bottle' => l10n.minigamesGameDrunkBottle,
-    'two_lies_one_truth' => l10n.minigamesGameTwoLiesOneTruth,
-    'charades' => l10n.minigamesGameCharades,
+    'compass' => l10n.minigamesGameDrunkBottle,
+    'two_truths' => l10n.minigamesGameTwoLiesOneTruth,
+    'charadas' => l10n.minigamesGameCharades,
     // A game type the app does not implement yet (the DB enum runs ahead of
     // the four playable games). It used to print the raw wire value —
-    // "poke_chain", "two_lies_one_truth" — straight at the user. Turn it
+    // "poke_chain", "two_truths" — straight at the user. Turn it
     // into words so the row at least reads as a name.
     _ => gameType == null || gameType.isEmpty
         ? l10n.minigamesTitle
@@ -39,9 +39,9 @@ String minigameGameNameLower(AppLocalizations l10n, String? gameType) {
 /// everywhere.
 IconData minigameIcon(MinigameType type) => switch (type) {
   MinigameType.truthDare => Icons.psychology,
-  MinigameType.drunkBottle => Icons.explore,
-  MinigameType.twoLiesOneTruth => Icons.psychology_alt,
-  MinigameType.charades => Icons.theater_comedy,
+  MinigameType.compass => Icons.explore,
+  MinigameType.twoTruths => Icons.psychology_alt,
+  MinigameType.charadas => Icons.theater_comedy,
 };
 
 /// How a minigame is meant to be played — the "con amigos / solo" fact every
@@ -65,17 +65,17 @@ extension MinigameMeta on MinigameType {
   /// The explanation paragraph shown under the game title.
   String explanation(AppLocalizations l10n) => switch (this) {
     MinigameType.truthDare => l10n.minigamesGameTruthDareExplanation,
-    MinigameType.drunkBottle => l10n.minigamesGameDrunkBottleExplanation,
-    MinigameType.twoLiesOneTruth => l10n.minigamesGameTwoLiesOneTruthExplanation,
-    MinigameType.charades => l10n.minigamesGameCharadesExplanation,
+    MinigameType.compass => l10n.minigamesGameDrunkBottleExplanation,
+    MinigameType.twoTruths => l10n.minigamesGameTwoLiesOneTruthExplanation,
+    MinigameType.charadas => l10n.minigamesGameCharadesExplanation,
   };
 
   /// Whether the game is played with friends, solo, or both.
   MinigameAudience get audience => switch (this) {
     MinigameType.truthDare => MinigameAudience.friends,
-    MinigameType.drunkBottle => MinigameAudience.friends,
-    MinigameType.twoLiesOneTruth => MinigameAudience.friends,
-    MinigameType.charades => MinigameAudience.friends,
+    MinigameType.compass => MinigameAudience.friends,
+    MinigameType.twoTruths => MinigameAudience.friends,
+    MinigameType.charadas => MinigameAudience.friends,
   };
 
   /// Localized audience label ("Para jugar con amigos", "Para jugar solo",
@@ -97,19 +97,19 @@ extension MinigameMeta on MinigameType {
       l10n.truthDareRule3,
       l10n.truthDareRule4,
     ],
-    MinigameType.drunkBottle => [
+    MinigameType.compass => [
       l10n.bottleRule1,
       l10n.bottleRule2,
       l10n.bottleRule3,
       l10n.bottleRule4,
     ],
-    MinigameType.twoLiesOneTruth => [
+    MinigameType.twoTruths => [
       l10n.twoLiesRule1,
       l10n.twoLiesRule2,
       l10n.twoLiesRule3,
       l10n.twoLiesRule4,
     ],
-    MinigameType.charades => [
+    MinigameType.charadas => [
       l10n.charadesRule1,
       l10n.charadesRule2,
       l10n.charadesRule3,
@@ -120,9 +120,9 @@ extension MinigameMeta on MinigameType {
   /// Localized tagline (the one-liner under the game name).
   String tagline(AppLocalizations l10n) => switch (this) {
     MinigameType.truthDare => l10n.minigamesGameTruthDareTagline,
-    MinigameType.drunkBottle => l10n.minigamesGameDrunkBottleTagline,
-    MinigameType.twoLiesOneTruth => l10n.minigamesGameTwoLiesOneTruthTagline,
-    MinigameType.charades => l10n.minigamesGameCharadesTagline,
+    MinigameType.compass => l10n.minigamesGameDrunkBottleTagline,
+    MinigameType.twoTruths => l10n.minigamesGameTwoLiesOneTruthTagline,
+    MinigameType.charadas => l10n.minigamesGameCharadesTagline,
   };
 }
 
@@ -131,9 +131,9 @@ extension MinigameMeta on MinigameType {
 MinigameType? minigameTypeFromString(String? gameType) {
   return switch (gameType) {
     'truth_dare' => MinigameType.truthDare,
-    'drunk_bottle' => MinigameType.drunkBottle,
-    'two_lies_one_truth' => MinigameType.twoLiesOneTruth,
-    'charades' => MinigameType.charades,
+    'compass' => MinigameType.compass,
+    'two_truths' => MinigameType.twoTruths,
+    'charadas' => MinigameType.charadas,
     _ => null,
   };
 }
