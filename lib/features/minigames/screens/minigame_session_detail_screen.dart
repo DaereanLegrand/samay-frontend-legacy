@@ -19,8 +19,6 @@ import 'package:samay/features/minigames/logic/minigame_engine.dart';
 import 'package:samay/features/minigames/logic/minigame_meta.dart';
 import 'package:samay/features/minigames/logic/truth_dare.dart';
 import 'package:samay/features/minigames/providers/minigames_providers.dart';
-import 'package:samay/features/minigames/screens/drunk_bottle_screen.dart'
-    show kDrunkBottleMinPlayers;
 import 'package:samay/features/minigames/screens/minigame_invite_screen.dart';
 import 'package:samay/features/minigames/screens/minigames_screen.dart'
     show minigameRejectionMessage;
@@ -40,14 +38,13 @@ import 'package:samay/shared/widgets/v_input.dart';
 import 'package:samay/shared/widgets/v_shard_icon.dart';
 import 'package:samay/core/theme/app_palette_context.dart';
 
-/// The play-screen route for [gameType] — the single lobby → game dispatch
-/// point: Two Lies (208), Botella (209/210) and Charadas (212) join truth_dare
-/// as concrete games. Anything else falls back to Verdad o Reto so existing
-/// sessions keep working.
+/// The play-screen route for [gameType] — the one lobby → game dispatch
+/// point. The three non-truth-dare games each have their own play screen;
+/// anything unknown falls back to Verdad o Reto so older sessions still open.
 String _playRoute(String? gameType, String sessionId) {
   return switch (gameType) {
-    'two_lies_one_truth' => RoutePaths.twoLiesOneTruth(sessionId),
-    'drunk_bottle' => RoutePaths.drunkBottle(sessionId),
+    'two_lies_one_truth' => RoutePaths.twoTruths(sessionId),
+    'drunk_bottle' => RoutePaths.brujula(sessionId),
     'charades' => RoutePaths.charades(sessionId),
     _ => RoutePaths.truthDare(sessionId),
   };
@@ -615,21 +612,20 @@ class _LobbySection extends ConsumerWidget {
     final isPlaying = skeleton?.phase == MinigamePhase.playing;
     final isCountdown = skeleton?.isCountdown ?? false;
     final gameType = session?['game_type'] as String?;
-    final tooFewForBottle =
+    final notEnoughForCompass =
         gameType == 'drunk_bottle' &&
-        participantIds.length < kDrunkBottleMinPlayers;
+        participantIds.length < kBrujulaMinPlayers;
 
-    // Who still has to tap "Listo". The host is ready by definition (they are
-    // the one pressing Empezar), so only participants[1..] count. The server
-    // enforces the same rule (219_minigame_ready_gate) and answers
-    // `not_everyone_ready`; this list is what turns that rejection into a
-    // sentence the table can act on instead of a disabled button with no
-    // explanation.
+    // Everyone except the host must mark ready before the match can begin.
+    // The host is implicitly ready because they press start; the server
+    // enforces the same rule (219_minigame_ready_gate) and rejects with
+    // `not_everyone_ready`, so this list exists to name who is still pending
+    // instead of leaving the start button dead with no reason.
     final roster =
         ref.watch(minigameParticipantsProvider(sessionId)).valueOrNull ??
         const <MinigameParticipant>[];
     final liveState = gameState.valueOrNull;
-    final pendingReady = <String>[
+    final waitingOn = <String>[
       for (final id in participantIds.skip(1))
         if (id != null && !(liveState?.isReady(id) ?? false))
           roster.where((p) => p.id == id).firstOrNull?.username ?? '…',
@@ -773,24 +769,24 @@ class _LobbySection extends ConsumerWidget {
               onPressed: () => _rejoin(context, ref),
             )
           else if (isCreator) ...[
-            if (tooFewForBottle)
+            if (notEnoughForCompass)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: Text(
                   l10n.minigamesBottleMinPlayers(
-                    kDrunkBottleMinPlayers,
+                    kBrujulaMinPlayers,
                     participantIds.length,
                   ),
                   style: TextStyle(color: context.palette.mutedForeground),
                 ),
               ),
-            if (pendingReady.isNotEmpty && !isCountdown)
+            if (waitingOn.isNotEmpty && !isCountdown)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: Text(
-                  pendingReady.length == 1
-                      ? l10n.minigamesWaitingReadyOne(pendingReady.first)
-                      : l10n.minigamesWaitingReady(pendingReady.join(', ')),
+                  waitingOn.length == 1
+                      ? l10n.minigamesWaitingReadyOne(waitingOn.first)
+                      : l10n.minigamesWaitingReady(waitingOn.join(', ')),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.palette.mutedForeground,
@@ -800,12 +796,11 @@ class _LobbySection extends ConsumerWidget {
             VButton.emphasized(
               label: l10n.minigamesStart,
               loading: gameState.isLoading,
-              // Start is disabled while the countdown runs — the host
-              // cancels instead (190_minigame_countdown) — while a
-              // drunk_bottle roster is under kDrunkBottleMinPlayers, or while
-              // anyone still has to tap "Listo" (219_minigame_ready_gate).
+              // Start stays locked while the pre-play countdown runs (the host
+              // cancels instead, 190), while the compass lacks enough seats,
+              // or while someone has not marked ready yet (219).
               onPressed:
-                  isCountdown || tooFewForBottle || pendingReady.isNotEmpty
+                  isCountdown || notEnoughForCompass || waitingOn.isNotEmpty
                   ? null
                   : () => _start(context, ref),
             ),
@@ -959,8 +954,10 @@ class _LobbySection extends ConsumerWidget {
   }
 }
 
-/// The host's join-code card (E4): generate/rotate or revoke the 6-character
-/// code. The plaintext code is shown once and never retrievable from the DB.
+/// Host-only card that mints or revokes a short join code.
+///
+/// The plaintext code is shown exactly once, in a dialog with a QR for the
+/// in-app scanner; it is never readable back from the database afterwards.
 class _JoinCodeCard extends ConsumerStatefulWidget {
   const _JoinCodeCard({required this.sessionId});
 
@@ -973,90 +970,82 @@ class _JoinCodeCard extends ConsumerStatefulWidget {
 class _JoinCodeCardState extends ConsumerState<_JoinCodeCard> {
   bool _busy = false;
 
-  Future<void> _generate() async {
+  MinigameSessionStatusNotifier get _sessions =>
+      ref.read(sessionStatusProvider(widget.sessionId).notifier);
+
+  void _toast(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _guard(Future<void> Function() action) async {
     if (_busy) return;
     setState(() => _busy = true);
-    final l10n = AppLocalizations.of(context);
     try {
-      final code = await ref
-          .read(sessionStatusProvider(widget.sessionId).notifier)
-          .setJoinCode();
-      if (!mounted) return;
-      await showDialog<void>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(l10n.minigamesJoinCodeShareTitle),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // The QR is the primary join path: scan it with the in-app
-              // scanner (or any camera that opens links).
-              Container(
-                color: Colors.white,
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: QrImageView(
-                  data: 'samay://join/$code',
-                  size: 200,
-                  backgroundColor: Colors.white,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              SelectableText(
-                l10n.minigamesJoinCodeShareBody(code),
-                style: AppTypography.displaySmall,
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Clipboard.setData(ClipboardData(text: code));
-                Navigator.of(dialogContext).pop();
-              },
-              child: Text(l10n.minigamesJoinCodeCopy),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(l10n.minigamesJoinCodeDone),
-            ),
-          ],
-        ),
-      );
+      await action();
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.toAppError().message)));
+      _toast(e.toAppError().message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
-  Future<void> _revoke() async {
-    if (_busy) return;
-    setState(() => _busy = true);
+  Future<void> _mint() => _guard(() async {
     final l10n = AppLocalizations.of(context);
-    try {
-      await ref
-          .read(sessionStatusProvider(widget.sessionId).notifier)
-          .revokeJoinCode();
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.minigamesJoinCodeRevoked)));
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.toAppError().message)));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
+    final code = await _sessions.setJoinCode();
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.minigamesJoinCodeShareTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              color: Colors.white,
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: QrImageView(
+                data: 'samay://join/$code',
+                size: 200,
+                backgroundColor: Colors.white,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            SelectableText(
+              l10n.minigamesJoinCodeShareBody(code),
+              style: AppTypography.displaySmall,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Clipboard.setData(ClipboardData(text: code));
+              Navigator.of(dialog).pop();
+            },
+            child: Text(l10n.minigamesJoinCodeCopy),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: Text(l10n.minigamesJoinCodeDone),
+          ),
+        ],
+      ),
+    );
+  });
+
+  Future<void> _revokeCode() => _guard(() async {
+    final l10n = AppLocalizations.of(context);
+    await _sessions.revokeJoinCode();
+    _toast(l10n.minigamesJoinCodeRevoked);
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.lg),
       child: VCard(
@@ -1065,7 +1054,7 @@ class _JoinCodeCardState extends ConsumerState<_JoinCodeCard> {
           children: [
             Row(
               children: [
-                Icon(Icons.tag, size: 20, color: context.palette.foreground),
+                Icon(Icons.tag, size: 20, color: palette.foreground),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -1079,7 +1068,7 @@ class _JoinCodeCardState extends ConsumerState<_JoinCodeCard> {
                       Text(
                         l10n.minigamesJoinCodeShareHint,
                         style: AppTypography.bodySmall.copyWith(
-                          color: context.palette.mutedForeground,
+                          color: palette.mutedForeground,
                         ),
                       ),
                     ],
@@ -1094,14 +1083,14 @@ class _JoinCodeCardState extends ConsumerState<_JoinCodeCard> {
                   child: VButton(
                     label: l10n.minigamesJoinCodeGenerate,
                     loading: _busy,
-                    onPressed: _busy ? null : _generate,
+                    onPressed: _busy ? null : _mint,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: VButton.outlined(
                     label: l10n.minigamesJoinCodeRevoke,
-                    onPressed: _busy ? null : _revoke,
+                    onPressed: _busy ? null : _revokeCode,
                   ),
                 ),
               ],

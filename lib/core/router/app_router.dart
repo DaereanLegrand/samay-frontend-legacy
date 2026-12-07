@@ -21,8 +21,8 @@ import 'package:samay/features/groups/screens/group_members_screen.dart';
 import 'package:samay/features/groups/screens/group_theme_screen.dart';
 import 'package:samay/features/groups/screens/invite_screen.dart';
 import 'package:samay/features/minigames/logic/minigame_meta.dart';
+import 'package:samay/features/minigames/screens/brujula_screen.dart';
 import 'package:samay/features/minigames/screens/charades_screen.dart';
-import 'package:samay/features/minigames/screens/drunk_bottle_screen.dart';
 import 'package:samay/features/minigames/screens/games_home_screen.dart';
 import 'package:samay/features/minigames/screens/local_bottle_screen.dart';
 import 'package:samay/features/minigames/screens/local_charades_screen.dart';
@@ -35,7 +35,7 @@ import 'package:samay/features/minigames/screens/minigame_session_detail_screen.
 import 'package:samay/features/minigames/screens/minigames_screen.dart';
 import 'package:samay/features/minigames/screens/join_scanner_screen.dart';
 import 'package:samay/features/minigames/screens/truth_dare_screen.dart';
-import 'package:samay/features/minigames/screens/two_lies_screen.dart';
+import 'package:samay/features/minigames/screens/two_truths_screen.dart';
 import 'package:samay/features/moderation/screens/appeals_screen.dart';
 import 'package:samay/features/notifications/screens/notification_center_screen.dart';
 import 'package:samay/features/packs/screens/prompt_packs_screen.dart';
@@ -221,20 +221,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
-        path: RoutePaths.twoLiesOneTruth(':sessionId'),
+        path: RoutePaths.twoTruths(':sessionId'),
         builder: (context, state) => _screenForId(
           state,
           'sessionId',
-          (sessionId) => TwoLiesScreen(sessionId: sessionId),
+          (sessionId) => TwoTruthsScreen(sessionId: sessionId),
           errorMessage: AppLocalizations.of(context).routerGroupNotFound,
         ),
       ),
       GoRoute(
-        path: RoutePaths.drunkBottle(':sessionId'),
+        path: RoutePaths.brujula(':sessionId'),
         builder: (context, state) => _screenForId(
           state,
           'sessionId',
-          (sessionId) => DrunkBottleScreen(sessionId: sessionId),
+          (sessionId) => BrujulaScreen(sessionId: sessionId),
           errorMessage: AppLocalizations.of(context).routerGroupNotFound,
         ),
       ),

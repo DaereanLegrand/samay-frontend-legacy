@@ -146,16 +146,10 @@ class _MinigameDetailScreenState extends ConsumerState<MinigameDetailScreen> {
     );
   }
 
-  /// The lazy list: index 0 is the fixed hero + CTA + heading block; the
-  /// ongoing partidas (mine + pending invited) follow one per item
-  /// (data-derived rows must be lazily built). Loading/error/empty
-  /// collapse the list to the hero block alone.
+  /// Index 0 is the fixed head: hero, the play CTA and the "ongoing" heading
+  /// with its empty/loading state. Every later index is one partida (live
+  /// first, then finished) or one pending invite, built lazily.
   int _listItemCount(AppLocalizations l10n) {
-    // Block 1: hero + CTA + "en curso" heading (+ its empty/loading state).
-    // Then one item per partida (ongoing first, then finished) plus one per
-    // pending invite.
-    // Then block 2: the "abiertas" heading (+ its empty/loading state), and
-    // one item per published partida (210_minigame_public).
     return 1 +
         _partidasOfThisGame().length +
         _pendingInvitesOfThisGame.length;
@@ -226,8 +220,8 @@ class _MinigameDetailScreenState extends ConsumerState<MinigameDetailScreen> {
     final combined = [...partidas, ...pendingInvites];
     final rowIndex = index - 1;
 
-    // Block 1 rows: the caller's partidas (ongoing, then finished) + pending
-    // invites.
+    // Rows past the head: the caller's own partidas first (live, then
+    // finished), followed by unaccepted invites.
     if (rowIndex < combined.length) {
       final session = combined[rowIndex];
       final isPending = rowIndex >= partidas.length;
@@ -483,13 +477,9 @@ class _SessionRow extends ConsumerWidget {
   }
 }
 
-/// The inline ACCEPT (emphasized check) / DECLINE (outlined x) pair on a
-/// pending-invite row. The check is the emphasized voice — white
-/// fill, black icon; the x is the outlined voice — transparent fill, white
-/// border + icon. While the RPC is in flight both turn into a single spinner
-/// and ignore taps (double-tap guard).
-/// One row of the open lobby (210_minigame_public): the partida's name, who
-
+/// Accept (filled check) / decline (outlined x) buttons for a pending invite.
+/// While a request is in flight both collapse into one spinner and ignore
+/// taps, so a double tap cannot fire two RPCs.
 class _PendingInviteActions extends StatelessWidget {
   final bool busy;
   final VoidCallback? onAccept;
@@ -549,8 +539,3 @@ class _PendingInviteActions extends StatelessWidget {
     );
   }
 }
-
-/// The create-partida wizard launched by "Nueva partida": name (blank →
-/// auto partida-XX), Directa/Grupo type (group picker when Grupo), invite
-/// players, wager (default 10). Pops `true` when a partida was created so
-/// the detail page refreshes its list.

@@ -16,7 +16,7 @@ token changes in code, change it here in the same commit.
 
 | # | Rule |
 |---|------|
-| 1 | **Monochrome.** Black page (`AppColors.discoBlack` #000000), white text, grey depth surfaces (`surface` #0A0A0A, `surfaceAlt` #111111). No decorative gradients, no glows, no decorative hue — user directive 2026-08-26 ("all color stripped down"). A few functional scrim/overlay gradients remain (see §3), and three minigame surfaces still carry a hue palette (`drunk_bottle_screen.dart`, `charades_screen.dart`, `local_charades_screen.dart` — see §3). The deck titles use `AppColors.pastel*`, blended 35% toward white. |
+| 1 | **Monochrome.** Black page (`AppColors.discoBlack` #000000), white text, grey depth surfaces (`surface` #0A0A0A, `surfaceAlt` #111111). No decorative gradients, no glows, no decorative hue — user directive 2026-08-26 ("all color stripped down"). A few functional scrim/overlay gradients remain (see §3), and the multi-device charades screen still carries a small hue accent, while the compass and single-device surfaces stay monochrome (see §3). The deck titles use `AppColors.pastel*`, blended 35% toward white. |
 | 2 | **Minimal.** One idea per screen. Generous empty space, no decorative chrome. |
 | 3 | **Color = meaning only.** The surviving hues are semantic flat tokens: error (`error`), status (`statusOnline`, `statusLive`, `statusRead`, `statusGrey`), currency/rank (`currencyShards`, `discoGold/Silver/Bronze`), VIP (`statusVip`). Never as fills for whole surfaces or default button colors. The three minigame screens named in §3 still use `glowPink` / `discoGold` / `discoViolet` / `mint` as game-surface accents pending cleanup; the deck titles use `AppColors.pastel*`. |
 | 4 | **Type:** Inter for everything functional. Playfair Display bold for display/hero titles via the shared `VDisplayText` widget — rendered **verbatim** (no case transformation; 'samay', 'Crea tu cuenta') in flat white. No italics (2026-08-14). |
@@ -68,12 +68,12 @@ token changes in code, change it here in the same commit.
   and `finished_leaderboard.dart` — the left-edge dissolve `ShaderMask` in
   `groups_tab_screen.dart`, and the shader art in `widgets/bottle_board.dart`
   (the bottle rendering).
-- **Legacy hue screens.** `lib/features/minigames/screens/drunk_bottle_screen.dart`
-  (`glowPink` / `discoGold` / `discoViolet` / `mint` category accents),
-  `lib/features/minigames/screens/charades_screen.dart` and
-  `lib/features/minigames/screens/local_charades_screen.dart` (`glowPink` /
-  `mint` accents, e.g. the urgent-timer ink) still use non-monochrome hues.
-  They are documented exceptions, not a licence for new hue usage elsewhere.
+- **Hue on the game surfaces.** `lib/features/minigames/screens/charades_screen.dart`
+  and `lib/features/minigames/screens/local_charades_screen.dart` keep a couple
+  of accent hues (`glowPink` / `mint`, e.g. the urgent-timer ink) as documented
+  exceptions. The compass dial (`widgets/compass_dial.dart`) draws its resting
+  wedge with `discoGold`; everything else on the minigame surfaces is
+  monochrome. These are exceptions, not a licence for new hue usage.
 - **Pink is not a general UI color.** Outside those legacy screens, `glowPink`
   appears only through `AppColors.error`/`errorFill` semantics.
 - **Rounded surfaces are scoped to minigame cards.** `lib/features/minigames/

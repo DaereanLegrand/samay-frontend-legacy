@@ -446,21 +446,23 @@ class _MinigamesScreenState extends ConsumerState<MinigamesScreen> {
         ErrorView(message: l10n.minigamesErrorLoad, onRetry: _refreshSessions),
       ),
       data: (rows) {
-        final pending = direct
+        // Direct view folds in invitations that have not yet materialized as
+        // a session row, so a freshly-sent invite is never invisible.
+        final invites = direct
             ? (ref.watch(myPendingInvitesProvider).valueOrNull ??
                   const <Map<String, dynamic>>[])
             : const <Map<String, dynamic>>[];
-        final rowIds = rows
-            .map((r) => r['id'] as String?)
-            .whereType<String>()
-            .toSet();
-        final uniquePending = pending
-            .where((p) => !rowIds.contains(p['id']))
-            .toList();
-        final all = [...uniquePending, ...rows];
+        final known = {
+          for (final r in rows)
+            if (r['id'] is String) r['id'] as String,
+        };
+        final unseen = [
+          for (final inv in invites)
+            if (!known.contains(inv['id'])) inv,
+        ];
+        final combined = [...unseen, ...rows];
 
-        if (all.isEmpty) {
-          // VEmptyView resolves the themed inks itself.
+        if (combined.isEmpty) {
           return _fillState(
             VEmptyView(
               icon: Icons.sports_esports,
@@ -472,16 +474,13 @@ class _MinigamesScreenState extends ConsumerState<MinigamesScreen> {
           );
         }
         return ListView.separated(
-          itemCount: all.length,
+          itemCount: combined.length,
           separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
-          itemBuilder: (_, i) {
-            final isPending = i < uniquePending.length;
-            return _SessionCard(
-              session: all[i],
-              isPending: isPending,
-              onTap: () => _showDetail(all[i]['id'] as String),
-            );
-          },
+          itemBuilder: (_, i) => _SessionCard(
+            session: combined[i],
+            isPending: i < unseen.length,
+            onTap: () => _showDetail(combined[i]['id'] as String),
+          ),
         );
       },
     );
@@ -552,7 +551,6 @@ class _GameCard extends StatelessWidget {
       (l) => l.minigamesGameCharadesTagline,
     ),
   };
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -615,17 +613,21 @@ class _SessionCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final palette = AppThemeScope.paletteOf(context);
     final themed = AppThemeScope.isThemed(context);
-    final muted = themed ? palette.mutedForeground : context.palette.mutedForeground;
+    final muted = themed
+        ? AppThemeScope.paletteOf(context).mutedForeground
+        : context.palette.mutedForeground;
+
     final status = session['status'] as String?;
+    final finished = status == 'finished';
     final wager = (session['shard_wager'] as num?)?.toInt() ?? 0;
-    final participants = (session['participants'] as List?)?.length ?? 0;
-    final positions =
+    final players = (session['participants'] as List?)?.length ?? 0;
+    final prizes =
         (session['prize_positions'] as num?)?.toInt() ?? kDefaultPrizePositions;
-    final inviterName = session['inviterName'] as String?;
-    // A GROUP row carries the group name as a tag (resolved
-    // from the caller's groups); a DIRECT row shows nothing.
+    final hostName = session['inviterName'] as String?;
+
+    // Group sessions tag the card with the group's name; a direct session has
+    // no group id and therefore no tag.
     final groupId = session['group_id'] as String?;
     final groupName = groupId == null
         ? null
@@ -655,35 +657,33 @@ class _SessionCard extends ConsumerWidget {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                    if (isPending)
+                    if (isPending) ...[
                       Text(
-                        inviterName != null
-                            ? l10n.minigamesInviteFromDirect(inviterName)
+                        hostName != null
+                            ? l10n.minigamesInviteFromDirect(hostName)
                             : l10n.minigamesInvitePendingBody,
                         style: TextStyle(color: muted),
                       ),
-                    if (isPending) const SizedBox(height: AppSpacing.xs),
-                    // Pool + live player count, no
-                    // "apuesta"/"shards" literals. The pool amount recomputes
-                    // when a participant joins (live session row).
+                      const SizedBox(height: AppSpacing.xs),
+                    ],
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         MinigamePoolAmount(
                           wager: wager,
-                          players: participants,
-                          positions: positions,
+                          players: players,
+                          positions: prizes,
                           onTap: () => showMinigamePoolBreakdown(
                             context,
                             wager: wager,
-                            players: participants,
-                            positions: positions,
+                            players: players,
+                            positions: prizes,
                           ),
                         ),
                         const SizedBox(width: AppSpacing.md),
                         Text(
                           '${l10n.minigamesParticipantsTitle.toUpperCase()} '
-                          '$participants',
+                          '$players',
                           style: AppTypography.bodySmall.copyWith(color: muted),
                         ),
                       ],
@@ -702,10 +702,10 @@ class _SessionCard extends ConsumerWidget {
               VChip(
                 label: isPending
                     ? l10n.groupsInvitePending
-                    : (status == 'finished'
+                    : (finished
                           ? l10n.minigamesStatusFinished
                           : l10n.minigamesStatusActive),
-                selected: isPending || status != 'finished',
+                selected: isPending || !finished,
               ),
             ],
           ),

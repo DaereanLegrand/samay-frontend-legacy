@@ -1602,47 +1602,39 @@ class MinigameService {
     throw MinigameSessionRejectedException(rejection);
   }
 
-  /// `spin_drunk_bottle` SECURITY DEFINER RPC (209_minigame_bottle_pizza) —
-  /// any participant launches a spin. The server RESEATS the roster (a fresh
-  /// pizza order every throw) and clears the previous result; the whole table
-  /// sees it over the game-state realtime channel.
+  /// Brújula: any participant may start a throw. The backend reshuffles the
+  /// dial and clears the previous landing, and the update reaches every device
+  /// through the game-state realtime channel.
   Future<void> spinDrunkBottle(String sessionId) async {
-    final user = auth.currentUser;
-    if (user == null) throw const UnauthorizedError();
-
+    _requireUser();
     final res = await client.rpc(
       'spin_drunk_bottle',
       params: {'p_session_id': sessionId},
     );
-    _checkBottleStatus(res, 'spin_drunk_bottle');
+    _expectCompassStatus(res, 'spin_drunk_bottle');
   }
 
-  /// `stop_drunk_bottle` SECURITY DEFINER RPC (209_minigame_bottle_pizza) —
-  /// any participant stops the spin. The SERVER draws the resting angle,
-  /// derives the winner from the pizza sector that angle lands in and draws
-  /// the reto, so every device renders the same outcome.
+  /// Brújula: any participant may stop a running throw. The backend picks the
+  /// resting bearing, resolves the wedge it falls in and draws that player's
+  /// prompt, so all devices show the identical result.
   Future<void> stopDrunkBottle(String sessionId) async {
-    final user = auth.currentUser;
-    if (user == null) throw const UnauthorizedError();
-
+    _requireUser();
     final res = await client.rpc(
       'stop_drunk_bottle',
       params: {'p_session_id': sessionId},
     );
-    _checkBottleStatus(res, 'stop_drunk_bottle');
+    _expectCompassStatus(res, 'stop_drunk_bottle');
   }
 
-  /// `start_charades_turn` RPC (211_minigame_charades) — the caller takes
-  /// the phone: the server draws the first word of [category] and starts the
-  /// server-clock deadline the whole table counts down against.
+  /// Charadas: the caller takes the phone for a turn. The backend deals the
+  /// first word from [category] (null = any deck) and stamps a server-side
+  /// deadline that every device counts down to.
   Future<void> startCharadesTurn(
     String sessionId, {
     String? category,
     int seconds = 60,
   }) async {
-    final user = auth.currentUser;
-    if (user == null) throw const UnauthorizedError();
-
+    _requireUser();
     final res = await client.rpc(
       'start_charades_turn',
       params: {
@@ -1651,43 +1643,42 @@ class MinigameService {
         'p_seconds': seconds,
       },
     );
-    _checkCharadesStatus(res, 'start_charades_turn');
+    _expectCharadesStatus(res, 'start_charades_turn');
   }
 
-  /// `charades_answer` RPC — scores the word on screen ([correct] = guessed)
-  /// and draws the next one. Turn holder only, and only before the deadline.
+  /// Charadas: score the current word ([correct] = guessed) and deal the next.
+  /// Only the turn holder, and only before the deadline.
   Future<void> charadesAnswer(String sessionId, {required bool correct}) async {
-    final user = auth.currentUser;
-    if (user == null) throw const UnauthorizedError();
-
+    _requireUser();
     final res = await client.rpc(
       'charades_answer',
       params: {'p_session_id': sessionId, 'p_correct': correct},
     );
-    _checkCharadesStatus(res, 'charades_answer');
+    _expectCharadesStatus(res, 'charades_answer');
   }
 
-  /// `end_charades_turn` RPC — closes the turn and banks its hits on the
-  /// scoreboard. The turn holder may stop early; anyone may close a turn
-  /// whose clock already ran out, so a player who walked away never freezes
-  /// the table.
+  /// Charadas: close the running turn and bank its hits. The holder can stop
+  /// early; anyone may close a turn whose clock already expired, so an
+  /// abandoned phone never stalls the table.
   Future<void> endCharadesTurn(String sessionId) async {
-    final user = auth.currentUser;
-    if (user == null) throw const UnauthorizedError();
-
+    _requireUser();
     final res = await client.rpc(
       'end_charades_turn',
       params: {'p_session_id': sessionId},
     );
-    _checkCharadesStatus(res, 'end_charades_turn');
+    _expectCharadesStatus(res, 'end_charades_turn');
   }
 
-  /// Shared typed-status mapping for the charades RPCs.
-  void _checkCharadesStatus(Object? res, String rpc) {
-    final result = res is Map
-        ? Map<String, dynamic>.from(res)
-        : <String, dynamic>{};
-    switch (result['status']) {
+  /// Throws [UnauthorizedError] unless a session is signed in.
+  void _requireUser() {
+    if (auth.currentUser == null) throw const UnauthorizedError();
+  }
+
+  /// Maps the charades RPC status codes onto typed errors. A lapsed clock or
+  /// an already-closed turn is a no-op (the summary is about to render).
+  void _expectCharadesStatus(Object? res, String rpc) {
+    final m = res is Map ? Map<String, dynamic>.from(res) : <String, dynamic>{};
+    switch (m['status']) {
       case 'ok':
         return;
       case 'not_authenticated':
@@ -1702,14 +1693,15 @@ class MinigameService {
           code: 'session_not_active',
         );
       case 'not_your_turn':
-        throw ConflictError('Le toca a otro jugador', code: 'not_your_turn');
+        throw ConflictError(
+          'Le toca a otro jugador',
+          code: 'not_your_turn',
+        );
       case 'no_words':
         throw ConflictError(
-          'No hay palabras en esa categoría',
+          'Esa categoría no tiene palabras',
           code: 'no_words',
         );
-      // The clock ran out (or the turn already closed) between the tap and
-      // the write — the UI is about to render the summary either way.
       case 'time_up':
       case 'not_playing':
         return;
@@ -1718,12 +1710,11 @@ class MinigameService {
     }
   }
 
-  /// Shared typed-status mapping for the bottle RPCs.
-  void _checkBottleStatus(Object? res, String rpc) {
-    final result = res is Map
-        ? Map<String, dynamic>.from(res)
-        : <String, dynamic>{};
-    switch (result['status']) {
+  /// Maps the Brújula RPC status codes onto typed errors. A second "stop" that
+  /// lost the race is a no-op.
+  void _expectCompassStatus(Object? res, String rpc) {
+    final m = res is Map ? Map<String, dynamic>.from(res) : <String, dynamic>{};
+    switch (m['status']) {
       case 'ok':
         return;
       case 'not_authenticated':
@@ -1739,11 +1730,10 @@ class MinigameService {
         );
       case 'not_enough_players':
         throw ConflictError(
-          'La botella necesita al menos 3 jugadores',
+          'La brújula necesita al menos 3 jugadores',
           code: 'not_enough_players',
         );
       case 'not_spinning':
-        // A second Parar tap that lost the race — the round already resolved.
         return;
       default:
         throw ServerError('Unexpected $rpc response');

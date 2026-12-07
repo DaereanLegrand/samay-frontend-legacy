@@ -70,6 +70,7 @@ Future<void> showMemberActionsSheet(
                   role.toUpperCase(),
                   style: AppTypography.labelMedium.copyWith(
                     color: context.palette.mutedForeground,
+                    letterSpacing: 0.6,
                   ),
                 ),
               ),

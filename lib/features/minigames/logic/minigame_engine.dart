@@ -231,13 +231,16 @@ enum ReactionKind {
   /// ❤️ — heart
   heart('heart'),
 
-  /// Reactor Pasar (204_minigame_pasar): no emoji, the subject scores -0.5.
+  /// The reactor's opt-out: represents no emoji, and a pass lowers the
+  /// subject's score.
   pass('pasar'),
 
-  /// 206_minigame_two_lies_one_truth: votes for statement 0, 1, or 2.
-  vote0('vote_0'),
-  vote1('vote_1'),
-  vote2('vote_2');
+  /// Statement picks used by "2 mentiras, 1 verdad": the voter taps which of
+  /// the subject's three statements they believe. The integer after `vote_` is
+  /// the statement's position, so the wire stays stable across locales.
+  voteOne('vote_0'),
+  voteTwo('vote_1'),
+  voteThree('vote_2');
 
   const ReactionKind(this.wire);
 
@@ -276,9 +279,9 @@ ReactionKind? reactionKindFromWire(String? value) {
     'demon' => ReactionKind.demon,
     'heart' => ReactionKind.heart,
     'pasar' => ReactionKind.pass,
-    'vote_0' => ReactionKind.vote0,
-    'vote_1' => ReactionKind.vote1,
-    'vote_2' => ReactionKind.vote2,
+    'vote_0' => ReactionKind.voteOne,
+    'vote_1' => ReactionKind.voteTwo,
+    'vote_2' => ReactionKind.voteThree,
     _ => null,
   };
 }
@@ -420,19 +423,19 @@ class GameTurnSkeleton {
     this.keyRequests = const {},
     this.reactionsSeq = 0,
     this.reactionEvent,
-    this.bottleSpinning = false,
-    this.bottleSelectedId,
-    this.bottleSeq = 0,
-    this.bottleSeats = const [],
-    this.bottleAngle,
-    this.bottleDare,
-    this.bottleDareCategory,
-    this.bottleSpunBy,
-    this.charadesPhase,
-    this.charadesTurnId,
+    this.compassSpinning = false,
+    this.compassChosenId,
+    this.compassSeq = 0,
+    this.compassSeats = const [],
+    this.compassAngle,
+    this.compassDare,
+    this.compassDareTier,
+    this.compassThrownBy,
+    this.charadesStage,
+    this.charadesHolderId,
     this.charadesWord,
-    this.charadesCategory,
-    this.charadesEndsAt,
+    this.charadesDeck,
+    this.charadesDeadline,
     this.charadesSeconds = 60,
     this.charadesHits = 0,
     this.charadesMisses = 0,
@@ -563,64 +566,65 @@ class GameTurnSkeleton {
   /// the migration.
   final ReactionEvent? reactionEvent;
 
-  /// Drunk bottle (208_minigame_drunk_bottle): whether the bottle is
-  /// currently spinning on every viewer's screen.
-  final bool bottleSpinning;
+  /// Brújula: true while the needle is mid-throw and every device is
+  /// animating the same sweep.
+  final bool compassSpinning;
 
-  /// Drunk bottle: the participant id the bottle landed on when it last
-  /// stopped (null before the first spin).
-  final String? bottleSelectedId;
+  /// Brújula: the participant the needle settled on after the last throw
+  /// (null until the first stop).
+  final String? compassChosenId;
 
-  /// Drunk bottle: monotonic per-write counter (mirrors [reactionsSeq]) so a
-  /// client can tell a fresh spin/stop from a same-value re-delivery.
-  final int bottleSeq;
+  /// Brújula: monotonic per-write counter (mirrors [reactionsSeq]) so a
+  /// device can distinguish a fresh throw/stop from a repeated delivery of
+  /// the same value.
+  final int compassSeq;
 
-  /// Drunk bottle "pizza" (209_minigame_bottle_pizza): the seating order the
-  /// server dealt for the CURRENT spin. Sector k of the pie (k * 360/n
-  /// degrees wide) belongs to `bottleSeats[k]`, so the drawn
-  /// [bottleAngle] and the announced [bottleSelectedId] always agree. The
-  /// server reshuffles this on every spin — players change seats each throw.
-  final List<String> bottleSeats;
+  /// Brújula: the seating the server shuffled for the CURRENT throw. Wedge k
+  /// of the dial spans `k * 360/n` degrees and belongs to `compassSeats[k]`,
+  /// so the drawn [compassAngle] and the announced [compassChosenId] always
+  /// agree. Reshuffled every throw.
+  final List<String> compassSeats;
 
-  /// Drunk bottle: the resting angle in degrees `[0, 360)` the server drew
-  /// for the last stop (null while spinning / before the first stop). The
-  /// sector containing it owns the round.
-  final double? bottleAngle;
+  /// Brújula: the resting bearing in degrees `[0, 360)` the server drew for
+  /// the last settle (null while spinning / before the first settle). The
+  /// wedge that contains it owns the round.
+  final double? compassAngle;
 
-  /// Drunk bottle: the reto the server drew for the selected player.
-  final String? bottleDare;
+  /// Brújula: the prompt the server drew for the chosen player.
+  final String? compassDare;
 
-  /// Drunk bottle: the reto's category (`suave` / `medio` / `picante` /
-  /// `castigo`) — the UI tags the card with it.
-  final String? bottleDareCategory;
+  /// Brújula: the prompt's tier (`suave` / `medio` / `picante` / `castigo`)
+  /// — the card tags itself with it.
+  final String? compassDareTier;
 
-  /// Drunk bottle: who launched the current spin.
-  final String? bottleSpunBy;
+  /// Brújula: who launched the current throw.
+  final String? compassThrownBy;
 
-  /// The pizza sector index owned by [participantId] for the current spin,
-  /// or -1 when they hold no seat (not dealt in yet).
-  int bottleSeatOf(String participantId) => bottleSeats.indexOf(participantId);
+  /// Which dial wedge [participantId] was dealt into this throw, or -1 when
+  /// they are not seated on the dial.
+  int compassSeatOf(String participantId) =>
+      compassSeats.indexOf(participantId);
 
-  // One player holds the phone on their forehead while the room acts the
-  // word out; the turn runs against a SERVER-anchored deadline.
+  // Charadas: one player holds the phone on their forehead while the room
+  // acts the word out; the turn runs against a SERVER-anchored deadline.
 
-  /// `idle` (nobody playing) / `playing` (a turn is running) / `summary`
-  /// (the turn closed and its score is on the board). Null before the first
-  /// turn of the session.
-  final String? charadesPhase;
+  /// Turn stage: `idle` before anyone starts, `playing` while a turn runs,
+  /// `summary` once it closed and its score is banked. Null until the session
+  /// runs its first turn.
+  final String? charadesStage;
 
   /// The player holding the phone this turn.
-  final String? charadesTurnId;
+  final String? charadesHolderId;
 
   /// The word currently on screen (the guesser must not look).
   final String? charadesWord;
 
-  /// The category the turn was started with (null = every category).
-  final String? charadesCategory;
+  /// The deck the turn was started with (null = every deck).
+  final String? charadesDeck;
 
   /// The SERVER-anchored deadline of the running turn — the client counts
   /// down against this, never against a locally chosen start time.
-  final DateTime? charadesEndsAt;
+  final DateTime? charadesDeadline;
 
   /// The turn length in seconds the starter chose.
   final int charadesSeconds;
@@ -643,11 +647,11 @@ class GameTurnSkeleton {
   final int charadesSeq;
 
   /// Whether a charades turn is running right now.
-  bool get charadesIsPlaying => charadesPhase == 'playing';
+  bool get charadesIsPlaying => charadesStage == 'playing';
 
   /// Whether [participantId] is the one holding the phone.
   bool charadesIsMyTurn(String? participantId) =>
-      participantId != null && participantId == charadesTurnId;
+      participantId != null && participantId == charadesHolderId;
 
   /// The server-drawn player whose turn comes after the current one
   /// (authoritative — the "Siguiente: {name}" indicator).
@@ -707,26 +711,26 @@ class GameTurnSkeleton {
               Map<String, dynamic>.from(json['reactions_event'] as Map),
             )
           : null,
-      bottleSpinning: json['bottle_spinning'] == true,
-      bottleSelectedId: json['bottle_selected_id'] as String?,
-      bottleSeq: _asInt(json['bottle_seq']),
-      bottleSeats: json['bottle_seats'] is List
+      compassSpinning: json['bottle_spinning'] == true,
+      compassChosenId: json['bottle_selected_id'] as String?,
+      compassSeq: _asInt(json['bottle_seq']),
+      compassSeats: json['bottle_seats'] is List
           ? [
               for (final s in json['bottle_seats'] as List)
                 if (s is String && s.isNotEmpty) s,
             ]
           : const [],
-      bottleAngle: json['bottle_angle'] is num
+      compassAngle: json['bottle_angle'] is num
           ? (json['bottle_angle'] as num).toDouble()
           : null,
-      bottleDare: json['bottle_dare'] as String?,
-      bottleDareCategory: json['bottle_dare_category'] as String?,
-      bottleSpunBy: json['bottle_spun_by'] as String?,
-      charadesPhase: json['charades_phase'] as String?,
-      charadesTurnId: json['charades_turn_id'] as String?,
+      compassDare: json['bottle_dare'] as String?,
+      compassDareTier: json['bottle_dare_category'] as String?,
+      compassThrownBy: json['bottle_spun_by'] as String?,
+      charadesStage: json['charades_phase'] as String?,
+      charadesHolderId: json['charades_turn_id'] as String?,
       charadesWord: json['charades_word'] as String?,
-      charadesCategory: json['charades_category'] as String?,
-      charadesEndsAt: DateTime.tryParse(
+      charadesDeck: json['charades_category'] as String?,
+      charadesDeadline: DateTime.tryParse(
         json['charades_ends_at'] as String? ?? '',
       ),
       charadesSeconds: _asInt(json['charades_seconds']) > 0

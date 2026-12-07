@@ -3677,20 +3677,50 @@ abstract class AppLocalizations {
   /// Game #4 name (Drunk Bottle)
   ///
   /// In es, this message translates to:
-  /// **'Botella'**
+  /// **'Brújula'**
   String get minigamesGameDrunkBottle;
 
   /// Game #4 one-line tagline
   ///
   /// In es, this message translates to:
-  /// **'Gira la botella y veamos a quién apunta'**
+  /// **'Lanza la aguja y mira a quién apunta'**
   String get minigamesGameDrunkBottleTagline;
 
   /// Game #4 explanation on the dedicated game page
   ///
   /// In es, this message translates to:
-  /// **'Gira la botella: a quien apunte le toca cumplir. Ideal para reuniones con amigos.'**
+  /// **'Una aguja gira sobre un dial con todos los jugadores; el sector donde se detiene recibe la consigna. Una versión tranquila del clásico juego en ronda.'**
   String get minigamesGameDrunkBottleExplanation;
+
+  /// Compass: start the throw
+  ///
+  /// In es, this message translates to:
+  /// **'Lanzar la aguja'**
+  String get brujulaSpin;
+
+  /// Compass: stop the throw and reveal the seat
+  ///
+  /// In es, this message translates to:
+  /// **'Parar'**
+  String get brujulaStop;
+
+  /// Compass: status while the throw runs
+  ///
+  /// In es, this message translates to:
+  /// **'La aguja está girando…'**
+  String get brujulaSpinning;
+
+  /// Compass: who the needle landed on
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta a {name}'**
+  String brujulaLandedOn(String name);
+
+  /// Compass: minimum players notice
+  ///
+  /// In es, this message translates to:
+  /// **'La brújula necesita al menos 3 jugadores.'**
+  String get brujulaMinPlayers;
 
   /// Drunk bottle: button that starts the spin
   ///
@@ -4091,13 +4121,13 @@ abstract class AppLocalizations {
   /// Game #6 one-line tagline
   ///
   /// In es, this message translates to:
-  /// **'Adivina cuál es la única verdad'**
+  /// **'Descubre la única frase verdadera'**
   String get minigamesGameTwoLiesOneTruthTagline;
 
   /// Game #6 explanation on the dedicated game page
   ///
   /// In es, this message translates to:
-  /// **'El protagonista escribe 3 afirmaciones sobre sí mismo: 2 mentiras y 1 verdad. Los demás deben adivinar cuál es la real.'**
+  /// **'Un jugador afirma tres cosas sobre sí mismo: dos son inventadas y una es real. La mesa decide cuál es cierta.'**
   String get minigamesGameTwoLiesOneTruthExplanation;
 
   /// Per-game page: the game is meant to be played with friends
@@ -5231,13 +5261,13 @@ abstract class AppLocalizations {
   /// Lobby: host's Start is blocked until every other player is ready (2+ names)
   ///
   /// In es, this message translates to:
-  /// **'Falta que {names} marquen Listo'**
+  /// **'Esperando a que {names} estén listos'**
   String minigamesWaitingReady(String names);
 
   /// Lobby: host's Start is blocked until every other player is ready (one name)
   ///
   /// In es, this message translates to:
-  /// **'Falta que {name} marque Listo'**
+  /// **'Esperando a que {name} esté listo'**
   String minigamesWaitingReadyOne(String name);
 
   /// Rules sheet heading, shared by every game
@@ -5255,73 +5285,73 @@ abstract class AppLocalizations {
   /// Rules step for the truthDare sheet
   ///
   /// In es, this message translates to:
-  /// **'Cada ronda le toca a una persona: elige Verdad o Reto.'**
+  /// **'Cada turno un jugador está en la mira y elige Verdad o Reto.'**
   String get truthDareRule1;
 
   /// Rules step for the truthDare sheet
   ///
   /// In es, this message translates to:
-  /// **'La app saca al azar una pregunta o un reto.'**
+  /// **'La app reparte una pregunta o un reto al azar.'**
   String get truthDareRule2;
 
   /// Rules step for the truthDare sheet
   ///
   /// In es, this message translates to:
-  /// **'Responde o cúmplelo y envía tu respuesta al grupo.'**
+  /// **'Responde con sinceridad o cumple el reto, luego envía tu respuesta.'**
   String get truthDareRule3;
 
   /// Rules step for the truthDare sheet
   ///
   /// In es, this message translates to:
-  /// **'Los demás reaccionan y el turno pasa al siguiente.'**
+  /// **'La mesa reacciona y el foco pasa al siguiente jugador.'**
   String get truthDareRule4;
 
   /// Rules step for the bottle sheet
   ///
   /// In es, this message translates to:
-  /// **'La mesa se reparte en porciones: una por jugador.'**
+  /// **'Cada jugador tiene un sector del dial.'**
   String get bottleRule1;
 
   /// Rules step for the bottle sheet
   ///
   /// In es, this message translates to:
-  /// **'Toca Girar y, cuando quieras, toca Parar.'**
+  /// **'Toca para lanzar la aguja y vuelve a tocar Parar cuando quieras.'**
   String get bottleRule2;
 
   /// Rules step for the bottle sheet
   ///
   /// In es, this message translates to:
-  /// **'La botella frena sola: la porción que señala es la elegida.'**
+  /// **'La aguja se detiene sola; el sector donde queda es el elegido.'**
   String get bottleRule3;
 
   /// Rules step for the bottle sheet
   ///
   /// In es, this message translates to:
-  /// **'Esa persona cumple el reto que aparece y se vuelve a girar.'**
+  /// **'Ese jugador cumple la consigna que aparece y empieza el siguiente lanzamiento.'**
   String get bottleRule4;
 
   /// Rules step for the twoLies sheet
   ///
   /// In es, this message translates to:
-  /// **'Cada ronda le toca a una persona: escribe 3 afirmaciones sobre sí misma.'**
+  /// **'En cada turno un jugador escribe tres frases sobre sí mismo.'**
   String get twoLiesRule1;
 
   /// Rules step for the twoLies sheet
   ///
   /// In es, this message translates to:
-  /// **'Dos son mentira y una es verdad. Nadie más las ve mientras las escribe.'**
+  /// **'Dos son mentira y una es verdad; quedan ocultas mientras escribe.'**
   String get twoLiesRule2;
 
   /// Rules step for the twoLies sheet
   ///
   /// In es, this message translates to:
-  /// **'Los demás votan cuál creen que es la verdadera.'**
+  /// **'Los demás votan por la frase que creen verdadera.'**
   String get twoLiesRule3;
 
   /// Rules step for the twoLies sheet
   ///
   /// In es, this message translates to:
-  /// **'Se revela la respuesta, se reparten puntos y pasa el turno.'**
+  /// **'Se revela la verdad, se reparten puntos y pasa el turno.'**
   String get twoLiesRule4;
 
   /// Partida lobby: shown before the creator starts the game
@@ -5516,76 +5546,52 @@ abstract class AppLocalizations {
   /// **'No se pudo guardar la preferencia.'**
   String get minigamesInviteFriendsOnlySaveError;
 
-  /// Button to navigate to an ongoing game from the lobby
+  /// Subject editor instructions for Two Truths
   ///
   /// In es, this message translates to:
-  /// **'Ir a la partida'**
-  String get minigamesGoToGame;
+  /// **'Escribe dos mentiras y una verdad sobre ti, en cualquier orden. Marca la verdadera.'**
+  String get minigamesTwoLiesInstructions;
 
-  /// Header for each statement input
+  /// Subject editor submit button
   ///
   /// In es, this message translates to:
-  /// **'Afirmación {number}'**
-  String minigamesTwoLiesStatementNumber(int number);
+  /// **'Enviar mis frases'**
+  String get minigamesTwoLiesSubmitStatements;
 
-  /// Snackbar prompt shown when submitting without marking the truth statement
+  /// Placeholder for each statement field
   ///
   /// In es, this message translates to:
-  /// **'Marca cuál es la verdad'**
-  String get minigamesTwoLiesMarkTruthPrompt;
+  /// **'Frase {n}'**
+  String minigamesTwoLiesStatementPlaceholder(int n);
 
   /// Header for voters asking which statement is the truth
   ///
   /// In es, this message translates to:
-  /// **'¿Cuál de estas 3 afirmaciones es LA VERDAD?'**
+  /// **'¿Cuál frase crees que es la verdad?'**
   String get minigamesTwoLiesGuessPrompt;
-
-  /// Hint telling the subject to long-press a card to mark their true statement
-  ///
-  /// In es, this message translates to:
-  /// **'Mantén pulsada una tarjeta para marcar tu verdad'**
-  String get minigamesTwoLiesHoldHint;
-
-  /// Button to confirm vote for the selected statement
-  ///
-  /// In es, this message translates to:
-  /// **'Votar por esta opción'**
-  String get minigamesTwoLiesVoteConfirm;
-
-  /// Badge showing that voter's guess has been recorded
-  ///
-  /// In es, this message translates to:
-  /// **'Tu voto está registrado'**
-  String get minigamesTwoLiesVoteConfirmed;
 
   /// Badge marking the revealed true statement
   ///
   /// In es, this message translates to:
-  /// **'LA VERDAD'**
+  /// **'VERDAD'**
   String get minigamesTwoLiesTruthBadge;
-
-  /// Badge marking a revealed lie statement
-  ///
-  /// In es, this message translates to:
-  /// **'MENTIRA'**
-  String get minigamesTwoLiesLieBadge;
 
   /// Waiting message shown to non-subjects while subject is writing
   ///
   /// In es, this message translates to:
-  /// **'{name} está escribiendo sus 3 afirmaciones...'**
+  /// **'{name} está eligiendo sus frases…'**
   String minigamesTwoLiesWaitingSubject(String name);
 
   /// Tally shown to the subject after submitting
   ///
   /// In es, this message translates to:
-  /// **'Esperando los votos de los demás... ({voted}/{total})'**
+  /// **'Reuniendo votos… ({voted}/{total})'**
   String minigamesTwoLiesWaitingVotes(int voted, int total);
 
   /// Validation error when some statements are empty
   ///
   /// In es, this message translates to:
-  /// **'Debes completar las 3 afirmaciones'**
+  /// **'Primero completa las tres frases'**
   String get minigamesTwoLiesFillAllError;
 
   /// Attendance code: return button on the already-attended terminal state

@@ -58,10 +58,10 @@ abstract final class RoutePaths {
   static String truthDare(String sessionId) =>
       '/minigames/play/truth-dare/$sessionId';
 
-  static String twoLiesOneTruth(String sessionId) =>
+  static String twoTruths(String sessionId) =>
       '/minigames/play/two-lies/$sessionId';
 
-  static String drunkBottle(String sessionId) =>
+  static String brujula(String sessionId) =>
       '/minigames/play/drunk-bottle/$sessionId';
 
   static String charades(String sessionId) =>

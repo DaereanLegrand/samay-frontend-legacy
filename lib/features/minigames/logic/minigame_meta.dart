@@ -39,7 +39,7 @@ String minigameGameNameLower(AppLocalizations l10n, String? gameType) {
 /// everywhere.
 IconData minigameIcon(MinigameType type) => switch (type) {
   MinigameType.truthDare => Icons.psychology,
-  MinigameType.drunkBottle => Icons.sports_bar,
+  MinigameType.drunkBottle => Icons.explore,
   MinigameType.twoLiesOneTruth => Icons.psychology_alt,
   MinigameType.charades => Icons.theater_comedy,
 };
@@ -160,3 +160,8 @@ String minigameSessionName(
   if (autoTrimmed.isNotEmpty) return autoTrimmed;
   return l10n.minigamesAutoName(index + 1);
 }
+
+/// Minimum participants a Brújula round needs: the needle must be able to
+/// point at someone other than the thrower, so two seats is not enough. The
+/// backend enforces the same floor.
+const int kBrujulaMinPlayers = 3;

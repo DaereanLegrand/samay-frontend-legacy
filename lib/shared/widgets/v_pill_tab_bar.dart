@@ -52,8 +52,8 @@ class VPillTabBar extends StatelessWidget {
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: AppColors.transparent,
         labelColor: context.palette.foreground,
-        // `muted` is 3.66:1 on black — AA-large only, and these are 12px
-        // labels, so unselected tabs were unreadable. `mutedStrong` is AA.
+        // `muted` only clears AA at large sizes; these labels are 12px, so an
+        // unselected tab needs `mutedStrong` to stay legible.
         unselectedLabelColor: context.palette.mutedForeground,
         labelStyle: Theme.of(context).textTheme.labelMedium,
         padding: EdgeInsets.zero,

@@ -1960,15 +1960,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cada jugador elige Verdad o Reto y el grupo decide si cumpliste. Sin escapatoria.';
 
   @override
-  String get minigamesGameDrunkBottle => 'Botella';
+  String get minigamesGameDrunkBottle => 'Brújula';
 
   @override
   String get minigamesGameDrunkBottleTagline =>
-      'Gira la botella y veamos a quién apunta';
+      'Lanza la aguja y mira a quién apunta';
 
   @override
   String get minigamesGameDrunkBottleExplanation =>
-      'Gira la botella: a quien apunte le toca cumplir. Ideal para reuniones con amigos.';
+      'Una aguja gira sobre un dial con todos los jugadores; el sector donde se detiene recibe la consigna. Una versión tranquila del clásico juego en ronda.';
+
+  @override
+  String get brujulaSpin => 'Lanzar la aguja';
+
+  @override
+  String get brujulaStop => 'Parar';
+
+  @override
+  String get brujulaSpinning => 'La aguja está girando…';
+
+  @override
+  String brujulaLandedOn(String name) {
+    return 'Apunta a $name';
+  }
+
+  @override
+  String get brujulaMinPlayers => 'La brújula necesita al menos 3 jugadores.';
 
   @override
   String get minigamesBottleSpin => 'Girar';
@@ -2205,11 +2222,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get minigamesGameTwoLiesOneTruthTagline =>
-      'Adivina cuál es la única verdad';
+      'Descubre la única frase verdadera';
 
   @override
   String get minigamesGameTwoLiesOneTruthExplanation =>
-      'El protagonista escribe 3 afirmaciones sobre sí mismo: 2 mentiras y 1 verdad. Los demás deben adivinar cuál es la real.';
+      'Un jugador afirma tres cosas sobre sí mismo: dos son inventadas y una es real. La mesa decide cuál es cierta.';
 
   @override
   String get minigamesAudienceFriends => 'Para jugar con amigos';
@@ -2844,12 +2861,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String minigamesWaitingReady(String names) {
-    return 'Falta que $names marquen Listo';
+    return 'Esperando a que $names estén listos';
   }
 
   @override
   String minigamesWaitingReadyOne(String name) {
-    return 'Falta que $name marque Listo';
+    return 'Esperando a que $name esté listo';
   }
 
   @override
@@ -2860,47 +2877,49 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get truthDareRule1 =>
-      'Cada ronda le toca a una persona: elige Verdad o Reto.';
+      'Cada turno un jugador está en la mira y elige Verdad o Reto.';
 
   @override
-  String get truthDareRule2 => 'La app saca al azar una pregunta o un reto.';
+  String get truthDareRule2 => 'La app reparte una pregunta o un reto al azar.';
 
   @override
   String get truthDareRule3 =>
-      'Responde o cúmplelo y envía tu respuesta al grupo.';
+      'Responde con sinceridad o cumple el reto, luego envía tu respuesta.';
 
   @override
   String get truthDareRule4 =>
-      'Los demás reaccionan y el turno pasa al siguiente.';
+      'La mesa reacciona y el foco pasa al siguiente jugador.';
 
   @override
-  String get bottleRule1 => 'La mesa se reparte en porciones: una por jugador.';
+  String get bottleRule1 => 'Cada jugador tiene un sector del dial.';
 
   @override
-  String get bottleRule2 => 'Toca Girar y, cuando quieras, toca Parar.';
+  String get bottleRule2 =>
+      'Toca para lanzar la aguja y vuelve a tocar Parar cuando quieras.';
 
   @override
   String get bottleRule3 =>
-      'La botella frena sola: la porción que señala es la elegida.';
+      'La aguja se detiene sola; el sector donde queda es el elegido.';
 
   @override
   String get bottleRule4 =>
-      'Esa persona cumple el reto que aparece y se vuelve a girar.';
+      'Ese jugador cumple la consigna que aparece y empieza el siguiente lanzamiento.';
 
   @override
   String get twoLiesRule1 =>
-      'Cada ronda le toca a una persona: escribe 3 afirmaciones sobre sí misma.';
+      'En cada turno un jugador escribe tres frases sobre sí mismo.';
 
   @override
   String get twoLiesRule2 =>
-      'Dos son mentira y una es verdad. Nadie más las ve mientras las escribe.';
+      'Dos son mentira y una es verdad; quedan ocultas mientras escribe.';
 
   @override
-  String get twoLiesRule3 => 'Los demás votan cuál creen que es la verdadera.';
+  String get twoLiesRule3 =>
+      'Los demás votan por la frase que creen verdadera.';
 
   @override
   String get twoLiesRule4 =>
-      'Se revela la respuesta, se reparten puntos y pasa el turno.';
+      'Se revela la verdad, se reparten puntos y pasa el turno.';
 
   @override
   String get minigamesWaitingForPlayers => 'Esperando jugadores...';
@@ -3013,49 +3032,36 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo guardar la preferencia.';
 
   @override
-  String get minigamesGoToGame => 'Ir a la partida';
+  String get minigamesTwoLiesInstructions =>
+      'Escribe dos mentiras y una verdad sobre ti, en cualquier orden. Marca la verdadera.';
 
   @override
-  String minigamesTwoLiesStatementNumber(int number) {
-    return 'Afirmación $number';
+  String get minigamesTwoLiesSubmitStatements => 'Enviar mis frases';
+
+  @override
+  String minigamesTwoLiesStatementPlaceholder(int n) {
+    return 'Frase $n';
   }
 
   @override
-  String get minigamesTwoLiesMarkTruthPrompt => 'Marca cuál es la verdad';
-
-  @override
   String get minigamesTwoLiesGuessPrompt =>
-      '¿Cuál de estas 3 afirmaciones es LA VERDAD?';
+      '¿Cuál frase crees que es la verdad?';
 
   @override
-  String get minigamesTwoLiesHoldHint =>
-      'Mantén pulsada una tarjeta para marcar tu verdad';
-
-  @override
-  String get minigamesTwoLiesVoteConfirm => 'Votar por esta opción';
-
-  @override
-  String get minigamesTwoLiesVoteConfirmed => 'Tu voto está registrado';
-
-  @override
-  String get minigamesTwoLiesTruthBadge => 'LA VERDAD';
-
-  @override
-  String get minigamesTwoLiesLieBadge => 'MENTIRA';
+  String get minigamesTwoLiesTruthBadge => 'VERDAD';
 
   @override
   String minigamesTwoLiesWaitingSubject(String name) {
-    return '$name está escribiendo sus 3 afirmaciones...';
+    return '$name está eligiendo sus frases…';
   }
 
   @override
   String minigamesTwoLiesWaitingVotes(int voted, int total) {
-    return 'Esperando los votos de los demás... ($voted/$total)';
+    return 'Reuniendo votos… ($voted/$total)';
   }
 
   @override
-  String get minigamesTwoLiesFillAllError =>
-      'Debes completar las 3 afirmaciones';
+  String get minigamesTwoLiesFillAllError => 'Primero completa las tres frases';
 
   @override
   String get codeAlreadyAttendedReturn => 'Regresar';

@@ -1,59 +1,35 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:samay/core/design_tokens/app_colors.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/extensions/error_mapper.dart';
 import 'package:samay/core/providers/auth_provider.dart';
 import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/core/theme/app_palette_context.dart';
+import 'package:samay/features/minigames/local/charades_decks.dart';
 import 'package:samay/features/minigames/logic/minigame_engine.dart';
 import 'package:samay/features/minigames/logic/minigame_meta.dart';
 import 'package:samay/features/minigames/providers/minigames_providers.dart';
+import 'package:samay/features/minigames/widgets/minigame_how_to_sheet.dart';
 import 'package:samay/features/minigames/widgets/minigame_play_header.dart';
 import 'package:samay/features/minigames/widgets/minigame_session_surface.dart';
-import 'package:samay/features/minigames/widgets/minigame_rules_sheet.dart';
 import 'package:samay/l10n/app_localizations.dart';
 import 'package:samay/shared/widgets/state_views.dart';
 import 'package:samay/shared/widgets/v_button.dart';
-import 'package:samay/shared/widgets/v_card.dart';
-import 'package:samay/shared/widgets/v_chip.dart';
 import 'package:samay/shared/widgets/v_header_bar.dart';
-import 'package:samay/core/theme/app_palette_context.dart';
 
-/// The word categories a turn can be drawn from — wire value (as seeded in
-/// `minigame_prompts.category`) plus its localized label. A null wire value
-/// means "every category".
-const List<({String? wire, String labelKey})> kCharadesCategories = [
-  (wire: null, labelKey: 'todas'),
-  (wire: 'peliculas', labelKey: 'peliculas'),
-  (wire: 'animales', labelKey: 'animales'),
-  (wire: 'acciones', labelKey: 'acciones'),
-  (wire: 'objetos', labelKey: 'objetos'),
-  (wire: 'famosos', labelKey: 'famosos'),
-  (wire: 'fiesta', labelKey: 'fiesta'),
-];
-
-/// Turn lengths offered by the starter.
-const List<int> kCharadesDurations = [30, 60, 90];
-
-String _categoryLabel(AppLocalizations l10n, String key) => switch (key) {
-  'peliculas' => l10n.charadesCategoryPeliculas,
-  'animales' => l10n.charadesCategoryAnimales,
-  'acciones' => l10n.charadesCategoryAcciones,
-  'objetos' => l10n.charadesCategoryObjetos,
-  'famosos' => l10n.charadesCategoryFamosos,
-  'fiesta' => l10n.charadesCategoryFiesta,
-  _ => l10n.charadesCategoryAll,
-};
-
-/// Charadas play screen (211_minigame_charades).
+/// Multi-device Charadas.
 ///
-/// One player holds the phone on their forehead with the screen facing the
-/// room; the room acts the word out and they guess. The turn runs against a
-/// SERVER-anchored deadline so every device shows the same clock, and the
-/// word/score/timer stream to the whole table over the game-state realtime
-/// channel — spectators see exactly what the player is holding up.
+/// One player takes the phone (forehead up) while the room acts the word out.
+/// The turn is anchored to a SERVER deadline shared by every device, and the
+/// current word / hit / miss counters stream live through the game-state
+/// channel, so the whole table sees the same clock and the same word.
+///
+/// The deck catalogue is the owner's [kCharadesDecks] (Peruvian categories), so
+/// single-device and multi-device draw from the same words.
 class CharadesScreen extends ConsumerWidget {
   const CharadesScreen({super.key, required this.sessionId});
 
@@ -62,47 +38,43 @@ class CharadesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final gameState = ref.watch(minigameGameStateProvider(sessionId));
-    final myId =
-        ref.watch(authStateProvider).valueOrNull?.user?['id'] as String?;
+    final state = ref.watch(minigameGameStateProvider(sessionId));
+    final myId = ref.watch(authStateProvider).valueOrNull?.user?['id'] as String?;
     final roster =
         ref.watch(minigameParticipantsProvider(sessionId)).valueOrNull ??
         const <MinigameParticipant>[];
-    final gameNameLower = minigameGameNameLower(
-      l10n,
-      MinigameType.charades.value,
-    );
-    final headerTitle = gameState.when(
+    final nameLower = minigameGameNameLower(l10n, MinigameType.charades.value);
+
+    final title = state.when(
       loading: () => minigameStatusTitle(
         word: l10n.minigamesBarWaiting,
-        secondary: gameNameLower,
+        secondary: nameLower,
         l10n: l10n,
       ),
       error: (_, _) => minigameStatusTitle(
         word: l10n.minigamesBarError,
-        secondary: gameNameLower,
+        secondary: nameLower,
         l10n: l10n,
       ),
-      data: (state) {
-        final s = state.skeleton;
-        if (s.charadesIsPlaying) {
-          final displayName =
-              roster
-                  .where((p) => p.id == s.charadesTurnId)
+      data: (s) {
+        final sk = s.skeleton;
+        if (sk.charadesIsPlaying) {
+          final name = roster
+                  .where((p) => p.id == sk.charadesHolderId)
                   .map((p) => p.username)
                   .firstOrNull ??
               '';
           return minigameTurnTitle(
-            isMine: s.charadesIsMyTurn(myId),
-            displayName: displayName,
-            secondary: gameNameLower,
+            isMine: sk.charadesIsMyTurn(myId),
+            displayName: name,
+            secondary: nameLower,
             l10n: l10n,
           );
         }
-        if (s.charadesPhase == 'summary') {
+        if (sk.charadesStage == 'summary') {
           return minigameStatusTitle(
             word: l10n.charadesTimeUp,
-            secondary: gameNameLower,
+            secondary: nameLower,
             l10n: l10n,
           );
         }
@@ -116,14 +88,18 @@ class CharadesScreen extends ConsumerWidget {
       child: Scaffold(
         backgroundColor: inks.themed ? inks.surface : context.palette.background,
         body: VHeaderBar(
-          titleWidget: headerTitle,
-          title: headerTitle == null ? gameNameLower : null,
-          // "Cómo se juega": the same rules sheet on every game.
-          actions: const [MinigameRulesButton(type: MinigameType.charades)],
-          child: gameState.when(
+          titleWidget: title,
+          title: title == null ? nameLower : null,
+          actions: const [MinigameHowToButton(type: MinigameType.charades)],
+          child: state.when(
             loading: () => const VLoadingView(),
             error: (e, _) => Center(child: Text(e.toAppError().message)),
-            data: (state) => _CharadesBody(sessionId: sessionId, state: state),
+            data: (s) => _CharadesBody(
+              sessionId: sessionId,
+              state: s,
+              myId: myId,
+              roster: roster,
+            ),
           ),
         ),
       ),
@@ -132,82 +108,79 @@ class CharadesScreen extends ConsumerWidget {
 }
 
 class _CharadesBody extends ConsumerStatefulWidget {
-  const _CharadesBody({required this.sessionId, required this.state});
+  const _CharadesBody({
+    required this.sessionId,
+    required this.state,
+    required this.myId,
+    required this.roster,
+  });
 
   final String sessionId;
   final MinigameGameState state;
+  final String? myId;
+  final List<MinigameParticipant> roster;
 
   @override
   ConsumerState<_CharadesBody> createState() => _CharadesBodyState();
 }
 
 class _CharadesBodyState extends ConsumerState<_CharadesBody> {
-  Timer? _tick;
+  Timer? _ticker;
   bool _busy = false;
   bool _closing = false;
 
-  /// Set from the summary's "que juegue otro" so the starter comes back
-  /// without waiting for a server round trip.
-  bool _forceStarter = false;
-
-  String? _category;
+  /// The deck the starter picked (null = all decks).
+  String? _deck;
   int _seconds = 60;
+
+  MinigameGameStateNotifier get _notifier =>
+      ref.read(minigameGameStateProvider(widget.sessionId).notifier);
 
   @override
   void initState() {
     super.initState();
-    // One repaint a second drives the countdown; the deadline itself comes
-    // from the server.
-    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!mounted) return;
-      setState(() {});
-      _autoCloseIfExpired();
-    });
+    _ticker = Timer.periodic(
+      const Duration(milliseconds: 500),
+      (_) => _maybeCloseOnTimeout(),
+    );
   }
 
   @override
   void dispose() {
-    _tick?.cancel();
+    _ticker?.cancel();
     super.dispose();
   }
 
-  Duration get _remaining {
-    final endsAt = widget.state.skeleton.charadesEndsAt;
-    if (endsAt == null) return Duration.zero;
-    final left = endsAt.difference(DateTime.now());
-    return left.isNegative ? Duration.zero : left;
-  }
-
-  /// When the clock runs out the turn has to close so the score lands and the
-  /// table moves on. The player holding the phone closes their own turn;
-  /// anyone else only steps in once the deadline has clearly passed (the RPC
-  /// enforces the same rule).
-  void _autoCloseIfExpired() {
-    final skeleton = widget.state.skeleton;
-    if (!skeleton.charadesIsPlaying || _closing || _busy) return;
-    if (_remaining > Duration.zero) return;
-    final myId = ref.read(authStateProvider).valueOrNull?.user?['id'];
-    if (!skeleton.charadesIsMyTurn(myId as String?)) return;
+  /// Closes a turn whose server deadline passed even if the holder walked away,
+  /// so the table never freezes on an expired clock. Only one client needs to
+  /// win this race; the RPC tolerates a late second call.
+  Future<void> _maybeCloseOnTimeout() async {
+    final sk = widget.state.skeleton;
+    if (!sk.charadesIsPlaying || _closing) return;
+    final deadline = sk.charadesDeadline;
+    if (deadline == null) return;
+    if (DateTime.now().isBefore(deadline)) return;
     _closing = true;
-    unawaited(
-      _run(
-        ref
-            .read(minigameGameStateProvider(widget.sessionId).notifier)
-            .endCharadesTurn,
-      ).whenComplete(() => _closing = false),
-    );
+    try {
+      await _notifier.endCharadesTurn();
+    } catch (_) {
+      // Someone else closed it first; the stream already carries the summary.
+    } finally {
+      _closing = false;
+    }
   }
 
-  Future<void> _run(Future<void> Function() action) async {
+  Future<void> _run(Future<void> Function() op) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      await action();
+      await op();
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.toAppError().message)));
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toAppError().message)));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -215,546 +188,420 @@ class _CharadesBodyState extends ConsumerState<_CharadesBody> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final myId =
-        ref.watch(authStateProvider).valueOrNull?.user?['id'] as String?;
-    final roster =
-        ref.watch(minigameParticipantsProvider(widget.sessionId)).valueOrNull ??
-        const <MinigameParticipant>[];
-    final skeleton = widget.state.skeleton;
-
-    if (skeleton.charadesIsPlaying && !_forceStarter) {
-      return _PlayingView(
-        skeleton: skeleton,
-        roster: roster,
-        isMine: skeleton.charadesIsMyTurn(myId),
-        remaining: _remaining,
+    final sk = widget.state.skeleton;
+    if (sk.charadesIsPlaying) {
+      return _RunningTurn(
+        state: widget.state,
+        isMine: sk.charadesIsMyTurn(widget.myId),
         busy: _busy,
-        onHit: () => _run(
-          () => ref
-              .read(minigameGameStateProvider(widget.sessionId).notifier)
-              .charadesAnswer(correct: true),
-        ),
-        onPass: () => _run(
-          () => ref
-              .read(minigameGameStateProvider(widget.sessionId).notifier)
-              .charadesAnswer(correct: false),
-        ),
-        onFinish: () => _run(
-          ref
-              .read(minigameGameStateProvider(widget.sessionId).notifier)
-              .endCharadesTurn,
-        ),
+        onHit: () => _run(() => _notifier.charadesAnswer(correct: true)),
+        onMiss: () => _run(() => _notifier.charadesAnswer(correct: false)),
+        onStop: () => _run(_notifier.endCharadesTurn),
       );
     }
-
-    if (skeleton.charadesPhase == 'summary' && !_forceStarter) {
-      return _SummaryView(
-        skeleton: skeleton,
-        roster: roster,
-        onNext: () => setState(() => _forceStarter = true),
+    if (sk.charadesStage == 'summary') {
+      return _TurnSummary(
+        state: widget.state,
+        roster: widget.roster,
+        onNext: () => _startTurn(sk.charadesDeck),
       );
     }
-
-    return _StarterView(
-      l10n: l10n,
-      roster: roster,
-      skeleton: skeleton,
-      category: _category,
+    return _Starter(
+      decks: kCharadesDecks,
+      selectedDeck: _deck,
       seconds: _seconds,
       busy: _busy,
-      onCategory: (value) => setState(() => _category = value),
-      onSeconds: (value) => setState(() => _seconds = value),
-      onStart: () {
-        setState(() => _forceStarter = false);
-        _run(
-          () => ref
-              .read(minigameGameStateProvider(widget.sessionId).notifier)
-              .startCharadesTurn(category: _category, seconds: _seconds),
-        );
-      },
+      onDeck: (id) => setState(() => _deck = id),
+      onSeconds: (s) => setState(() => _seconds = s),
+      onStart: () => _startTurn(_deck),
     );
   }
+
+  Future<void> _startTurn(String? deck) => _run(
+    () => _notifier.startCharadesTurn(category: deck, seconds: _seconds),
+  );
 }
 
-/// Rules + category + duration + start. What a player sees before taking the
-/// phone, and what the table falls back to between turns.
-class _StarterView extends StatelessWidget {
-  const _StarterView({
-    required this.l10n,
-    required this.roster,
-    required this.skeleton,
-    required this.category,
+/// The idle screen: pick a deck and a turn length, then take the phone.
+class _Starter extends StatelessWidget {
+  const _Starter({
+    required this.decks,
+    required this.selectedDeck,
     required this.seconds,
     required this.busy,
-    required this.onCategory,
+    required this.onDeck,
     required this.onSeconds,
     required this.onStart,
   });
 
-  final AppLocalizations l10n;
-  final List<MinigameParticipant> roster;
-  final GameTurnSkeleton skeleton;
-  final String? category;
+  final List<CharadesDeck> decks;
+  final String? selectedDeck;
   final int seconds;
   final bool busy;
-  final ValueChanged<String?> onCategory;
+  final ValueChanged<String?> onDeck;
   final ValueChanged<int> onSeconds;
   final VoidCallback onStart;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.screenHorizontal,
+        AppSpacing.lg,
+        AppSpacing.screenHorizontal,
+        AppSpacing.xl,
+      ),
       children: [
-        VCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.theater_comedy,
-                    size: 18,
-                    color: MinigameInks.of(context).primary,
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    l10n.charadesRulesTitle,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              _Rule(number: 1, text: l10n.charadesRule1),
-              _Rule(number: 2, text: l10n.charadesRule2),
-              _Rule(number: 3, text: l10n.charadesRule3),
-              _Rule(number: 4, text: l10n.charadesRule4),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.lg),
         Text(
-          l10n.charadesPickCategory.toUpperCase(),
-          style: Theme.of(context).textTheme.titleSmall,
+          l10n.charadesHoldForehead,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(color: AppColors.softGray),
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        Text(
+          l10n.charadesPickCategory,
+          style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: [
-            for (final c in kCharadesCategories)
-              // VChip is a FilterChip: it owns its tap, so the selection has
-              // to ride onSelected (an outer GestureDetector never sees it).
-              VChip(
-                label: _categoryLabel(l10n, c.labelKey),
-                selected: category == c.wire,
-                onSelected: () => onCategory(c.wire),
+            _DeckChip(
+              label: l10n.charadesCategoryAll,
+              emoji: '🌐',
+              selected: selectedDeck == null,
+              onTap: () => onDeck(null),
+            ),
+            for (final deck in decks)
+              _DeckChip(
+                label: _deckLabel(l10n, deck),
+                emoji: deck.emoji,
+                selected: selectedDeck == deck.id,
+                onTap: () => onDeck(deck.id),
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.xl),
         Text(
-          l10n.charadesDuration.toUpperCase(),
-          style: Theme.of(context).textTheme.titleSmall,
+          l10n.charadesDuration,
+          style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: AppSpacing.sm,
+        Row(
           children: [
-            for (final d in kCharadesDurations)
-              VChip(
-                label: l10n.charadesSeconds(d),
-                selected: seconds == d,
-                onSelected: () => onSeconds(d),
+            for (final s in const [30, 60, 90]) ...[
+              Expanded(
+                child: _SecondsChip(
+                  seconds: s,
+                  selected: seconds == s,
+                  onTap: () => onSeconds(s),
+                ),
               ),
+              if (s != 90) const SizedBox(width: AppSpacing.sm),
+            ],
           ],
         ),
-        if (skeleton.charadesScores.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.lg),
-          _Scoreboard(scores: skeleton.charadesScores, roster: roster),
-        ],
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.xxl),
         VButton.emphasized(
           label: l10n.charadesStartTurn,
           loading: busy,
-          onPressed: onStart,
+          onPressed: busy ? null : onStart,
         ),
-        const SizedBox(height: AppSpacing.xl),
       ],
     );
   }
+
+  static String _deckLabel(AppLocalizations l10n, CharadesDeck deck) {
+    return switch (deck.labelKey) {
+      'Animals' => l10n.charadesCategoryAnimals,
+      'Pop' => l10n.charadesCategoryPop,
+      'Literature' => l10n.charadesCategoryLiterature,
+      'Art' => l10n.charadesCategoryArt,
+      'Sports' => l10n.charadesCategorySports,
+      'Drama' => l10n.charadesCategoryDrama,
+      'Food' => l10n.charadesCategoryFood,
+      _ => deck.id,
+    };
+  }
 }
 
-class _Rule extends StatelessWidget {
-  const _Rule({required this.number, required this.text});
+class _DeckChip extends StatelessWidget {
+  const _DeckChip({
+    required this.label,
+    required this.emoji,
+    required this.selected,
+    required this.onTap,
+  });
 
-  final int number;
-  final String text;
+  final String label;
+  final String emoji;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 20,
-            height: 20,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: MinigameInks.of(context).surfaceAlt,
-            ),
-            child: Text(
-              '$number',
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: MinigameInks.of(context).primary,
-                fontWeight: FontWeight.w700,
-              ),
+    final palette = context.palette;
+    return Material(
+      color: selected ? palette.foreground : palette.surfaceAlt,
+      shape: StadiumBorder(
+        side: BorderSide(
+          color: selected ? Colors.transparent : palette.hairline,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm,
+          ),
+          child: Text(
+            '$emoji  $label',
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: selected ? palette.background : palette.foreground,
             ),
           ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              text,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: AppColors.softGray),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// The running turn: the word big enough for the room to read across a table,
-/// the countdown, and the two calls the guesser makes.
-class _PlayingView extends StatelessWidget {
-  const _PlayingView({
-    required this.skeleton,
-    required this.roster,
-    required this.isMine,
-    required this.remaining,
-    required this.busy,
-    required this.onHit,
-    required this.onPass,
-    required this.onFinish,
+class _SecondsChip extends StatelessWidget {
+  const _SecondsChip({
+    required this.seconds,
+    required this.selected,
+    required this.onTap,
   });
 
-  final GameTurnSkeleton skeleton;
-  final List<MinigameParticipant> roster;
+  final int seconds;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Material(
+      color: selected ? palette.foreground : palette.surfaceAlt,
+      shape: StadiumBorder(
+        side: BorderSide(
+          color: selected ? Colors.transparent : palette.hairline,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+          child: Center(
+            child: Text(
+              '${seconds}s',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: selected ? palette.background : palette.foreground,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The running turn: the current word huge in the middle, a shared clock, and
+/// hit / miss / stop controls for whoever is holding the phone.
+class _RunningTurn extends ConsumerStatefulWidget {
+  const _RunningTurn({
+    required this.state,
+    required this.isMine,
+    required this.busy,
+    required this.onHit,
+    required this.onMiss,
+    required this.onStop,
+  });
+
+  final MinigameGameState state;
   final bool isMine;
-  final Duration remaining;
   final bool busy;
   final VoidCallback onHit;
-  final VoidCallback onPass;
-  final VoidCallback onFinish;
+  final VoidCallback onMiss;
+  final VoidCallback onStop;
+
+  @override
+  ConsumerState<_RunningTurn> createState() => _RunningTurnState();
+}
+
+class _RunningTurnState extends ConsumerState<_RunningTurn> {
+  Timer? _clock;
+
+  @override
+  void initState() {
+    super.initState();
+    _clock = Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => setState(() {}),
+    );
+  }
+
+  @override
+  void dispose() {
+    _clock?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final seconds = remaining.inSeconds;
-    final total = skeleton.charadesSeconds;
-    final fraction = total <= 0 ? 0.0 : (seconds / total).clamp(0.0, 1.0);
-    final urgent = seconds <= 10;
+    final sk = widget.state.skeleton;
+    final remaining = sk.charadesDeadline == null
+        ? sk.charadesSeconds
+        : sk.charadesDeadline!.difference(DateTime.now()).inSeconds.clamp(0, 9999);
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-          child: Column(
+    if (!widget.isMine) {
+      // Spectators watch the word and clock so the room can act it out.
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              l10n.charadesActNow,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text(
+              '$remaining',
+              style: Theme.of(context).textTheme.displayLarge,
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.screenHorizontal,
+        AppSpacing.lg,
+        AppSpacing.screenHorizontal,
+        AppSpacing.xl,
+      ),
+      child: Column(
+        children: [
+          Text('$remaining', style: Theme.of(context).textTheme.displayMedium),
+          const Spacer(),
+          Text(
+            sk.charadesWord ?? '',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.displayLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            '${sk.charadesHits} ✓   ${sk.charadesMisses} ✗',
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(color: AppColors.softGray),
+          ),
+          const Spacer(),
+          Row(
             children: [
-              // Countdown: the number plus a bar that drains with it.
-              Text(
-                '$seconds',
-                style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                  color: urgent
-                      ? AppColors.glowPink
-                      : MinigameInks.of(context).primary,
+              Expanded(
+                child: VButton.outlined(
+                  label: l10n.charadesPass,
+                  onPressed: widget.busy ? null : _haptic(widget.onMiss),
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(3),
-                child: LinearProgressIndicator(
-                  value: fraction,
-                  minHeight: 5,
-                  backgroundColor: MinigameInks.of(context).hairline,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    urgent
-                        ? AppColors.glowPink
-                        : MinigameInks.of(context).primary,
-                  ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: VButton.emphasized(
+                  label: l10n.charadesHit,
+                  onPressed: widget.busy ? null : _haptic(widget.onHit),
                 ),
               ),
             ],
           ),
-        ),
-        Expanded(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  skeleton.charadesWord ?? '',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    color: MinigameInks.of(context).primary,
-                  ),
-                ),
-              ),
-            ),
+          const SizedBox(height: AppSpacing.md),
+          TextButton(
+            onPressed: widget.busy ? null : widget.onStop,
+            child: Text(l10n.charadesFinish),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _Tally(
-                label: l10n.charadesHit,
-                value: skeleton.charadesHits,
-                color: AppColors.mint,
-              ),
-              const SizedBox(width: AppSpacing.xl),
-              _Tally(
-                label: l10n.charadesPass,
-                value: skeleton.charadesMisses,
-                color: MinigameInks.of(context).muted,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        if (isMine)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              0,
-              AppSpacing.lg,
-              AppSpacing.md,
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: 64,
-                        child: VButton.outlined(
-                          label: l10n.charadesPass,
-                          onPressed: busy ? null : onPass,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: SizedBox(
-                        height: 64,
-                        child: VButton.emphasized(
-                          label: l10n.charadesHit,
-                          onPressed: busy ? null : onHit,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                TextButton(
-                  onPressed: busy ? null : onFinish,
-                  child: Text(
-                    l10n.charadesFinish,
-                    style: TextStyle(color: MinigameInks.of(context).muted),
-                  ),
-                ),
-              ],
-            ),
-          )
-        else
-          const SizedBox(height: AppSpacing.xl),
-      ],
+        ],
+      ),
     );
   }
+
+  VoidCallback _haptic(VoidCallback action) => () {
+    HapticFeedback.selectionClick();
+    action();
+  };
 }
 
-class _Tally extends StatelessWidget {
-  const _Tally({required this.label, required this.value, required this.color});
-
-  final String label;
-  final int value;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          '$value',
-          style: Theme.of(
-            context,
-          ).textTheme.headlineMedium?.copyWith(color: color),
-        ),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: MinigameInks.of(context).muted,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// What the turn produced: the score, every word it went through, and the
-/// running scoreboard.
-class _SummaryView extends StatelessWidget {
-  const _SummaryView({
-    required this.skeleton,
+/// The turn closed: its word-by-word record and the running scoreboard.
+class _TurnSummary extends StatelessWidget {
+  const _TurnSummary({
+    required this.state,
     required this.roster,
     required this.onNext,
   });
 
-  final GameTurnSkeleton skeleton;
+  final MinigameGameState state;
   final List<MinigameParticipant> roster;
   final VoidCallback onNext;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final sk = state.skeleton;
+    final byId = {for (final p in roster) p.id: p.username};
+    final scores = sk.charadesScores.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.screenHorizontal,
+        AppSpacing.lg,
+        AppSpacing.screenHorizontal,
+        AppSpacing.xl,
+      ),
       children: [
+        Text(l10n.charadesTimeUp, style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: AppSpacing.lg),
-        Text(
-          l10n.charadesTimeUp,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            color: MinigameInks.of(context).primary,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          l10n.charadesTurnScore(skeleton.charadesHits),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: MinigameInks.of(context).muted,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        if (skeleton.charadesLog.isNotEmpty)
-          VCard(
-            child: Column(
+        for (final e in sk.charadesLog)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
               children: [
-                for (final entry in skeleton.charadesLog)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(
-                      children: [
-                        Icon(
-                          entry.correct ? Icons.check_circle : Icons.cancel,
-                          size: 16,
-                          color: entry.correct
-                              ? AppColors.mint
-                              : context.palette.mutedForeground,
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            entry.word,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: entry.correct
-                                      ? MinigameInks.of(context).primary
-                                      : MinigameInks.of(context).muted,
-                                  decoration: entry.correct
-                                      ? null
-                                      : TextDecoration.lineThrough,
-                                ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                Icon(
+                  e.correct ? Icons.check : Icons.close,
+                  size: 18,
+                  color: e.correct ? AppColors.discoGold : AppColors.softGray,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(child: Text(e.word)),
               ],
             ),
           ),
-        if (skeleton.charadesScores.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.lg),
-          _Scoreboard(scores: skeleton.charadesScores, roster: roster),
-        ],
         const SizedBox(height: AppSpacing.xl),
-        VButton.emphasized(label: l10n.charadesNextPlayer, onPressed: onNext),
-        const SizedBox(height: AppSpacing.xl),
-      ],
-    );
-  }
-}
-
-/// Session scoreboard, best first.
-class _Scoreboard extends StatelessWidget {
-  const _Scoreboard({required this.scores, required this.roster});
-
-  final Map<String, int> scores;
-  final List<MinigameParticipant> roster;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final rows = scores.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
         Text(
-          l10n.charadesScoreboard.toUpperCase(),
-          style: Theme.of(context).textTheme.titleSmall,
+          l10n.charadesScoreboard,
+          style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: AppSpacing.sm),
-        VCard(
-          child: Column(
-            children: [
-              for (var i = 0; i < rows.length; i++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 22,
-                        child: Text(
-                          '${i + 1}',
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: MinigameInks.of(context).muted),
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          roster
-                                  .where((p) => p.id == rows[i].key)
-                                  .map((p) => p.username)
-                                  .firstOrNull ??
-                              '—',
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: MinigameInks.of(context).primary,
-                              ),
-                        ),
-                      ),
-                      Text(
-                        '${rows[i].value}',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: MinigameInks.of(context).primary,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
+        for (final e in scores)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(byId[e.key] ?? e.key),
+                Text('${e.value}'),
+              ],
+            ),
           ),
-        ),
+        const SizedBox(height: AppSpacing.xxl),
+        VButton.emphasized(label: l10n.charadesNextPlayer, onPressed: onNext),
       ],
     );
   }

@@ -239,12 +239,10 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen> {
             child: SafeArea(
               bottom: false,
               child: Padding(
-                // SafeArea contributes nothing where the platform reports no
-                // status inset (the web build, and Android in some
-                // full-screen modes), so this overlay sat flush against the
-                // top edge and the group name's ascenders were sliced off.
-                // The same gap every other header reserves keeps the title
-                // whole.
+                // Reserve the header's own top gap: some platforms report no
+                // status-bar inset, and without this the overlay hugs the very
+                // top edge and clips the tops of the title glyphs. This mirrors
+                // the spacing every other header keeps.
                 padding: EdgeInsets.fromLTRB(
                   VHeaderMetrics.titleInset.left,
                   VHeaderMetrics.heroTopPad(MediaQuery.paddingOf(context).top),

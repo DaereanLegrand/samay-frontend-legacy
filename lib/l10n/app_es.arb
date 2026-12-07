@@ -2588,17 +2588,42 @@
   "@minigamesGameTruthDareExplanation": {
     "description": "Game #3 explanation on the dedicated game page"
   },
-  "minigamesGameDrunkBottle": "Botella",
+  "minigamesGameDrunkBottle": "Brújula",
   "@minigamesGameDrunkBottle": {
     "description": "Game #4 name (Drunk Bottle)"
   },
-  "minigamesGameDrunkBottleTagline": "Gira la botella y veamos a quién apunta",
+  "minigamesGameDrunkBottleTagline": "Lanza la aguja y mira a quién apunta",
   "@minigamesGameDrunkBottleTagline": {
     "description": "Game #4 one-line tagline"
   },
-  "minigamesGameDrunkBottleExplanation": "Gira la botella: a quien apunte le toca cumplir. Ideal para reuniones con amigos.",
+  "minigamesGameDrunkBottleExplanation": "Una aguja gira sobre un dial con todos los jugadores; el sector donde se detiene recibe la consigna. Una versión tranquila del clásico juego en ronda.",
   "@minigamesGameDrunkBottleExplanation": {
     "description": "Game #4 explanation on the dedicated game page"
+  },
+  "brujulaSpin": "Lanzar la aguja",
+  "@brujulaSpin": {
+    "description": "Compass: start the throw"
+  },
+  "brujulaStop": "Parar",
+  "@brujulaStop": {
+    "description": "Compass: stop the throw and reveal the seat"
+  },
+  "brujulaSpinning": "La aguja está girando…",
+  "@brujulaSpinning": {
+    "description": "Compass: status while the throw runs"
+  },
+  "brujulaLandedOn": "Apunta a {name}",
+  "@brujulaLandedOn": {
+    "description": "Compass: who the needle landed on",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brujulaMinPlayers": "La brújula necesita al menos 3 jugadores.",
+  "@brujulaMinPlayers": {
+    "description": "Compass: minimum players notice"
   },
   "minigamesBottleSpin": "Girar",
   "@minigamesBottleSpin": {
@@ -2915,11 +2940,11 @@
   "@minigamesGameTwoLiesOneTruth": {
     "description": "Game #6 name (Two Lies, One Truth)"
   },
-  "minigamesGameTwoLiesOneTruthTagline": "Adivina cuál es la única verdad",
+  "minigamesGameTwoLiesOneTruthTagline": "Descubre la única frase verdadera",
   "@minigamesGameTwoLiesOneTruthTagline": {
     "description": "Game #6 one-line tagline"
   },
-  "minigamesGameTwoLiesOneTruthExplanation": "El protagonista escribe 3 afirmaciones sobre sí mismo: 2 mentiras y 1 verdad. Los demás deben adivinar cuál es la real.",
+  "minigamesGameTwoLiesOneTruthExplanation": "Un jugador afirma tres cosas sobre sí mismo: dos son inventadas y una es real. La mesa decide cuál es cierta.",
   "@minigamesGameTwoLiesOneTruthExplanation": {
     "description": "Game #6 explanation on the dedicated game page"
   },
@@ -3797,7 +3822,7 @@
   "@minigamesStartOnlyCreator": {
     "description": "Partida lobby: error when a non-creator tries to start"
   },
-  "minigamesWaitingReady": "Falta que {names} marquen Listo",
+  "minigamesWaitingReady": "Esperando a que {names} estén listos",
   "@minigamesWaitingReady": {
     "description": "Lobby: host's Start is blocked until every other player is ready (2+ names)",
     "placeholders": {
@@ -3806,7 +3831,7 @@
       }
     }
   },
-  "minigamesWaitingReadyOne": "Falta que {name} marque Listo",
+  "minigamesWaitingReadyOne": "Esperando a que {name} esté listo",
   "@minigamesWaitingReadyOne": {
     "description": "Lobby: host's Start is blocked until every other player is ready (one name)",
     "placeholders": {
@@ -3823,51 +3848,51 @@
   "@minigamesRulesAction": {
     "description": "Play-screen action that opens the rules sheet"
   },
-  "truthDareRule1": "Cada ronda le toca a una persona: elige Verdad o Reto.",
+  "truthDareRule1": "Cada turno un jugador está en la mira y elige Verdad o Reto.",
   "@truthDareRule1": {
     "description": "Rules step for the truthDare sheet"
   },
-  "truthDareRule2": "La app saca al azar una pregunta o un reto.",
+  "truthDareRule2": "La app reparte una pregunta o un reto al azar.",
   "@truthDareRule2": {
     "description": "Rules step for the truthDare sheet"
   },
-  "truthDareRule3": "Responde o cúmplelo y envía tu respuesta al grupo.",
+  "truthDareRule3": "Responde con sinceridad o cumple el reto, luego envía tu respuesta.",
   "@truthDareRule3": {
     "description": "Rules step for the truthDare sheet"
   },
-  "truthDareRule4": "Los demás reaccionan y el turno pasa al siguiente.",
+  "truthDareRule4": "La mesa reacciona y el foco pasa al siguiente jugador.",
   "@truthDareRule4": {
     "description": "Rules step for the truthDare sheet"
   },
-  "bottleRule1": "La mesa se reparte en porciones: una por jugador.",
+  "bottleRule1": "Cada jugador tiene un sector del dial.",
   "@bottleRule1": {
     "description": "Rules step for the bottle sheet"
   },
-  "bottleRule2": "Toca Girar y, cuando quieras, toca Parar.",
+  "bottleRule2": "Toca para lanzar la aguja y vuelve a tocar Parar cuando quieras.",
   "@bottleRule2": {
     "description": "Rules step for the bottle sheet"
   },
-  "bottleRule3": "La botella frena sola: la porción que señala es la elegida.",
+  "bottleRule3": "La aguja se detiene sola; el sector donde queda es el elegido.",
   "@bottleRule3": {
     "description": "Rules step for the bottle sheet"
   },
-  "bottleRule4": "Esa persona cumple el reto que aparece y se vuelve a girar.",
+  "bottleRule4": "Ese jugador cumple la consigna que aparece y empieza el siguiente lanzamiento.",
   "@bottleRule4": {
     "description": "Rules step for the bottle sheet"
   },
-  "twoLiesRule1": "Cada ronda le toca a una persona: escribe 3 afirmaciones sobre sí misma.",
+  "twoLiesRule1": "En cada turno un jugador escribe tres frases sobre sí mismo.",
   "@twoLiesRule1": {
     "description": "Rules step for the twoLies sheet"
   },
-  "twoLiesRule2": "Dos son mentira y una es verdad. Nadie más las ve mientras las escribe.",
+  "twoLiesRule2": "Dos son mentira y una es verdad; quedan ocultas mientras escribe.",
   "@twoLiesRule2": {
     "description": "Rules step for the twoLies sheet"
   },
-  "twoLiesRule3": "Los demás votan cuál creen que es la verdadera.",
+  "twoLiesRule3": "Los demás votan por la frase que creen verdadera.",
   "@twoLiesRule3": {
     "description": "Rules step for the twoLies sheet"
   },
-  "twoLiesRule4": "Se revela la respuesta, se reparten puntos y pasa el turno.",
+  "twoLiesRule4": "Se revela la verdad, se reparten puntos y pasa el turno.",
   "@twoLiesRule4": {
     "description": "Rules step for the twoLies sheet"
   },
@@ -4014,48 +4039,32 @@
   "@minigamesInviteFriendsOnlySaveError": {
     "description": "Settings snackbar when persisting the friends-only invite switch fails"
   },
-  "minigamesGoToGame": "Ir a la partida",
-  "@minigamesGoToGame": {
-    "description": "Button to navigate to an ongoing game from the lobby"
+  "minigamesTwoLiesInstructions": "Escribe dos mentiras y una verdad sobre ti, en cualquier orden. Marca la verdadera.",
+  "@minigamesTwoLiesInstructions": {
+    "description": "Subject editor instructions for Two Truths"
   },
-  "minigamesTwoLiesStatementNumber": "Afirmación {number}",
-  "@minigamesTwoLiesStatementNumber": {
-    "description": "Header for each statement input",
+  "minigamesTwoLiesSubmitStatements": "Enviar mis frases",
+  "@minigamesTwoLiesSubmitStatements": {
+    "description": "Subject editor submit button"
+  },
+  "minigamesTwoLiesStatementPlaceholder": "Frase {n}",
+  "@minigamesTwoLiesStatementPlaceholder": {
+    "description": "Placeholder for each statement field",
     "placeholders": {
-      "number": {
+      "n": {
         "type": "int"
       }
     }
   },
-  "minigamesTwoLiesMarkTruthPrompt": "Marca cuál es la verdad",
-  "@minigamesTwoLiesMarkTruthPrompt": {
-    "description": "Snackbar prompt shown when submitting without marking the truth statement"
-  },
-  "minigamesTwoLiesGuessPrompt": "¿Cuál de estas 3 afirmaciones es LA VERDAD?",
+  "minigamesTwoLiesGuessPrompt": "¿Cuál frase crees que es la verdad?",
   "@minigamesTwoLiesGuessPrompt": {
     "description": "Header for voters asking which statement is the truth"
   },
-  "minigamesTwoLiesHoldHint": "Mantén pulsada una tarjeta para marcar tu verdad",
-  "@minigamesTwoLiesHoldHint": {
-    "description": "Hint telling the subject to long-press a card to mark their true statement"
-  },
-  "minigamesTwoLiesVoteConfirm": "Votar por esta opción",
-  "@minigamesTwoLiesVoteConfirm": {
-    "description": "Button to confirm vote for the selected statement"
-  },
-  "minigamesTwoLiesVoteConfirmed": "Tu voto está registrado",
-  "@minigamesTwoLiesVoteConfirmed": {
-    "description": "Badge showing that voter's guess has been recorded"
-  },
-  "minigamesTwoLiesTruthBadge": "LA VERDAD",
+  "minigamesTwoLiesTruthBadge": "VERDAD",
   "@minigamesTwoLiesTruthBadge": {
     "description": "Badge marking the revealed true statement"
   },
-  "minigamesTwoLiesLieBadge": "MENTIRA",
-  "@minigamesTwoLiesLieBadge": {
-    "description": "Badge marking a revealed lie statement"
-  },
-  "minigamesTwoLiesWaitingSubject": "{name} está escribiendo sus 3 afirmaciones...",
+  "minigamesTwoLiesWaitingSubject": "{name} está eligiendo sus frases…",
   "@minigamesTwoLiesWaitingSubject": {
     "description": "Waiting message shown to non-subjects while subject is writing",
     "placeholders": {
@@ -4064,7 +4073,7 @@
       }
     }
   },
-  "minigamesTwoLiesWaitingVotes": "Esperando los votos de los demás... ({voted}/{total})",
+  "minigamesTwoLiesWaitingVotes": "Reuniendo votos… ({voted}/{total})",
   "@minigamesTwoLiesWaitingVotes": {
     "description": "Tally shown to the subject after submitting",
     "placeholders": {
@@ -4076,7 +4085,7 @@
       }
     }
   },
-  "minigamesTwoLiesFillAllError": "Debes completar las 3 afirmaciones",
+  "minigamesTwoLiesFillAllError": "Primero completa las tres frases",
   "@minigamesTwoLiesFillAllError": {
     "description": "Validation error when some statements are empty"
   },

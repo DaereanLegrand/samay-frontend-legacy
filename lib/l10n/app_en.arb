@@ -2588,15 +2588,15 @@
   "@minigamesGameTruthDareExplanation": {
     "description": "Game #3 explanation on the dedicated game page"
   },
-  "minigamesGameDrunkBottle": "Drunk Bottle",
+  "minigamesGameDrunkBottle": "Brújula",
   "@minigamesGameDrunkBottle": {
     "description": "Game #4 name (Drunk Bottle)"
   },
-  "minigamesGameDrunkBottleTagline": "Spin the bottle and see who it points to",
+  "minigamesGameDrunkBottleTagline": "Throw the needle and see who it points to",
   "@minigamesGameDrunkBottleTagline": {
     "description": "Game #4 one-line tagline"
   },
-  "minigamesGameDrunkBottleExplanation": "Spin the bottle: whoever it points to has to take it on. Perfect for hangouts with friends.",
+  "minigamesGameDrunkBottleExplanation": "A compass needle spins over a dial of everyone playing; the wedge it settles on takes the prompt. A calmer take on the classic circle game.",
   "@minigamesGameDrunkBottleExplanation": {
     "description": "Game #4 explanation on the dedicated game page"
   },
@@ -2604,11 +2604,11 @@
   "@minigamesGameTwoLiesOneTruth": {
     "description": "Game #6 name (Two Lies, One Truth)"
   },
-  "minigamesGameTwoLiesOneTruthTagline": "Guess which one is the real truth",
+  "minigamesGameTwoLiesOneTruthTagline": "Spot the single true statement",
   "@minigamesGameTwoLiesOneTruthTagline": {
     "description": "Game #6 one-line tagline"
   },
-  "minigamesGameTwoLiesOneTruthExplanation": "The subject writes 3 statements about themselves: 2 lies and 1 truth. The others must guess which one is real.",
+  "minigamesGameTwoLiesOneTruthExplanation": "One player claims three things about themselves — two are invented, one is real. The table decides which is true.",
   "@minigamesGameTwoLiesOneTruthExplanation": {
     "description": "Game #6 explanation on the dedicated game page"
   },
@@ -3486,7 +3486,7 @@
   "@minigamesStartOnlyCreator": {
     "description": "Partida lobby: error when a non-creator tries to start"
   },
-  "minigamesWaitingReady": "Waiting for {names} to tap Ready",
+  "minigamesWaitingReady": "Waiting on {names} to get ready",
   "@minigamesWaitingReady": {
     "description": "Lobby: host's Start is blocked until every other player is ready (2+ names)",
     "placeholders": {
@@ -3495,7 +3495,7 @@
       }
     }
   },
-  "minigamesWaitingReadyOne": "Waiting for {name} to tap Ready",
+  "minigamesWaitingReadyOne": "Waiting on {name} to get ready",
   "@minigamesWaitingReadyOne": {
     "description": "Lobby: host's Start is blocked until every other player is ready (one name)",
     "placeholders": {
@@ -3512,51 +3512,51 @@
   "@minigamesRulesAction": {
     "description": "Play-screen action that opens the rules sheet"
   },
-  "truthDareRule1": "Each round belongs to one player: they pick Truth or Dare.",
+  "truthDareRule1": "One player is on the spot each turn and picks Truth or Dare.",
   "@truthDareRule1": {
     "description": "Rules step for the truthDare sheet"
   },
-  "truthDareRule2": "The app draws a random question or dare.",
+  "truthDareRule2": "The app deals a random question or dare.",
   "@truthDareRule2": {
     "description": "Rules step for the truthDare sheet"
   },
-  "truthDareRule3": "Answer it or do it, then send your reply to the table.",
+  "truthDareRule3": "Answer it honestly or pull off the dare, then post your reply.",
   "@truthDareRule3": {
     "description": "Rules step for the truthDare sheet"
   },
-  "truthDareRule4": "The others react and the turn moves on.",
+  "truthDareRule4": "The table reacts and the spotlight moves to the next player.",
   "@truthDareRule4": {
     "description": "Rules step for the truthDare sheet"
   },
-  "bottleRule1": "The table is split into slices — one per player.",
+  "bottleRule1": "Every player gets a slice of the dial.",
   "@bottleRule1": {
     "description": "Rules step for the bottle sheet"
   },
-  "bottleRule2": "Tap Spin, then tap Stop whenever you like.",
+  "bottleRule2": "Tap to throw the needle, then tap Stop when you feel like it.",
   "@bottleRule2": {
     "description": "Rules step for the bottle sheet"
   },
-  "bottleRule3": "The bottle slows to a halt: the slice it points at is the pick.",
+  "bottleRule3": "The needle coasts to a halt; the slice it settles on is chosen.",
   "@bottleRule3": {
     "description": "Rules step for the bottle sheet"
   },
-  "bottleRule4": "That player does the dare that appears, then you spin again.",
+  "bottleRule4": "That player takes the prompt that appears, then the next throw starts.",
   "@bottleRule4": {
     "description": "Rules step for the bottle sheet"
   },
-  "twoLiesRule1": "Each round belongs to one player: they write 3 statements about themselves.",
+  "twoLiesRule1": "Each turn one player writes three statements about themselves.",
   "@twoLiesRule1": {
     "description": "Rules step for the twoLies sheet"
   },
-  "twoLiesRule2": "Two are lies and one is true. Nobody else sees them while they type.",
+  "twoLiesRule2": "Two are lies and one is true — hidden while they type.",
   "@twoLiesRule2": {
     "description": "Rules step for the twoLies sheet"
   },
-  "twoLiesRule3": "Everyone else votes for the one they think is true.",
+  "twoLiesRule3": "Everyone else votes for the statement they believe.",
   "@twoLiesRule3": {
     "description": "Rules step for the twoLies sheet"
   },
-  "twoLiesRule4": "The answer is revealed, points are shared out and the turn moves on.",
+  "twoLiesRule4": "The truth is revealed, points are shared and the turn passes on.",
   "@twoLiesRule4": {
     "description": "Rules step for the twoLies sheet"
   },
@@ -3703,48 +3703,32 @@
   "@minigamesInviteFriendsOnlySaveError": {
     "description": "Settings snackbar when persisting the friends-only invite switch fails"
   },
-  "minigamesGoToGame": "Go to game",
-  "@minigamesGoToGame": {
-    "description": "Button to navigate to an ongoing game from the lobby"
+  "minigamesTwoLiesInstructions": "Write two lies and one truth about yourself, in any order. Mark the true one.",
+  "@minigamesTwoLiesInstructions": {
+    "description": "Subject editor instructions for Two Truths"
   },
-  "minigamesTwoLiesStatementNumber": "Statement {number}",
-  "@minigamesTwoLiesStatementNumber": {
-    "description": "Header for each statement input",
+  "minigamesTwoLiesSubmitStatements": "Send my statements",
+  "@minigamesTwoLiesSubmitStatements": {
+    "description": "Subject editor submit button"
+  },
+  "minigamesTwoLiesStatementPlaceholder": "Statement {n}",
+  "@minigamesTwoLiesStatementPlaceholder": {
+    "description": "Placeholder for each statement field",
     "placeholders": {
-      "number": {
+      "n": {
         "type": "int"
       }
     }
   },
-  "minigamesTwoLiesMarkTruthPrompt": "Mark which one is the truth",
-  "@minigamesTwoLiesMarkTruthPrompt": {
-    "description": "Snackbar prompt shown when submitting without marking the truth statement"
-  },
-  "minigamesTwoLiesGuessPrompt": "Which of these 3 statements is THE TRUTH?",
+  "minigamesTwoLiesGuessPrompt": "Which statement do you think is the truth?",
   "@minigamesTwoLiesGuessPrompt": {
     "description": "Header for voters asking which statement is the truth"
   },
-  "minigamesTwoLiesHoldHint": "Hold a card to mark your truth",
-  "@minigamesTwoLiesHoldHint": {
-    "description": "Hint telling the subject to long-press a card to mark their true statement"
-  },
-  "minigamesTwoLiesVoteConfirm": "Vote for this option",
-  "@minigamesTwoLiesVoteConfirm": {
-    "description": "Button to confirm vote for the selected statement"
-  },
-  "minigamesTwoLiesVoteConfirmed": "Your vote is recorded",
-  "@minigamesTwoLiesVoteConfirmed": {
-    "description": "Badge showing that voter's guess has been recorded"
-  },
-  "minigamesTwoLiesTruthBadge": "THE TRUTH",
+  "minigamesTwoLiesTruthBadge": "TRUE",
   "@minigamesTwoLiesTruthBadge": {
     "description": "Badge marking the revealed true statement"
   },
-  "minigamesTwoLiesLieBadge": "LIE",
-  "@minigamesTwoLiesLieBadge": {
-    "description": "Badge marking a revealed lie statement"
-  },
-  "minigamesTwoLiesWaitingSubject": "{name} is writing their 3 statements...",
+  "minigamesTwoLiesWaitingSubject": "{name} is choosing their statements…",
   "@minigamesTwoLiesWaitingSubject": {
     "description": "Waiting message shown to non-subjects while subject is writing",
     "placeholders": {
@@ -3753,7 +3737,7 @@
       }
     }
   },
-  "minigamesTwoLiesWaitingVotes": "Waiting for everyone to vote... ({voted}/{total})",
+  "minigamesTwoLiesWaitingVotes": "Collecting votes… ({voted}/{total})",
   "@minigamesTwoLiesWaitingVotes": {
     "description": "Tally shown to the subject after submitting",
     "placeholders": {
@@ -3765,9 +3749,34 @@
       }
     }
   },
-  "minigamesTwoLiesFillAllError": "You must complete all 3 statements",
+  "minigamesTwoLiesFillAllError": "Fill in all three statements first",
   "@minigamesTwoLiesFillAllError": {
     "description": "Validation error when some statements are empty"
+  },
+  "brujulaSpin": "Throw the needle",
+  "@brujulaSpin": {
+    "description": "Compass: start the throw"
+  },
+  "brujulaStop": "Stop",
+  "@brujulaStop": {
+    "description": "Compass: stop the throw and reveal the seat"
+  },
+  "brujulaSpinning": "The needle is spinning…",
+  "@brujulaSpinning": {
+    "description": "Compass: status while the throw runs"
+  },
+  "brujulaLandedOn": "Points to {name}",
+  "@brujulaLandedOn": {
+    "description": "Compass: who the needle landed on",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brujulaMinPlayers": "The compass needs at least 3 players.",
+  "@brujulaMinPlayers": {
+    "description": "Compass: minimum players notice"
   },
   "minigamesBottleSpin": "Spin",
   "@minigamesBottleSpin": {

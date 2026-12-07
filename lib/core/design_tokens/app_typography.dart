@@ -178,14 +178,12 @@ abstract final class AppTypography {
     height: 1.4,
   );
 
-  /// Body copy. Inter regular at 16.
+  /// Long-form body copy: Inter at 16, regular weight.
   ///
-  /// The MVP spec asked for Inter **light** (w300) here and in [bodyMedium].
-  /// On a pure-black background that weight is the app's main legibility
-  /// complaint from real phones: hairline white strokes bloom on OLED and
-  /// wash out under sunlight, and at 14 they stop being readable at arm's
-  /// length. Regular keeps the same metrics, family and colour — only the
-  /// stem width changes — so nothing reflows.
+  /// Regular (w400) rather than light (w300): light strokes shimmer and
+  /// fade on an OLED black page and lose contrast in daylight. Switching the
+  /// stem width keeps the family, metrics and colour intact, so layouts do
+  /// not shift.
   static const TextStyle bodyLarge = TextStyle(
     fontFamily: inter,
     fontSize: 16,
@@ -194,7 +192,7 @@ abstract final class AppTypography {
     height: 1.5,
   );
 
-  /// Secondary body. Inter regular at 14 (see [bodyLarge] on the weight).
+  /// Secondary body text: Inter at 14, regular weight (matching [bodyLarge]).
   static const TextStyle bodyMedium = TextStyle(
     fontFamily: inter,
     fontSize: 14,
@@ -235,8 +233,8 @@ abstract final class AppTypography {
     fontFamily: inter,
     fontSize: 10,
     fontWeight: FontWeight.w500,
-    // 0.12em at 10px was the second-widest tracking; 0.08em keeps the badge
-    // voice without breaking the word apart at the smallest size in the app.
+    // 0.08em: enough tracking to read as a badge label, loose enough that the
+    // smallest text does not fracture into separate letters.
     letterSpacing: 0.8,
     height: 1.3,
   );
@@ -259,10 +257,8 @@ abstract final class AppTypography {
     fontFamily: inter,
     fontSize: 12,
     fontWeight: FontWeight.w600,
-    // 2.0 at 12px is 0.17em — the widest tracking in the app by far, and it
-    // pulled all-caps eyebrows apart into loose letters ("J U G A D O R E S")
-    // that readers have to reassemble. 1.0 (0.08em) still reads as an
-    // eyebrow and stays inside the usual 0.05–0.1em band for small caps.
+    // 0.08em: a section eyebrow needs air but not so much that all-caps words
+    // break into loose letters. This stays inside the usual small-caps band.
     letterSpacing: 1.0,
     color: AppColors.mutedStrong,
   );
@@ -274,7 +270,7 @@ abstract final class AppTypography {
     fontFamily: inter,
     fontSize: 11,
     fontWeight: FontWeight.w600,
-    // Same reason as [sectionLabel]; at 11px the old 2.0 was 0.18em.
+    // Matches [sectionLabel]'s tracking, tuned down for the smaller size.
     letterSpacing: 1.0,
     color: AppColors.mutedStrong,
   );

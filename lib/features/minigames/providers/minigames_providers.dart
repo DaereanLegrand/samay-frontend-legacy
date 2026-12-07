@@ -801,18 +801,18 @@ class MinigameGameStateNotifier
     await refresh();
   }
 
-  /// Drunk bottle (209_minigame_bottle_pizza): launches a spin. The server
-  /// reseats the roster, so every device redraws the pizza in the new order.
-  /// Reloads so the caller's own screen updates immediately; the rest of the
-  /// table gets it over realtime.
-  Future<void> spinBottle() async {
+  /// Brújula: launches a throw. The server reshuffles the dial, so every
+  /// device redraws the seating in the new order. Reloads so the caller's own
+  /// screen updates immediately; the rest of the table gets it over realtime.
+  Future<void> spinCompass() async {
     await _service.spinDrunkBottle(arg);
     await refresh();
   }
 
-  /// Drunk bottle: stops the spin. The server draws the angle, the winning
-  /// sector and the reto — the client only renders what comes back.
-  Future<void> stopBottle() async {
+  /// Brújula: stops the throw. The server draws the resting bearing, the
+  /// wedge it lands in and the prompt — the client only renders what comes
+  /// back.
+  Future<void> stopCompass() async {
     await _service.stopDrunkBottle(arg);
     await refresh();
   }

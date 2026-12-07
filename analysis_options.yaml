@@ -24,6 +24,7 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - .dart_tool/**
 
 linter:
   # The lint rules applied to this project can be customized in the

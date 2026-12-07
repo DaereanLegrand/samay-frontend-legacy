@@ -1,0 +1,11 @@
+Motor de juegos rehecho. La botella ahora es una brújula: la aguja gira sobre
+un dial y señala a un jugador. El juego multijugador, charadas y 2 Mentiras 1
+Verdad se reimplementaron desde cero con una disposición más limpia y una hoja
+"Cómo se juega" compartida.
+
+- Brújula: lanza la aguja, mírala detenerse y el aro recibe la consigna del
+  jugador elegido.
+- Charadas: elige un mazo y un tiempo de turno, toma el teléfono y suma con los
+  botones grandes de acierto/paso mientras la mesa ve el reloj compartido.
+- 2 Mentiras, 1 Verdad: escribe tres frases, marca la verdad y los demás votan
+  desde una tarjeta descifrada.
