@@ -1,10 +1,8 @@
-Games-first home: the app opens on the card deck (drag to cycle, tap the play
-button). Pick how many are playing, type one name per seat, and save the group
-to reuse it next time.
+Refined pass-the-phone play. The Verdad o Reto round now shows the prompt on a
+clean card with a two-line turn header, "Listo" to score and "Pasar" to skip,
+and a per-player round counter. Rounds are now per player (3/5/7 presets plus a
+pencil for any number), so everyone gets the same number of turns.
 
-New in this build:
-- Charadas: hold the phone on your forehead, tilt down for a point and up to
-  pass, with Peruvian categories (animals, pop culture, literature, art,
-  sports, TV, food) and a turn length you choose.
-- Botella: a real spinning bottle on a pizza board.
-- Leaderboard of your pass-the-phone games, kept on the device.
+Setup is leaner: type how many are playing, reuse a saved group with one tap, or
+add people you have played with before. Each game page is a single "Jugar ahora"
+plus your matches.

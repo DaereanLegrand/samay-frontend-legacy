@@ -45,7 +45,7 @@ token changes in code, change it here in the same commit.
   `Color(0xE6000000)` and `Colors.transparent` at lines 106, 116) and the
   bottle artwork in `widgets/bottle_board.dart` (glass/metal gradients, lines
   303-446). `Colors.transparent` / `Colors.white` still appear as semantic
-  clears and marks in `local_lobby_screen.dart` (513, 871, 1267),
+  clears and marks in `local_lobby_screen.dart` (557, 747, 1029, 1421),
   `minigame_session_detail_screen.dart` (995, 1000), `bottle_board.dart:170`
   and `group_theme_colors.dart:9` (`Colors.black` fallback); `app_palette.dart`
   uses `Colors.black`/`Colors.white` only for relative-luminance and contrast
@@ -118,16 +118,24 @@ token changes in code, change it here in the same commit.
   names → save group) use a 3-segment progress bar under the header, a centred
   headline + control block with the action pinned at the bottom inset, and a
   keyboard-first `_BigNameField` (display-size value over a 2px underline).
-  Short fixed choices (rounds, charades duration) are segmented controls
-  (`_Segmented`) with the custom option (`minigamesLobbyCustom`) on its own
-  full-width row (`_CustomValueRow`) that opens a numeric prompt; the charades
-  categories are a 2-column emoji card grid (`_DeckGrid`). The name step counts
-  from 1; its headline is the seat (`minigamesLocalPlayerName`) and the question
-  sits in the field as its hint (`minigamesLobbyNamePrompt`). List rows in the roster are fully tappable cards
-  (rename) with a trailing X (remove) followed by a drag handle
-  (`ReorderableListView`) that reorders the seat — and therefore the turn order.
-  Rename/add/custom use a stateful themed bottom sheet (`_PromptSheet`) that owns
-  its controller.
+  The count step is a typed/stepped `_CountStepper` (no saved groups in the
+  roster): below it sit the "Con quienes has jugado" chips
+  (`_KnownPlayerChip`, one tap adds a seat and fills a check) and the saved
+  groups as a full-width tap row (`_SavedGroups`) that adopts the group and
+  jumps straight to the save step. Short fixed choices (rounds, charades
+  duration) are `_PresetPicker`s: a `_Segmented` of the presets (3 / 5 / 7)
+  beside a circular pencil that opens a numeric prompt (`_PromptSheet`) for any
+  value — there is no separate custom row. The charades categories are a
+  2-column emoji card grid (`_DeckGrid`). The name step counts from 1; its
+  headline is the seat (`minigamesLocalPlayerName`) and the question sits in the
+  field as its hint (`minigamesLobbyNamePrompt`). List rows in the roster are
+  fully tappable cards (rename) with a trailing X (remove) followed by a drag
+  handle (`ReorderableListView`) that reorders the seat — and therefore the turn
+  order. Rename/add/custom use a stateful themed bottom sheet (`_PromptSheet`)
+  that owns its controller.
+- **Rounds are per player.** `LocalRoster.rounds` is rounds *per player*; the
+  match target is `rounds × seats`, so every player takes the same number of
+  turns. The setup shows a `minigamesLobbyRoundsTotal` line under the picker.
 - **Display copy routes through `VDisplayText`** — verbatim case, white
   glyphs, size-token mapping (64/40/32/28).
 - **Header vertical alignment is optical, not geometric.** Every header routes
