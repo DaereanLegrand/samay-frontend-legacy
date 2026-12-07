@@ -22,7 +22,7 @@ import 'package:samay/features/groups/screens/group_theme_screen.dart';
 import 'package:samay/features/groups/screens/invite_screen.dart';
 import 'package:samay/features/minigames/logic/minigame_meta.dart';
 import 'package:samay/features/minigames/screens/brujula_screen.dart';
-import 'package:samay/features/minigames/screens/charades_screen.dart';
+import 'package:samay/features/minigames/screens/charadas_screen.dart';
 import 'package:samay/features/minigames/screens/games_home_screen.dart';
 import 'package:samay/features/minigames/screens/local_bottle_screen.dart';
 import 'package:samay/features/minigames/screens/local_charades_screen.dart';
