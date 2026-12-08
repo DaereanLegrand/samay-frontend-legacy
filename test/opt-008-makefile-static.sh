@@ -549,6 +549,14 @@ else
 fi
 
 
+# ── 4b. Simulator picker (Admin/infra/FRONTEND-STANDARD.md) ──────────────────
+echo ""
+echo "━━━ 4b. Simulator picker ━━━"
+if [ -x "$REPO/tools/pick_simulator.sh" ]; then pass "tools/pick_simulator.sh exists and is executable"; else fail "tools/pick_simulator.sh missing or not executable"; fi
+if bash -n "$REPO/tools/pick_simulator.sh" 2>/dev/null; then pass "bash -n pick_simulator.sh"; else fail "bash -n pick_simulator.sh"; fi
+if grep -q 'tools/pick_simulator.sh' "$MAKEFILE"; then pass "Makefile uses tools/pick_simulator.sh"; else fail "Makefile does not call tools/pick_simulator.sh"; fi
+if grep -q 'gum choose --header "Pick a simulator:"' "$MAKEFILE"; then fail "Makefile still has an inline simulator picker (use tools/pick_simulator.sh)"; else pass "Makefile has no inline simulator picker"; fi
+
 # ── 5. Self syntax ───────────────────────────────────────────────────────────
 echo ""
 echo "━━━ 5. Self syntax ━━━"

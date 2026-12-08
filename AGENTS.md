@@ -28,6 +28,8 @@ The Flutter app **Samay** (`com.qallariy.samay`); split from `Vive`.
   `build`/`deploy`/`publish`/`bundle-install`/`check` depend on it.
 
 ## Rules
+- Simulator pickers use `tools/pick_simulator.sh` (labels `Name (UDID)`, UDID
+  passed to flutter/simctl). Standard: `Admin/infra/FRONTEND-STANDARD.md`.
 - Tests live in `test/` (Dart). `make test` runs the static Makefile gate
   (`test/opt-008-makefile-static.sh`); `flutter test` is run separately (115 tests).
 - Never kill/restart the user's `make dev`; ask them to press `r`/`R`
