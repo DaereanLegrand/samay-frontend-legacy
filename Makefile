@@ -13,6 +13,12 @@ $(error TESTING is not an input; use ENV=testing-local)
 endif
 
 APP_NAME := samay_app
+# Vault identity — explicit, never defaulted. `release-secrets.sh` fails closed
+# if either is unset, so a deploy can never silently fetch another app's
+# material. BACKEND=true: Samay fetches Supabase/OAuth/Firebase secrets.
+VAULT_APP := samay
+BACKEND   := true
+export VAULT_APP BACKEND
 # Single environment selector — the ONLY environment flag. Values:
 #   testing-local — local Docker stack (dev signing, needs JWT_SECRET)
 #   testing       — testing stack (samay-api-testing); store-grade when the
