@@ -82,7 +82,8 @@ class MinigameHeaderTitle extends StatelessWidget {
     ); // 24px Playfair w700, height 1.0 — same metrics as the rendered lines
     final shift = VHeaderMetrics.opticalShiftFor(context, line1Style);
     const double lineGap = 2;
-    const double secondaryHeight = 11; // line-2 style height at fontSize 11
+    const double secondarySize = 12;
+    const double secondaryHeight = 11; // line-2 style height at the size below
     final hasLine2 = sub != null && sub.isNotEmpty;
     final double ty = hasLine2 ? shift + (lineGap + secondaryHeight) / 2 : shift;
     return Transform.translate(
@@ -100,10 +101,10 @@ class MinigameHeaderTitle extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: AppTypography.inter,
-                fontSize: 12,
+                fontSize: secondarySize,
                 fontWeight: FontWeight.w500,
                 letterSpacing: 0.2,
-                height: 1.0,
+                height: 1,
                 color: mutedInk,
                 shadows: AppTypography.legibilityShadows,
               ),
@@ -116,8 +117,8 @@ class MinigameHeaderTitle extends StatelessWidget {
 }
 
 /// The line-1 glyph size shared by every word of the phrase and the status
-/// words.
-const double _lineSize = 24;
+/// words. Matches the standard pill title so every header reads at one size.
+const double _lineSize = VHeaderMetrics.pillTitleSize;
 
 /// One line: [prefix] + [name] + [suffix], all the SAME Playfair Display size
 /// and the SAME flat white as the app's display voice ([VDisplayText] /

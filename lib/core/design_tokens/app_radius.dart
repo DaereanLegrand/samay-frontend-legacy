@@ -6,9 +6,8 @@ import 'package:flutter/material.dart';
 /// Every UI component radius is `0`: buttons, cards, chips, inputs, dialogs,
 /// sheets, badges. The `#333333` hairline borders carry the geometry.
 /// Documented exceptions (only these): avatars `full` (circle), live/online
-/// dots (circle), progress spinners (natively round), the minigame card deck /
-/// 2 Lies cards (`card`), and the rules bottom sheet, whose top corners use
-/// `card` (see `minigame_rules_sheet.dart`).
+/// dots (circle), progress spinners (natively round), the minigame card deck
+/// (`card`), and the rules bottom sheet, whose top corners use `card`.
 abstract final class AppRadius {
   /// Sharp corners — the Samay default for every component.
   static const double none = 0;
@@ -18,8 +17,7 @@ abstract final class AppRadius {
 
   // Small nominal radii. Most surfaces stay sharp (`none`); these are used by
   // a handful of small insets — the groups-tab dissolve mask (`md`), the
-  // leaderboard answer rail (`xs`), the 2 Lies cards (`sm`) and the
-  // local-lobby charades deck card (`lg`).
+  // leaderboard answer rail (`xs`) and the local-lobby preset cards (`sm`).
   static const double xs = 2;
 
   static const double sm = 4;
@@ -34,10 +32,9 @@ abstract final class AppRadius {
 
   /// The sanctioned rounded-surface exception (DESIGN.md §3, user directives
   /// 2026-09-21 / 2026-09-22): the Games-tab card deck renders its cards as a
-  /// fanned hand, and a card reads as a *card* only with a corner radius. The
-  /// 2 Lies statement cards use the same radius so an input reads as a card.
-  /// Scoped to minigame cards (`games_deck.dart`, the 2 Lies editor) — not a
-  /// general licence for rounded boxes.
+  /// fanned hand, and a card reads as a *card* only with a corner radius.
+  /// Scoped to the minigame card deck (`games_deck.dart`) — not a general
+  /// licence for rounded boxes.
   static const double card = 16;
 
   /// Convenience for `RoundedRectangleBorder(borderRadius:...)`.

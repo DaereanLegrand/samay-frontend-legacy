@@ -1,16 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- Camera: the minigame join QR scanner (mobile_scanner) requests it.
-         Gallery images are picked through the Android Photo Picker
-         (image_picker), which needs NO media permission — do NOT re-add
-         READ_MEDIA_IMAGES / READ_EXTERNAL_STORAGE (Google Play Photo and
-         Video Permissions policy). -->
-    <uses-permission android:name="android.permission.CAMERA"/>
-    <!-- Location: no shipped surface requests it today (the Events radius
-         filter was removed in slim-prod). Kept declared only because the
-         release manifest must stay stable across the re-add. -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- No camera permission: the QR scanner was a multi-device feature and
+         is absent from this build. Gallery images are picked through the
+         Android Photo Picker (image_picker), which needs NO media permission —
+         do NOT re-add READ_MEDIA_IMAGES / READ_EXTERNAL_STORAGE (Google Play
+         Photo and Video Permissions policy). Re-adding the QR scanner restores
+         android.permission.CAMERA. -->
     <!-- Push notifications (Track 2 PUSH): Android 13+ (API 33) requires the
          runtime POST_NOTIFICATIONS permission before FCM can show alerts.
          Requested by PushService when AppFeatureFlag.push is enabled. -->
@@ -52,23 +47,11 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Q9 canonical link route: the ONLY deep link this build supports
-                 is a partida join code (lib/core/deep_links/deep_link_handler.
-                 dart). autoVerify binds this app to https://samay.qallariy.lat
-                 via /.well-known/assetlinks.json. -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="samay.qallariy.lat" android:pathPrefix="/j/"/>
-            </intent-filter>
-            <!-- In-app QR / dev scheme: `samay://join/<CODE>`. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="samay" android:host="join"/>
-            </intent-filter>
+            <!-- No deep-link intent filters ship: partida join links
+                 (`https://samay.qallariy.lat/j/<CODE>`, `samay://join/<CODE>`)
+                 were a multi-device feature. Re-adding multiplayer restores
+                 these filters plus the handler in
+                 lib/core/deep_links/deep_link_handler.dart. -->
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

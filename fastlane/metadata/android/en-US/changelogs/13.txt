@@ -1,11 +1,6 @@
-Rebuilt the party-game engine. The bottle is now a compass: the needle spins
-over a dial and lands on a player. Multi-device play, charades and 2 Lie 1
-Truth were reimplemented from the ground up with a cleaner layout and a shared
-"How to play" sheet.
+Refined pass-the-phone play. The Verdad o Reto round now shows the prompt on a
+clean card with a two-line turn header, "Listo" to score and "Pasar" to skip,
+and a per-player round counter.
 
-- Brújula: throw the needle, watch it settle, and the ring holds the chosen
-  player's prompt.
-- Charadas: pick a deck and a turn length, hold the phone and score with the
-  big hit/pass buttons while the table watches the shared clock.
-- 2 Lies, 1 Truth: write three statements, mark the truth, and the others vote
-  from a decrypted card.
+Setup is leaner: type the player count, reuse a saved group with one tap, or
+add people you have played with before.

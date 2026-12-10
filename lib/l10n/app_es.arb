@@ -1,9 +1,5 @@
 {
   "@@locale": "es",
-  "appTitle": "Samay",
-  "@appTitle": {
-    "description": "App brand name shown in the feed app bar"
-  },
   "commonOk": "OK",
   "@commonOk": {
     "description": "Generic confirmation button label"
@@ -52,18 +48,6 @@
   "@commonEmail": {
     "description": "Email input field label"
   },
-  "commonPassword": "Contraseña",
-  "@commonPassword": {
-    "description": "Password input field label"
-  },
-  "commonConfirmPassword": "Confirmar contraseña",
-  "@commonConfirmPassword": {
-    "description": "Confirm-password input field label"
-  },
-  "commonUsername": "Nombre de usuario",
-  "@commonUsername": {
-    "description": "Username input field label"
-  },
   "commonUser": "Usuario",
   "@commonUser": {
     "description": "Generic fallback user display name"
@@ -71,18 +55,6 @@
   "commonGroup": "Grupo",
   "@commonGroup": {
     "description": "Generic fallback group display name"
-  },
-  "commonFriends": "Amigos",
-  "@commonFriends": {
-    "description": "Generic friends label"
-  },
-  "commonCreateAccount": "Crear cuenta",
-  "@commonCreateAccount": {
-    "description": "Create-account button label"
-  },
-  "commonSignIn": "Iniciar sesión",
-  "@commonSignIn": {
-    "description": "Sign-in button label"
   },
   "commonError": "Error",
   "@commonError": {
@@ -100,53 +72,6 @@
   "@welcomeSamay": {
     "description": "Welcome screen brand wordmark"
   },
-  "welcomeTagline": "Tu vida social, en un solo lugar",
-  "@welcomeTagline": {
-    "description": "Welcome screen tagline"
-  },
-  "authVerifyAge": "Verificar edad",
-  "@authVerifyAge": {
-    "description": "Age-gate screen app bar title"
-  },
-  "authBirthDateQuestion": "¿Cuál es tu fecha de nacimiento?",
-  "@authBirthDateQuestion": {
-    "description": "Age-gate screen birth-date question"
-  },
-  "authMinAgeMessage": "Debes tener al menos 18 años para usar Samay",
-  "@authMinAgeMessage": {
-    "description": "Age-gate minimum-age explanation"
-  },
-  "authSelectDate": "Seleccionar fecha",
-  "@authSelectDate": {
-    "description": "Age-gate date picker button label before a date is picked"
-  },
-  "authUnderageMessage": "Debes tener 18 años para usar Samay",
-  "@authUnderageMessage": {
-    "description": "Error shown when the picked birth date is under 18"
-  },
-  "authSelectedDate": "{day}/{month}/{year}",
-  "@authSelectedDate": {
-    "description": "Selected birth date rendered on the age-gate button",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      },
-      "month": {
-        "type": "int"
-      },
-      "year": {
-        "type": "int"
-      }
-    }
-  },
-  "authForgotPassword": "Olvidé mi contraseña",
-  "@authForgotPassword": {
-    "description": "Password-recovery link label"
-  },
-  "authUnknownLoginError": "Error desconocido al iniciar sesión",
-  "@authUnknownLoginError": {
-    "description": "Fallback message when login fails with no mapped error"
-  },
   "authContinueWithApple": "Continuar con Apple",
   "@authContinueWithApple": {
     "description": "Sign in with Apple button label"
@@ -155,161 +80,9 @@
   "@authContinueWithGoogle": {
     "description": "Google sign-in button label"
   },
-  "authOrDivider": "o",
-  "@authOrDivider": {
-    "description": "Divider between password and social sign-in options"
-  },
-  "authVerifyCode": "Verificar código",
-  "@authVerifyCode": {
-    "description": "OTP verification screen app bar title"
-  },
-  "authEnterVerificationCode": "Ingresa el código de verificación",
-  "@authEnterVerificationCode": {
-    "description": "OTP verification screen heading"
-  },
-  "authOtpSentTo": "Enviamos un código de 6 dígitos a {email}",
-  "@authOtpSentTo": {
-    "description": "Confirmation that the OTP was sent to the given email",
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "authVerify": "Verificar",
-  "@authVerify": {
-    "description": "Verify button label"
-  },
-  "authFieldRequired": "Este campo es obligatorio.",
-  "@authFieldRequired": {
-    "description": "Auth form validation: required field"
-  },
-  "authCheckFields": "Revisa los campos marcados.",
-  "@authCheckFields": {
-    "description": "Auth form summary shown when validation marks one or more fields"
-  },
-  "authOtpLengthError": "Ingresa los 6 dígitos del código.",
-  "@authOtpLengthError": {
-    "description": "OTP verification: submitted code is shorter than 6 digits"
-  },
-  "authResendCode": "Reenviar código",
-  "@authResendCode": {
-    "description": "Resend-OTP button label once the cooldown has elapsed"
-  },
-  "authResendCodeIn": "Reenviar código ({seconds}s)",
-  "@authResendCodeIn": {
-    "description": "Resend-OTP button label counting down the cooldown",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "authOtpTooManyAttempts": "Demasiados intentos fallidos. Solicita un nuevo código.",
-  "@authOtpTooManyAttempts": {
-    "description": "Blocking message after 5 consecutive wrong OTP attempts"
-  },
   "authEmailAlreadyRegistered": "Correo ya registrado",
   "@authEmailAlreadyRegistered": {
     "description": "Dialog title when the email already has an account"
-  },
-  "authEmailAlreadyRegisteredBody": "Este correo ya tiene una cuenta completa. Inicia sesión en su lugar.",
-  "@authEmailAlreadyRegisteredBody": {
-    "description": "Dialog body when the email already has an account"
-  },
-  "authBackToLogin": "Volver a iniciar sesión",
-  "@authBackToLogin": {
-    "description": "Pre-auth funnel escape hatch: back to the login screen (OTP + forgot password)"
-  },
-  "authOtpAttemptsRemaining": "{attempts, plural, =1{Te queda 1 intento} other{Te quedan {attempts} intentos}}",
-  "@authOtpAttemptsRemaining": {
-    "description": "OTP wrong-attempt budget counter (I-29's guard, surfaced)",
-    "placeholders": {
-      "attempts": {
-        "type": "int"
-      }
-    }
-  },
-  "authForgotPasswordTitle": "Recuperar contraseña",
-  "@authForgotPasswordTitle": {
-    "description": "Forgot-password screen app bar title"
-  },
-  "authForgotPasswordHeading": "¿Olvidaste tu contraseña?",
-  "@authForgotPasswordHeading": {
-    "description": "Forgot-password screen heading"
-  },
-  "authForgotPasswordHint": "Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña.",
-  "@authForgotPasswordHint": {
-    "description": "Forgot-password screen explainer"
-  },
-  "authForgotPasswordSend": "Enviar enlace",
-  "@authForgotPasswordSend": {
-    "description": "Forgot-password submit button label"
-  },
-  "resetPasswordTitle": "Define una nueva contraseña",
-  "@resetPasswordTitle": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordBody": "Ingresa y confirma tu nueva contraseña. Usa al menos 8 caracteres.",
-  "@resetPasswordBody": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordNew": "Nueva contraseña",
-  "@resetPasswordNew": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordConfirm": "Confirmar contraseña",
-  "@resetPasswordConfirm": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordSubmit": "Guardar contraseña",
-  "@resetPasswordSubmit": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordMismatch": "Las contraseñas no coinciden.",
-  "@resetPasswordMismatch": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordTooShort": "Usa al menos 8 caracteres.",
-  "@resetPasswordTooShort": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordError": "No se pudo guardar la contraseña. Vuelve a abrir el enlace de recuperación.",
-  "@resetPasswordError": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordSuccess": "Tu contraseña fue actualizada.",
-  "@resetPasswordSuccess": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "resetPasswordContinue": "Continuar",
-  "@resetPasswordContinue": {
-    "description": "Password recovery reset screen (D4/E3)"
-  },
-  "authForgotPasswordSuccessTitle": "Revisa tu correo",
-  "@authForgotPasswordSuccessTitle": {
-    "description": "Forgot-password success state heading"
-  },
-  "authForgotPasswordSuccessBody": "Si existe una cuenta con {email}, recibirás un enlace para restablecer tu contraseña.",
-  "@authForgotPasswordSuccessBody": {
-    "description": "Forgot-password success state body",
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "authForgotPasswordSnack": "Te enviamos un enlace para restablecer tu contraseña",
-  "@authForgotPasswordSnack": {
-    "description": "Snackbar after the recovery email is sent"
-  },
-  "authTermsTitle": "Términos y condiciones",
-  "@authTermsTitle": {
-    "description": "Privacy/terms screen app bar title"
-  },
-  "authAcceptTermsToContinue": "Acepta los términos para continuar",
-  "@authAcceptTermsToContinue": {
-    "description": "Privacy/terms screen heading"
   },
   "authPrivacyPolicy": "Acepto la Política de Privacidad",
   "@authPrivacyPolicy": {
@@ -327,37 +100,9 @@
   "@authServiceTermsSubtitle": {
     "description": "Terms of service checkbox subtitle"
   },
-  "authCompleteProfile": "Completa tu perfil",
-  "@authCompleteProfile": {
-    "description": "Profile-setup screen app bar title"
-  },
-  "authUsernameHint": "@usuario",
-  "@authUsernameHint": {
-    "description": "Username input placeholder"
-  },
-  "authUsernameImmutable": "No podrás cambiar tu nombre de usuario después del registro.",
-  "@authUsernameImmutable": {
-    "description": "Warning that the username cannot be changed after signup"
-  },
-  "authCreateYourAccount": "Crea tu cuenta",
-  "@authCreateYourAccount": {
-    "description": "Signup screen heading"
-  },
-  "authSignupSubtitle": "Ingresa tu correo y crea una contraseña",
-  "@authSignupSubtitle": {
-    "description": "Signup screen subtitle"
-  },
-  "authPasswordWithRequirements": "Contraseña (mín. 8 caracteres, 1 número)",
-  "@authPasswordWithRequirements": {
-    "description": "Password field label including the password requirements"
-  },
   "authPasswordTooWeak": "La contraseña debe tener al menos 8 caracteres y contener un número.",
   "@authPasswordTooWeak": {
     "description": "Validation error for a weak password"
-  },
-  "authPasswordsDontMatch": "Las contraseñas no coinciden.",
-  "@authPasswordsDontMatch": {
-    "description": "Validation error when the password confirmation differs"
   },
   "bannedTitle": "Cuenta suspendida",
   "@bannedTitle": {
@@ -376,71 +121,6 @@
       }
     }
   },
-  "feedBrand": "samay",
-  "@feedBrand": {
-    "description": "Feed screen app bar title"
-  },
-  "feedFeatured": "Destacados",
-  "@feedFeatured": {
-    "description": "Feed section heading for featured (promoted) events"
-  },
-  "feedFeaturedBadge": "Destacado",
-  "@feedFeaturedBadge": {
-    "description": "Badge on a featured event card"
-  },
-  "feedRadiusKm": "{radius} km",
-  "@feedRadiusKm": {
-    "description": "Radius value label in kilometers (Events-tab distance slider)",
-    "placeholders": {
-      "radius": {
-        "type": "int"
-      }
-    }
-  },
-  "feedAllCaughtUp": "Estás al día",
-  "@feedAllCaughtUp": {
-    "description": "Empty agnostic feed state heading"
-  },
-  "feedComeBackLater": "Regresa más tarde",
-  "@feedComeBackLater": {
-    "description": "Empty agnostic feed state body"
-  },
-  "feedMinigameInvite": "Invitación",
-  "@feedMinigameInvite": {
-    "description": "Badge on a feed minigame card when the user has a pending invite"
-  },
-  "feedLoadError": "No se pudo cargar el feed",
-  "@feedLoadError": {
-    "description": "Error state when the feed fails to load"
-  },
-  "shellFeed": "Feed",
-  "@shellFeed": {
-    "description": "Bottom navigation tab label"
-  },
-  "shellGroups": "Grupos",
-  "@shellGroups": {
-    "description": "Bottom navigation tab label"
-  },
-  "shellSocial": "Social",
-  "@shellSocial": {
-    "description": "Bottom navigation tab label (Social tab — groups + friends)"
-  },
-  "shellGames": "Juegos",
-  "@shellGames": {
-    "description": "Bottom navigation tab label (Games tab — plugged minigames)"
-  },
-  "shellEvents": "Eventos",
-  "@shellEvents": {
-    "description": "Bottom navigation tab label"
-  },
-  "shellNotifications": "Notis",
-  "@shellNotifications": {
-    "description": "Bottom navigation tab label"
-  },
-  "shellProfile": "Perfil",
-  "@shellProfile": {
-    "description": "Bottom navigation tab label"
-  },
   "friendsTitle": "amigos",
   "@friendsTitle": {
     "description": "Friends list screen app bar title"
@@ -455,10 +135,6 @@
   },
   "profileBlockedUnblockPrompt": "Usuario bloqueado. ¿Desbloquear?",
   "@profileBlockedUnblockPrompt": {
-    "description": "Shadow block (E3/E4)"
-  },
-  "profileChatUnavailable": "No se pudo abrir el chat.",
-  "@profileChatUnavailable": {
     "description": "Shadow block (E3/E4)"
   },
   "friendsUnblock": "Desbloquear",
@@ -530,10 +206,6 @@
     "description": "Empty state when the user search matches nothing"
   },
   "friendsStatusAccepted": "Amigos",
-  "profileMessage": "Mensaje",
-  "@profileMessage": {
-    "description": "Botón que abre el chat directo E2EE con un amigo desde su perfil público"
-  },
   "@friendsStatusAccepted": {
     "description": "Friendship status label for accepted friends"
   },
@@ -549,10 +221,6 @@
   "@friendsAddFriendButton": {
     "description": "Send-friend-request button label"
   },
-  "friendsMinCharsHint": "Escribe al menos 5 caracteres para buscar",
-  "@friendsMinCharsHint": {
-    "description": "Search hint shown while the query is shorter than 2 characters (R14)"
-  },
   "friendsMutualAcceptedTitle": "¡Solicitud aceptada!",
   "@friendsMutualAcceptedTitle": {
     "description": "Mutual-friend dialog title when a friend request is accepted instantly (R15)"
@@ -560,14 +228,6 @@
   "friendsMutualAcceptedBody": "Ambos se enviaron solicitud: ya son amigos.",
   "@friendsMutualAcceptedBody": {
     "description": "Mutual-friend dialog body when a friend request is accepted instantly (R15)"
-  },
-  "groupsTitle": "Grupos",
-  "@groupsTitle": {
-    "description": "My-groups screen app bar title"
-  },
-  "groupsTooltipFindFriends": "Buscar amigos",
-  "@groupsTooltipFindFriends": {
-    "description": "Tooltip for the find-friends icon button"
   },
   "groupsCreateGroup": "crear",
   "@groupsCreateGroup": {
@@ -596,38 +256,6 @@
   "socialSearchTooltip": "Buscar usuarios",
   "@socialSearchTooltip": {
     "description": "Tooltip for the magnifier (search) icon button in the Amigos sub-tab"
-  },
-  "socialRankingEntry": "Ranking",
-  "@socialRankingEntry": {
-    "description": "Amigos sub-tab entry that opens the global user ranking"
-  },
-  "socialRankingTitle": "ranking",
-  "@socialRankingTitle": {
-    "description": "Global user ranking screen app bar title"
-  },
-  "rankingsUsers": "Usuarios",
-  "@rankingsUsers": {
-    "description": "Rankings screen Users | Groups switch — users segment"
-  },
-  "rankingsGroups": "Grupos",
-  "@rankingsGroups": {
-    "description": "Rankings screen Users | Groups switch — groups segment"
-  },
-  "socialRankingEmpty": "Aún no hay datos de ranking",
-  "@socialRankingEmpty": {
-    "description": "Empty state when the user ranking has no entries"
-  },
-  "socialCensoredName": "Usuario",
-  "@socialCensoredName": {
-    "description": "Neutral placeholder name on the global ranking when the profile is private and anonymize_names is on"
-  },
-  "socialPublicProfileLabel": "Perfil público",
-  "@socialPublicProfileLabel": {
-    "description": "Settings toggle label — lets the name/photo appear on the global user ranking"
-  },
-  "socialPublicProfileBody": "Permite que tu nombre y foto aparezcan en el ranking global de usuarios",
-  "@socialPublicProfileBody": {
-    "description": "Settings toggle helper text for the public-profile switch"
   },
   "groupsNoneYet": "No perteneces a ningún grupo",
   "@groupsNoneYet": {
@@ -661,70 +289,17 @@
   "@groupsDescriptionOptional": {
     "description": "Optional group-description input label"
   },
-  "groupsInvalidAmount": "Ingresa un monto válido",
-  "@groupsInvalidAmount": {
-    "description": "Snackbar for an invalid donation amount"
-  },
-  "groupsDonationSuccess": "Donación exitosa",
-  "@groupsDonationSuccess": {
-    "description": "Snackbar after a successful donation"
-  },
-  "groupsDonateTitle": "donar",
-  "@groupsDonateTitle": {
-    "description": "Donate-shards screen app bar title and button label"
-  },
-  "groupsDonateTo": "Donar a {groupName}",
-  "@groupsDonateTo": {
-    "description": "Donate screen heading naming the target group",
-    "placeholders": {
-      "groupName": {
-        "type": "String"
-      }
-    }
-  },
-  "groupsDonateBlurb": "Estos shards impulsarán el ranking del grupo durante 14 días",
-  "@groupsDonateBlurb": {
-    "description": "Explanation of the donation boost window"
-  },
-  "groupsShardsAmount": "Cantidad de shards",
-  "@groupsShardsAmount": {
-    "description": "Donation amount input label"
-  },
-  "groupsDonate": "Donar",
-  "@groupsDonate": {
-    "description": "Donate button label"
-  },
-  "groupsTabInfo": "Información",
-  "@groupsTabInfo": {
-    "description": "Etiqueta de la pestaña Información del detalle de grupo"
-  },
-  "groupsTabChat": "Chat",
-  "@groupsTabChat": {
-    "description": "Etiqueta de pestaña del detalle de grupo"
-  },
   "groupsTabMembers": "Miembros",
   "@groupsTabMembers": {
-    "description": "Etiqueta de pestaña del detalle de grupo"
-  },
-  "groupsTabEvents": "Eventos",
-  "@groupsTabEvents": {
     "description": "Etiqueta de pestaña del detalle de grupo"
   },
   "groupsInvitePending": "Invitación pendiente",
   "@groupsInvitePending": {
     "description": "Insignia en la fila de un grupo cuya membresía es una invitación sin aceptar"
   },
-  "groupsInvitePendingTitle": "Invitación de grupo",
-  "@groupsInvitePendingTitle": {
-    "description": "Título del estado de usuario invitado en el detalle de grupo"
-  },
   "groupsInvitePendingBody": "Has sido invitado a este grupo. Acepta para unirte.",
   "@groupsInvitePendingBody": {
     "description": "Cuerpo del estado de usuario invitado en el detalle de grupo"
-  },
-  "groupsFrozenBadge": "Grupo congelado",
-  "@groupsFrozenBadge": {
-    "description": "Menu item marking a frozen group"
   },
   "groupsLeave": "Abandonar grupo",
   "@groupsLeave": {
@@ -733,27 +308,6 @@
   "groupsFrozenBanner": "Grupo congelado — actualiza tu suscripción o transfiere el rol de host",
   "@groupsFrozenBanner": {
     "description": "Banner shown on a frozen group"
-  },
-  "groupsShardsCount": "{shards} shards de grupo",
-  "@groupsShardsCount": {
-    "description": "Group shard balance",
-    "placeholders": {
-      "shards": {
-        "type": "int"
-      }
-    }
-  },
-  "groupsMemberCount": "{members} / {limit} miembros",
-  "@groupsMemberCount": {
-    "description": "Group member occupancy",
-    "placeholders": {
-      "members": {
-        "type": "int"
-      },
-      "limit": {
-        "type": "int"
-      }
-    }
   },
   "groupsMembersCountShort": "{count} miembros",
   "@groupsMembersCountShort": {
@@ -764,60 +318,9 @@
       }
     }
   },
-  "groupsMyContribution": "Mi contribución: {shards} shards activos",
-  "@groupsMyContribution": {
-    "description": "Current user's active contribution to the group",
-    "placeholders": {
-      "shards": {
-        "type": "int"
-      }
-    }
-  },
-  "groupsCreateEvent": "Crear evento",
-  "@groupsCreateEvent": {
-    "description": "Create-event button label"
-  },
-  "groupsChatOneToOneTitle": "Los chats son 1:1 por ahora",
-  "@groupsChatOneToOneTitle": {
-    "description": "Group chat tab empty-state title explaining chats are 1:1 for now"
-  },
-  "groupsChatOneToOneBody": "Los chats de grupo se habilitan desde el listado de mensajes.",
-  "@groupsChatOneToOneBody": {
-    "description": "Group chat tab empty-state body pointing to the messages list"
-  },
   "groupsNoMembers": "No hay miembros",
   "@groupsNoMembers": {
     "description": "Empty state when a group has no members"
-  },
-  "groupsTopContributors": "Top contribuidores",
-  "@groupsTopContributors": {
-    "description": "Section heading for the top contributors"
-  },
-  "groupsShardsCountShort": "{shards} shards",
-  "@groupsShardsCountShort": {
-    "description": "Short shard count (contributor rows, group list)",
-    "placeholders": {
-      "shards": {
-        "type": "int"
-      }
-    }
-  },
-  "groupsMembersCount": "Miembros ({count})",
-  "@groupsMembersCount": {
-    "description": "Members section heading with the member count",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "groupsEventsEmptyTitle": "Sin eventos en este grupo",
-  "@groupsEventsEmptyTitle": {
-    "description": "Group events tab empty state when the group has no events"
-  },
-  "groupsEventsEmptyBody": "Crea el primer evento del grupo con el botón Crear evento.",
-  "@groupsEventsEmptyBody": {
-    "description": "Group events tab empty-state body pointing at the create-event button"
   },
   "groupsConfirmLeave": "¿Estás seguro?",
   "@groupsConfirmLeave": {
@@ -893,29 +396,9 @@
   "@groupsSearchUsersHint": {
     "description": "Search field hint on the invite screen"
   },
-  "groupsMinCharsHint": "Escribe al menos 2 caracteres para buscar",
-  "@groupsMinCharsHint": {
-    "description": "Helper text before the search query is long enough"
-  },
   "groupsNoResults": "Sin resultados",
   "@groupsNoResults": {
     "description": "Empty state when the invite search matches nothing"
-  },
-  "groupsNoRankingData": "Sin datos de ranking",
-  "@groupsNoRankingData": {
-    "description": "Empty state when there is no ranking data"
-  },
-  "groupsLeaderboardSubtitle": "{count} miembros · {score} shards",
-  "@groupsLeaderboardSubtitle": {
-    "description": "Leaderboard row subtitle with member count and score",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "score": {
-        "type": "int"
-      }
-    }
   },
   "profileTitle": "perfil",
   "@profileTitle": {
@@ -928,10 +411,6 @@
   "profileSettingsTitle": "ajustes",
   "@profileSettingsTitle": {
     "description": "Settings screen app bar title"
-  },
-  "profileSubscription": "Suscripción",
-  "@profileSubscription": {
-    "description": "Settings list item"
   },
   "profileNotifications": "Notificaciones",
   "@profileNotifications": {
@@ -1029,14 +508,6 @@
   "@settingsSectionAppearance": {
     "description": "Settings section header for the visual preferences group (R6)"
   },
-  "settingsSectionChat": "Chat",
-  "@settingsSectionChat": {
-    "description": "Settings section header for the chat preferences group"
-  },
-  "settingsSectionGames": "Juegos",
-  "@settingsSectionGames": {
-    "description": "Settings section header for the minigames preferences group"
-  },
   "settingsSectionAccount": "Cuenta",
   "@settingsSectionAccount": {
     "description": "Settings section header for the account rows group (R6)"
@@ -1077,10 +548,6 @@
   "@notificationSettingsTitle": {
     "description": "Notification-settings screen app bar title"
   },
-  "notificationSettingsLocalNote": "Estas preferencias se guardan en este dispositivo.",
-  "@notificationSettingsLocalNote": {
-    "description": "Footer explaining notification preferences are stored locally"
-  },
   "profileBio": "Biografía",
   "@profileBio": {
     "description": "Bio input label"
@@ -1108,24 +575,6 @@
   "profileNoGroupsHint": "Crea o únete a un grupo para verlo aquí.",
   "@profileNoGroupsHint": {
     "description": "Empty-state hint on the profile screen groups section (R9)"
-  },
-  "profileShardsCount": "{shards} shards",
-  "@profileShardsCount": {
-    "description": "Personal shard balance",
-    "placeholders": {
-      "shards": {
-        "type": "int"
-      }
-    }
-  },
-  "profilePreshardsCount": "{preshards} preshards",
-  "@profilePreshardsCount": {
-    "description": "Preshard balance",
-    "placeholders": {
-      "preshards": {
-        "type": "int"
-      }
-    }
   },
   "profileNoBio": "Sin biografía",
   "@profileNoBio": {
@@ -1183,26 +632,6 @@
   "@profileReportTitle": {
     "description": "Title of the report-user dialog"
   },
-  "profileReportReasonHarassment": "Acoso o abuso",
-  "@profileReportReasonHarassment": {
-    "description": "Report reason option for harassment or abuse"
-  },
-  "profileReportReasonSpam": "Spam",
-  "@profileReportReasonSpam": {
-    "description": "Report reason option for spam"
-  },
-  "profileReportReasonInappropriate": "Contenido inapropiado",
-  "@profileReportReasonInappropriate": {
-    "description": "Report reason option for inappropriate content"
-  },
-  "profileReportReasonOther": "Otro motivo",
-  "@profileReportReasonOther": {
-    "description": "Report reason option for any other reason"
-  },
-  "profileReportSent": "Gracias por reportar. Lo revisaremos pronto.",
-  "@profileReportSent": {
-    "description": "Snackbar confirming that the report was submitted"
-  },
   "profileUserBlocked": "Usuario bloqueado",
   "@profileUserBlocked": {
     "description": "Snackbar after blocking a user"
@@ -1222,10 +651,6 @@
   "profileDeleteTitle": "eliminar",
   "@profileDeleteTitle": {
     "description": "Delete-account screen app bar title"
-  },
-  "profileDeleteQuestion": "¿Eliminar cuenta?",
-  "@profileDeleteQuestion": {
-    "description": "Delete-account confirmation dialog title"
   },
   "profileDeleteBody": "Esta acción es inmediata e irreversible. Se eliminan tu cuenta, perfil, credenciales, contenido y tokens. Solo se conservan los registros pseudonimizados de shards y asistencia (5 años) y la evidencia restringida de reportes (2 años; contenido ilegal según ley). No hay periodo de recuperación.",
   "@profileDeleteBody": {
@@ -1259,17 +684,9 @@
   "@profileExportBody": {
     "description": "Export screen explanation"
   },
-  "profileExportChatNote": "El chat está cifrado de extremo a extremo: el servidor solo puede exportar texto cifrado. Las llaves E2EE y la evidencia de moderación no se exportan; el documento incluye la lista de exclusiones y la matriz de retención.",
-  "@profileExportChatNote": {
-    "description": "E2EE caveat on the export screen"
-  },
   "profileExportCta": "Generar archivo",
   "@profileExportCta": {
     "description": "Export action button"
-  },
-  "profileExportCopy": "Copiar al portapapeles",
-  "@profileExportCopy": {
-    "description": "Copy export JSON to clipboard"
   },
   "profileExportSuccess": "Exportación guardada en el dispositivo y copiada al portapapeles.",
   "@profileExportSuccess": {
@@ -1287,14 +704,6 @@
   "@profileEmailMismatch": {
     "description": "Snackbar when the confirmed email does not match"
   },
-  "profileCosmetics": "Cosméticos",
-  "@profileCosmetics": {
-    "description": "Profile screen section heading for cosmetics"
-  },
-  "profileNoCosmeticsYet": "Tu armario de cosméticos aparecerá aquí.",
-  "@profileNoCosmeticsYet": {
-    "description": "Empty state on the profile cosmetics section"
-  },
   "profileAvatarUpdatedSnack": "Foto de perfil actualizada",
   "@profileAvatarUpdatedSnack": {
     "description": "Snackbar after updating the profile photo"
@@ -1302,46 +711,6 @@
   "profileAvatarChange": "Cambiar foto de perfil",
   "@profileAvatarChange": {
     "description": "Tooltip for the change-profile-photo button"
-  },
-  "interestMusica": "Música",
-  "@interestMusica": {
-    "description": "Interest tag: music"
-  },
-  "interestFiestas": "Fiestas",
-  "@interestFiestas": {
-    "description": "Interest tag: parties"
-  },
-  "interestDeportes": "Deportes",
-  "@interestDeportes": {
-    "description": "Interest tag: sports"
-  },
-  "interestGaming": "Gaming",
-  "@interestGaming": {
-    "description": "Interest tag: gaming"
-  },
-  "interestCine": "Cine",
-  "@interestCine": {
-    "description": "Interest tag: movies"
-  },
-  "interestArte": "Arte",
-  "@interestArte": {
-    "description": "Interest tag: art"
-  },
-  "interestViajes": "Viajes",
-  "@interestViajes": {
-    "description": "Interest tag: travel"
-  },
-  "interestComida": "Comida",
-  "@interestComida": {
-    "description": "Interest tag: food"
-  },
-  "comingSoonSoon": "Próximamente",
-  "@comingSoonSoon": {
-    "description": "Coming-soon placeholder headline"
-  },
-  "comingSoonBack": "Volver",
-  "@comingSoonBack": {
-    "description": "Back button on the coming-soon screen"
   },
   "paywallHeader": "Suscripción",
   "@paywallHeader": {
@@ -1463,37 +832,13 @@
   "@routerRouteNotFoundBody": {
     "description": "Router error screen body for unknown routes"
   },
-  "routerMissingSignupData": "Faltan los datos del registro. Vuelve e inicia el registro de nuevo.",
-  "@routerMissingSignupData": {
-    "description": "Router error when signup data is missing"
-  },
-  "routerMissingAgeGateData": "Faltan los datos de la verificación de edad. Vuelve e intenta de nuevo.",
-  "@routerMissingAgeGateData": {
-    "description": "Router error when age-verification data is missing"
-  },
-  "routerMissingProfileData": "Faltan los datos del registro. Vuelve e intenta de nuevo.",
-  "@routerMissingProfileData": {
-    "description": "Router error when profile-setup data is missing"
-  },
-  "routerEventNotFound": "No se encontró el evento solicitado.",
-  "@routerEventNotFound": {
-    "description": "Router error when the requested event does not exist"
-  },
   "routerGroupNotFound": "No se encontró el grupo solicitado.",
   "@routerGroupNotFound": {
     "description": "Router error when the requested group does not exist"
   },
-  "routerChatNotFound": "No se encontró el chat solicitado.",
-  "@routerChatNotFound": {
-    "description": "Router error when the requested chat does not exist"
-  },
   "routerUserNotFound": "No se encontró el usuario solicitado.",
   "@routerUserNotFound": {
     "description": "Router error when the requested user does not exist"
-  },
-  "routerInvalidInvite": "La invitación solicitada no es válida.",
-  "@routerInvalidInvite": {
-    "description": "Router error when the requested invitation is invalid"
   },
   "routerErrorTitle": "ups",
   "@routerErrorTitle": {
@@ -1572,10 +917,6 @@
   "@errorsOtpExpired": {
     "description": "User-facing expired-OTP message"
   },
-  "errorsOtpInvalid": "El código es incorrecto o ha expirado. Solicita uno nuevo.",
-  "@errorsOtpInvalid": {
-    "description": "User-facing invalid/expired-OTP message (GoTrue answers every rejected code with otp_expired)"
-  },
   "errorsInvalidReference": "Referencia inválida",
   "@errorsInvalidReference": {
     "description": "User-facing invalid-reference message"
@@ -1588,146 +929,17 @@
   "@errorsInvalidFormat": {
     "description": "User-facing invalid-format message"
   },
-  "errorsInsufficientShards": "No tienes suficientes shards",
-  "@errorsInsufficientShards": {
-    "description": "User-facing insufficient-shards message"
-  },
-  "errorsFriendshipExists": "Ya existe una solicitud o amistad con este usuario",
-  "@errorsFriendshipExists": {
-    "description": "User-facing duplicate-friendship message"
-  },
   "errorsGeneric": "Ha ocurrido un error",
   "@errorsGeneric": {
     "description": "Generic error-presentation fallback message"
-  },
-  "errorCodeLabel": "Código de error",
-  "@errorCodeLabel": {
-    "description": "Label prefixing the stable machine-readable error code on error popups and snackbars"
-  },
-  "rankFullVibe": "Full Vibe",
-  "@rankFullVibe": {
-    "description": "Rank bracket label (90-100)"
-  },
-  "rankVibeLegends": "Leyendas de la Vibra",
-  "@rankVibeLegends": {
-    "description": "Rank bracket label (80-90)"
-  },
-  "rankVibeCreators": "Creadores de la Vibra",
-  "@rankVibeCreators": {
-    "description": "Rank bracket label (60-80)"
-  },
-  "rankVibeFollowers": "Seguidores de la Vibra",
-  "@rankVibeFollowers": {
-    "description": "Rank bracket label (40-60)"
-  },
-  "rankVibeSeekers": "Buscadores de la Vibra",
-  "@rankVibeSeekers": {
-    "description": "Rank bracket label (20-40)"
-  },
-  "rankInSearch": "En la Búsqueda",
-  "@rankInSearch": {
-    "description": "Rank bracket label (0-20)"
-  },
-  "photosTitle": "Fotos",
-  "@photosTitle": {
-    "description": "Event photo gallery app bar title"
-  },
-  "photosEmpty": "No hay fotos todavía",
-  "@photosEmpty": {
-    "description": "Empty state heading when the event has no photos"
-  },
-  "photosEmptyBody": "¡Sé el primero en subir una!",
-  "@photosEmptyBody": {
-    "description": "Empty state helper text prompting the first photo upload"
-  },
-  "photosUpload": "Subir foto",
-  "@photosUpload": {
-    "description": "Photo upload button label"
-  },
-  "photosPermissionRationale": "Para subir fotos del evento, Samay necesita acceso a tus fotos.",
-  "@photosPermissionRationale": {
-    "description": "Snackbar rationale when the photo-library permission is denied"
-  },
-  "photosUploadedSnack": "Foto subida",
-  "@photosUploadedSnack": {
-    "description": "Snackbar after a successful photo upload"
-  },
-  "photosUploadWindowClosed": "La ventana de subida de fotos ya cerró",
-  "@photosUploadWindowClosed": {
-    "description": "Notice shown when the post-event photo upload window has closed"
-  },
-  "photosLikesCount": "{count} likes",
-  "@photosLikesCount": {
-    "description": "Like count on a photo tile",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "photosLikeTooltip": "Me gusta",
-  "@photosLikeTooltip": {
-    "description": "Tooltip for the like button on a photo tile"
-  },
-  "photosReportTitle": "Reportar foto",
-  "@photosReportTitle": {
-    "description": "Long-press report dialog title"
-  },
-  "photosReportBody": "Describe por qué quieres reportar esta foto. El equipo de moderación la revisará.",
-  "@photosReportBody": {
-    "description": "Long-press report dialog body"
-  },
-  "photosReportHint": "Escribe el motivo (opcional)",
-  "@photosReportHint": {
-    "description": "Long-press report dialog reason input hint"
-  },
-  "photosReportSubmit": "Enviar reporte",
-  "@photosReportSubmit": {
-    "description": "Long-press report dialog submit button"
-  },
-  "photosReportSent": "Reporte enviado",
-  "@photosReportSent": {
-    "description": "Snackbar after submitting a photo report"
-  },
-  "permissionsPhotoRationale": "Para elegir una foto de portada, Samay necesita acceso a tus fotos.",
-  "@permissionsPhotoRationale": {
-    "description": "Snackbar rationale when the photo-library permission is denied"
-  },
-  "permissionsCameraRationale": "Para escanear códigos QR y tomar fotos, Samay necesita acceso a tu cámara.",
-  "@permissionsCameraRationale": {
-    "description": "Snackbar rationale when the camera permission is denied"
-  },
-  "permissionsSettingsTitle": "Permiso requerido",
-  "@permissionsSettingsTitle": {
-    "description": "Dialog title when a permission is permanently denied"
-  },
-  "permissionsSettingsBody": "Este permiso fue bloqueado por el sistema. Para usar esta función, actívalo desde los ajustes de tu dispositivo.",
-  "@permissionsSettingsBody": {
-    "description": "Dialog body explaining that the permission must be enabled in system settings"
-  },
-  "permissionsOpenSettings": "Abrir ajustes",
-  "@permissionsOpenSettings": {
-    "description": "Dialog action that opens the system app settings"
   },
   "notificationsTitle": "notis",
   "@notificationsTitle": {
     "description": "Notification center app bar title"
   },
-  "notificationSettingsEventReminders": "Recordatorios de eventos",
-  "@notificationSettingsEventReminders": {
-    "description": "Notification preference toggle: event reminders"
-  },
   "notificationSettingsFriendRequests": "Solicitudes de amistad",
   "@notificationSettingsFriendRequests": {
     "description": "Notification preference toggle: friend requests"
-  },
-  "notificationSettingsChatMessages": "Mensajes de chat",
-  "@notificationSettingsChatMessages": {
-    "description": "Notification preference toggle: chat messages"
-  },
-  "notificationSettingsShardsRank": "Shards y ranking",
-  "@notificationSettingsShardsRank": {
-    "description": "Notification preference toggle: shards and ranking updates"
   },
   "notificationsEmpty": "Sin notificaciones",
   "@notificationsEmpty": {
@@ -1776,82 +988,6 @@
       }
     }
   },
-  "chatTitle": "chat",
-  "@chatTitle": {
-    "description": "Chat screen app bar title"
-  },
-  "chatInputHint": "Escribe un mensaje...",
-  "@chatInputHint": {
-    "description": "Chat composer input hint"
-  },
-  "chatSend": "Enviar",
-  "@chatSend": {
-    "description": "Chat send button label"
-  },
-  "chatUndecryptable": "Mensaje no descifrable",
-  "@chatUndecryptable": {
-    "description": "Placeholder for a message whose E2EE envelope could not be decrypted"
-  },
-  "chatDeleteForEveryone": "Eliminar para todos",
-  "@chatDeleteForEveryone": {
-    "description": "Long-press action: delete the message for everyone (sender only, 5-minute window)"
-  },
-  "chatDeleteForMe": "Eliminar para mí",
-  "@chatDeleteForMe": {
-    "description": "Long-press action: hide the message on this device only"
-  },
-  "chatDeleteTooOld": "Solo puedes eliminar mensajes enviados hace menos de 5 minutos",
-  "@chatDeleteTooOld": {
-    "description": "Snackbar when delete-for-everyone is attempted past the 5-minute window"
-  },
-  "chatDeleteFailed": "No se pudo eliminar el mensaje",
-  "@chatDeleteFailed": {
-    "description": "Snackbar when a message deletion fails"
-  },
-  "chatPeerReinstalled": "El otro usuario reinstaló la app o cambió de dispositivo",
-  "@chatPeerReinstalled": {
-    "description": "Notice shown once per peer when their published identity changed (reinstall)"
-  },
-  "chatEmpty": "No hay mensajes todavía",
-  "@chatEmpty": {
-    "description": "Empty state when a chat has no messages"
-  },
-  "chatLoadError": "No se pudieron cargar los mensajes",
-  "@chatLoadError": {
-    "description": "Error state when the message history fails to load"
-  },
-  "chatSendError": "No se pudo enviar el mensaje",
-  "@chatSendError": {
-    "description": "Snackbar when sending a message fails"
-  },
-  "chatLoadOlder": "Cargar anteriores",
-  "@chatLoadOlder": {
-    "description": "Button that loads the previous page of older messages"
-  },
-  "chatInboxTitle": "chats",
-  "@chatInboxTitle": {
-    "description": "Inbox / chat list screen title (also the feed button tooltip)"
-  },
-  "chatInboxEmpty": "No hay conversaciones",
-  "@chatInboxEmpty": {
-    "description": "Empty state title when the inbox has no chats"
-  },
-  "chatInboxEmptyBody": "Toca 'Enviar mensaje' en el perfil de alguien para iniciar un chat.",
-  "@chatInboxEmptyBody": {
-    "description": "Empty state body explaining how to start a chat"
-  },
-  "chatInboxLoadError": "No se pudieron cargar los chats",
-  "@chatInboxLoadError": {
-    "description": "Error state when the inbox fails to load"
-  },
-  "chatInboxPreviewOwn": "Tú: ",
-  "@chatInboxPreviewOwn": {
-    "description": "Prefix for the preview of a chat whose last message the user sent"
-  },
-  "commonNow": "ahora",
-  "@commonNow": {
-    "description": "Relative time label for something that just happened"
-  },
   "commonToday": "Hoy",
   "@commonToday": {
     "description": "Date separator chip label for messages sent today"
@@ -1859,681 +995,6 @@
   "commonYesterday": "Ayer",
   "@commonYesterday": {
     "description": "Date separator chip label for messages sent yesterday"
-  },
-  "chatReadReceipts": "Confirmaciones de lectura",
-  "@chatReadReceipts": {
-    "description": "Settings row: WhatsApp-style read receipts privacy switch"
-  },
-  "chatReadReceiptsBody": "Si está desactivado, tus mensajes nunca se marcan como leídos.",
-  "@chatReadReceiptsBody": {
-    "description": "Settings row subtitle explaining the read-receipts switch"
-  },
-  "chatReadReceiptsSaveError": "No se pudo actualizar las confirmaciones de lectura",
-  "@chatReadReceiptsSaveError": {
-    "description": "Snackbar when persisting the read-receipts switch fails"
-  },
-  "chatSent": "Enviado",
-  "@chatSent": {
-    "description": "Semantics label for a message that was sent but not yet confirmed"
-  },
-  "chatReceived": "Recibido",
-  "@chatReceived": {
-    "description": "Semantics label for a message delivered but not yet read"
-  },
-  "chatRead": "Leído",
-  "@chatRead": {
-    "description": "Semantics label for a message the peer has read"
-  },
-  "eventsTypeLabel": "Tipo de evento",
-  "@eventsTypeLabel": {
-    "description": "Event creation: type selector section label"
-  },
-  "eventsTypeCasual": "Casual",
-  "@eventsTypeCasual": {
-    "description": "Event type chip: casual (movies, dinner, informal)"
-  },
-  "eventsTypeCasualDescription": "Películas, cenas, informales — sin preshards",
-  "@eventsTypeCasualDescription": {
-    "description": "Event type chip helper text for casual events"
-  },
-  "eventsTypeJuerga": "Juerga",
-  "@eventsTypeJuerga": {
-    "description": "Event type chip: juerga (private venue)"
-  },
-  "eventsTypeJuergaDescription": "Local privado — los invitados verán la dirección",
-  "@eventsTypeJuergaDescription": {
-    "description": "Event type chip helper text for juerga events"
-  },
-  "eventsTypeTono": "Tono",
-  "@eventsTypeTono": {
-    "description": "Event type chip: tono (public venue, bar or club)"
-  },
-  "eventsTypeTonoDescription": "Bar, club o local público",
-  "@eventsTypeTonoDescription": {
-    "description": "Event type chip helper text for tono events"
-  },
-  "eventsNameLabel": "Nombre del evento",
-  "@eventsNameLabel": {
-    "description": "Event creation: event-name input label"
-  },
-  "eventsDescriptionOptional": "Descripción (opcional)",
-  "@eventsDescriptionOptional": {
-    "description": "Event creation: optional description input label"
-  },
-  "eventsStartsLabel": "Inicio",
-  "@eventsStartsLabel": {
-    "description": "Event creation: start date/time picker label"
-  },
-  "eventsEndsLabel": "Fin",
-  "@eventsEndsLabel": {
-    "description": "Event creation: end date/time picker label"
-  },
-  "eventsLocationLabel": "Dirección / lugar",
-  "@eventsLocationLabel": {
-    "description": "Event creation: location address input label"
-  },
-  "eventsVisibilityLabel": "Visibilidad",
-  "@eventsVisibilityLabel": {
-    "description": "Event creation: visibility section label"
-  },
-  "eventsVisibilityPublic": "Público",
-  "@eventsVisibilityPublic": {
-    "description": "Event creation: public visibility chip"
-  },
-  "eventsVisibilityGroup": "Grupo",
-  "@eventsVisibilityGroup": {
-    "description": "Event creation: group-scoped visibility chip"
-  },
-  "eventsGroupSelectorLabel": "Grupo del evento",
-  "@eventsGroupSelectorLabel": {
-    "description": "Event creation: group dropdown label"
-  },
-  "eventsGroupSelectorHint": "Selecciona un grupo",
-  "@eventsGroupSelectorHint": {
-    "description": "Event creation: group dropdown placeholder"
-  },
-  "eventsGroupsLoadError": "No se pudieron cargar tus grupos",
-  "@eventsGroupsLoadError": {
-    "description": "Event creation: error when the user's groups fail to load"
-  },
-  "eventsJoinModeLabel": "Modo de acceso",
-  "@eventsJoinModeLabel": {
-    "description": "Event creation: join mode section label (public events)"
-  },
-  "eventsJoinModeOpen": "Abierto",
-  "@eventsJoinModeOpen": {
-    "description": "Event creation: open join mode chip"
-  },
-  "eventsJoinModeOpenDescription": "Cualquiera con el enlace de invitación puede unirse",
-  "@eventsJoinModeOpenDescription": {
-    "description": "Event creation: open join mode helper text"
-  },
-  "eventsJoinModeApproval": "Aprobación",
-  "@eventsJoinModeApproval": {
-    "description": "Event creation: approval join mode chip"
-  },
-  "eventsJoinModeApprovalDescription": "El host aprueba cada solicitud",
-  "@eventsJoinModeApprovalDescription": {
-    "description": "Event creation: approval join mode helper text"
-  },
-  "eventsJuergaWarningTitle": "Aviso de ubicación",
-  "@eventsJuergaWarningTitle": {
-    "description": "Juerga location warning dialog title"
-  },
-  "eventsJuergaWarningBody": "Los invitados verán esta dirección. Solo invita a personas en quienes confíes.",
-  "@eventsJuergaWarningBody": {
-    "description": "Juerga location warning dialog body (ECRT step 4)"
-  },
-  "eventsJuergaWarningConfirm": "Confirmar",
-  "@eventsJuergaWarningConfirm": {
-    "description": "Juerga location warning confirm button"
-  },
-  "eventsPreshardsLabel": "Preshards",
-  "@eventsPreshardsLabel": {
-    "description": "Event creation: preshards section label"
-  },
-  "eventsPreshardsPoolLabel": "Pool de preshards",
-  "@eventsPreshardsPoolLabel": {
-    "description": "Event creation: preshards pool input label"
-  },
-  "eventsPreshardsCapLabel": "Tope por asistente (opcional)",
-  "@eventsPreshardsCapLabel": {
-    "description": "Event creation: per-attendee preshards cap input label"
-  },
-  "eventsRemainderLabel": "Resto del pool",
-  "@eventsRemainderLabel": {
-    "description": "Event creation: remainder action section label"
-  },
-  "eventsRemainderReturn": "Devolver proporcionalmente",
-  "@eventsRemainderReturn": {
-    "description": "Event creation: return remainder proportionally option"
-  },
-  "eventsRemainderRedistribute": "Redistribuir entre asistentes",
-  "@eventsRemainderRedistribute": {
-    "description": "Event creation: redistribute remainder option"
-  },
-  "eventsDynamicQrHint": "Con pool mayor a 0, el QR dinámico se activa automáticamente",
-  "@eventsDynamicQrHint": {
-    "description": "Event creation: dynamic QR auto-enable hint"
-  },
-  "eventsErrorNameRequired": "El nombre del evento es obligatorio",
-  "@eventsErrorNameRequired": {
-    "description": "Validation error: event name is required"
-  },
-  "eventsErrorTimeRange": "La fecha de fin debe ser posterior a la de inicio",
-  "@eventsErrorTimeRange": {
-    "description": "Validation error: end date must be after start date"
-  },
-  "eventsErrorCasualPool": "Los eventos casuales no pueden tener pool",
-  "@eventsErrorCasualPool": {
-    "description": "Validation error: casual events cannot have a preshards pool"
-  },
-  "eventsErrorJuergaConfirm": "Confirma el aviso de ubicación para continuar",
-  "@eventsErrorJuergaConfirm": {
-    "description": "Validation error: juerga location warning must be confirmed"
-  },
-  "eventsErrorGroup": "Selecciona un grupo",
-  "@eventsErrorGroup": {
-    "description": "Validation error: a group is required for group-scoped events"
-  },
-  "eventsErrorJoinMode": "Selecciona el modo de acceso",
-  "@eventsErrorJoinMode": {
-    "description": "Validation error: a join mode is required for public events"
-  },
-  "eventDetailTitle": "evento",
-  "@eventDetailTitle": {
-    "description": "Event detail screen app bar title"
-  },
-  "eventGroupScoped": "Evento de grupo",
-  "@eventGroupScoped": {
-    "description": "Badge for events scoped to a group"
-  },
-  "eventViewGroup": "Ver grupo",
-  "@eventViewGroup": {
-    "description": "Button to open the scoping group from an event"
-  },
-  "eventNoLocation": "Sin ubicación",
-  "@eventNoLocation": {
-    "description": "Placeholder when an event has no location"
-  },
-  "eventPoolAmount": "{pool} preshards",
-  "@eventPoolAmount": {
-    "description": "Preshard pool amount",
-    "placeholders": {
-      "pool": {
-        "type": "int"
-      }
-    }
-  },
-  "eventPoolDistributed": "Distribuido",
-  "@eventPoolDistributed": {
-    "description": "Pool already distributed to attendees"
-  },
-  "eventPoolNotDistributed": "Pendiente de distribuir",
-  "@eventPoolNotDistributed": {
-    "description": "Pool not yet distributed"
-  },
-  "eventCapPerUser": "Tope por asistente: {cap} preshards",
-  "@eventCapPerUser": {
-    "description": "Per-user distribution cap",
-    "placeholders": {
-      "cap": {
-        "type": "int"
-      }
-    }
-  },
-  "eventNoPool": "Sin pool de preshards",
-  "@eventNoPool": {
-    "description": "Placeholder when an event has no preshard pool"
-  },
-  "eventRemainderAction": "Sobrante: {action}",
-  "@eventRemainderAction": {
-    "description": "Remainder-action line on the pool card",
-    "placeholders": {
-      "action": {
-        "type": "String"
-      }
-    }
-  },
-  "eventHosts": "Anfitrión y staff",
-  "@eventHosts": {
-    "description": "Hosts section heading"
-  },
-  "eventRoleHost": "Anfitrión",
-  "@eventRoleHost": {
-    "description": "Host role badge"
-  },
-  "eventRoleStaff": "Staff",
-  "@eventRoleStaff": {
-    "description": "Staff role badge"
-  },
-  "eventHostsError": "No se pudo cargar el anfitrión y staff",
-  "@eventHostsError": {
-    "description": "Hosts section error fallback"
-  },
-  "eventNoHosts": "Aún no hay anfitriones ni staff",
-  "@eventNoHosts": {
-    "description": "Empty hosts state"
-  },
-  "eventStaffAddButton": "Añadir staff",
-  "@eventStaffAddButton": {
-    "description": "Host action that opens the staff picker"
-  },
-  "eventStaffPickerTitle": "elegir staff",
-  "@eventStaffPickerTitle": {
-    "description": "Event staff-picker app bar title"
-  },
-  "eventStaffCount": "Añadir ({count})",
-  "@eventStaffCount": {
-    "description": "Confirm button with the number of selected staff",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "eventStaffAdded": "Staff añadido",
-  "@eventStaffAdded": {
-    "description": "Snackbar confirming staff were designated"
-  },
-  "eventStaffRemoved": "Staff eliminado",
-  "@eventStaffRemoved": {
-    "description": "Snackbar confirming a staff member was removed"
-  },
-  "eventStaffRemove": "Quitar staff",
-  "@eventStaffRemove": {
-    "description": "Host action that removes a staff member"
-  },
-  "eventStaffRemoveDialogTitle": "¿Quitar a @{username}?",
-  "@eventStaffRemoveDialogTitle": {
-    "description": "Confirm dialog title before removing a staff member",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "eventStaffRemoveDialogBody": "Dejará de ser staff y no podrá escanear códigos de asistencia.",
-  "@eventStaffRemoveDialogBody": {
-    "description": "Confirm dialog body before removing a staff member"
-  },
-  "eventStaffRemoveConfirm": "Quitar",
-  "@eventStaffRemoveConfirm": {
-    "description": "Confirm button of the remove-staff dialog"
-  },
-  "eventInviteStatus": "Tu invitación: {status}",
-  "@eventInviteStatus": {
-    "description": "Own invite status line",
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "eventInvitePending": "pendiente",
-  "@eventInvitePending": {
-    "description": "Pending invite status"
-  },
-  "eventInviteAccepted": "aceptada",
-  "@eventInviteAccepted": {
-    "description": "Accepted invite status"
-  },
-  "eventInviteDeclined": "declinada",
-  "@eventInviteDeclined": {
-    "description": "Declined invite status"
-  },
-  "eventInviteAttended": "asistida",
-  "@eventInviteAttended": {
-    "description": "Attended invite status"
-  },
-  "eventGuestsTitle": "Invitados",
-  "@eventGuestsTitle": {
-    "description": "Event guest-roster section heading (host view)"
-  },
-  "eventGuestsEmpty": "Aún no hay invitados",
-  "@eventGuestsEmpty": {
-    "description": "Empty guest roster state"
-  },
-  "eventGuestsLoadError": "No se pudieron cargar los invitados",
-  "@eventGuestsLoadError": {
-    "description": "Guest roster load error fallback"
-  },
-  "eventAttendeesTitle": "Asistentes",
-  "@eventAttendeesTitle": {
-    "description": "Confirmed-attendees section heading on the attendee's event detail"
-  },
-  "eventAttendeesEmpty": "Aún no hay asistentes confirmados",
-  "@eventAttendeesEmpty": {
-    "description": "Empty confirmed-attendees state on the attendee's event detail"
-  },
-  "eventAttendeesLoadError": "No se pudieron cargar los asistentes",
-  "@eventAttendeesLoadError": {
-    "description": "Confirmed-attendees load error fallback"
-  },
-  "eventInviteGuestsButton": "Invitar personas",
-  "@eventInviteGuestsButton": {
-    "description": "Host action that opens the guest picker"
-  },
-  "eventsInviteTitle": "invitar",
-  "@eventsInviteTitle": {
-    "description": "Event guest-picker app bar title"
-  },
-  "eventsInviteCount": "Invitar ({count})",
-  "@eventsInviteCount": {
-    "description": "Confirm button with the number of selected guests",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "eventsInviteSent": "Invitación enviada",
-  "@eventsInviteSent": {
-    "description": "Snackbar / roster tag confirming an invite was sent"
-  },
-  "eventsInviteSentTag": "invitada",
-  "@eventsInviteSentTag": {
-    "description": "Picker row tag for users who already hold an invite"
-  },
-  "eventInvitePendingBody": "Te invitaron a este evento. Confirma tu asistencia.",
-  "@eventInvitePendingBody": {
-    "description": "Pending-invite accept/decline card body"
-  },
-  "eventInviteAccept": "Aceptar",
-  "@eventInviteAccept": {
-    "description": "Accept-invite button"
-  },
-  "eventInviteDecline": "Rechazar",
-  "@eventInviteDecline": {
-    "description": "Decline-invite button"
-  },
-  "eventInviteAcceptedSnack": "Asistencia confirmada",
-  "@eventInviteAcceptedSnack": {
-    "description": "Snackbar after accepting an event invite"
-  },
-  "eventInviteDeclinedSnack": "Invitación rechazada",
-  "@eventInviteDeclinedSnack": {
-    "description": "Snackbar after declining an event invite"
-  },
-  "eventEditButton": "Editar",
-  "@eventEditButton": {
-    "description": "Edit-event button"
-  },
-  "eventCancelButton": "Cancelar evento",
-  "@eventCancelButton": {
-    "description": "Cancel-event button"
-  },
-  "eventCancelDialogTitle": "¿Cancelar evento?",
-  "@eventCancelDialogTitle": {
-    "description": "Cancel-event confirmation dialog title"
-  },
-  "eventCancelDialogBody": "Se devolverán los preshards a los hosts. Los invitados serán notificados.",
-  "@eventCancelDialogBody": {
-    "description": "Cancel-event confirmation dialog body"
-  },
-  "eventCancelConfirm": "Sí, cancelar",
-  "@eventCancelConfirm": {
-    "description": "Cancel-event confirmation button"
-  },
-  "eventCancelledSnack": "Evento cancelado",
-  "@eventCancelledSnack": {
-    "description": "Snackbar after cancelling an event"
-  },
-  "eventEditTitle": "editar",
-  "@eventEditTitle": {
-    "description": "Event editor app bar title"
-  },
-  "eventPoolLockedNotice": "El pool, tope y sobrante pueden editarse hasta que comience el evento.",
-  "@eventPoolLockedNotice": {
-    "description": "Notice that the pool fields lock at starts_at"
-  },
-  "eventEditUpdatedSnack": "Evento actualizado",
-  "@eventEditUpdatedSnack": {
-    "description": "Snackbar after saving the event"
-  },
-  "eventInvalidPoolAmount": "Ingresa un monto de pool válido",
-  "@eventInvalidPoolAmount": {
-    "description": "Validation error for an invalid pool amount"
-  },
-  "eventStatusDraft": "Borrador",
-  "@eventStatusDraft": {
-    "description": "Draft status badge"
-  },
-  "eventStatusUpcoming": "Próximamente",
-  "@eventStatusUpcoming": {
-    "description": "Upcoming status badge"
-  },
-  "eventStatusLive": "En vivo",
-  "@eventStatusLive": {
-    "description": "Live status badge"
-  },
-  "eventStatusEnded": "Finalizado",
-  "@eventStatusEnded": {
-    "description": "Ended status badge"
-  },
-  "eventStatusCancelled": "Cancelado",
-  "@eventStatusCancelled": {
-    "description": "Cancelled status badge"
-  },
-  "qrAttendanceTitle": "Código",
-  "@qrAttendanceTitle": {
-    "description": "Attendance QR screen title"
-  },
-  "qrEventLoadError": "No se pudo cargar el evento.",
-  "@qrEventLoadError": {
-    "description": "Attendance QR: event load error message"
-  },
-  "qrActivationCountdown": "Se activa en {time}",
-  "@qrActivationCountdown": {
-    "description": "Attendance QR: countdown to activation time",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "qrScannerTitle": "Escáner",
-  "@qrScannerTitle": {
-    "description": "QR scanner screen title"
-  },
-  "qrScanPrompt": "Escanea el código QR del asistente",
-  "@qrScanPrompt": {
-    "description": "QR scanner: scan instruction"
-  },
-  "qrScanEventName": "Evento: {name}",
-  "@qrScanEventName": {
-    "description": "QR scanner: event name label",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "qrScanEventFallback": "Evento",
-  "@qrScanEventFallback": {
-    "description": "QR scanner: event name fallback"
-  },
-  "qrTorchOn": "Encender linterna",
-  "@qrTorchOn": {
-    "description": "QR scanner: torch-on tooltip"
-  },
-  "qrTorchOff": "Apagar linterna",
-  "@qrTorchOff": {
-    "description": "QR scanner: torch-off tooltip"
-  },
-  "qrScanProcessing": "Verificando…",
-  "@qrScanProcessing": {
-    "description": "QR scanner: validating a scanned code"
-  },
-  "qrScanConfirmed": "¡Asistencia confirmada!",
-  "@qrScanConfirmed": {
-    "description": "QR scanner: attendance confirmed banner"
-  },
-  "qrScanAttendee": "Asistente: {name}",
-  "@qrScanAttendee": {
-    "description": "QR scanner: confirmed attendee name",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "qrScanReady": "Listo",
-  "@qrScanReady": {
-    "description": "QR scanner: ready-state label after confirmation"
-  },
-  "qrScanAlreadyScanned": "Este código QR ya fue escaneado.",
-  "@qrScanAlreadyScanned": {
-    "description": "QR scanner: double-scan error"
-  },
-  "qrScanNotInvited": "El usuario no está invitado a este evento.",
-  "@qrScanNotInvited": {
-    "description": "QR scanner: attendee not invited error"
-  },
-  "qrScanNotInWindow": "El evento no está activo para confirmación de asistencia.",
-  "@qrScanNotInWindow": {
-    "description": "QR scanner: event outside attendance window"
-  },
-  "qrScanNotHost": "No tienes permisos para escanear en este evento.",
-  "@qrScanNotHost": {
-    "description": "QR scanner: caller lacks host role"
-  },
-  "qrScanInvalidCode": "Código QR inválido.",
-  "@qrScanInvalidCode": {
-    "description": "QR scanner: unrecognized code"
-  },
-  "qrScanNetworkError": "Error de conexión. Reintentar...",
-  "@qrScanNetworkError": {
-    "description": "QR scanner: connection/RPC error with retry"
-  },
-  "qrCameraUnavailable": "No se pudo acceder a la cámara.",
-  "@qrCameraUnavailable": {
-    "description": "QR scanner: camera unavailable"
-  },
-  "qrCameraUnavailableBody": "Cierra y vuelve a abrir el escáner, o revisa los permisos de la cámara.",
-  "@qrCameraUnavailableBody": {
-    "description": "QR scanner: camera unavailable hint"
-  },
-  "qrCameraDenied": "Se necesita acceso a la cámara para escanear.",
-  "@qrCameraDenied": {
-    "description": "QR scanner: camera permission needed"
-  },
-  "qrCameraSettingsTitle": "Acceso a la cámara",
-  "@qrCameraSettingsTitle": {
-    "description": "QR scanner: settings dialog title"
-  },
-  "qrCameraSettingsBody": "Samay necesita acceso a la cámara para escanear los códigos QR de asistencia.",
-  "@qrCameraSettingsBody": {
-    "description": "QR scanner: settings dialog body"
-  },
-  "qrCameraSettingsAction": "Abrir ajustes",
-  "@qrCameraSettingsAction": {
-    "description": "QR scanner: settings dialog action"
-  },
-  "codeNotReadyYet": "Tu código de asistencia aún no está listo.",
-  "@codeNotReadyYet": {
-    "description": "Attendance code: pre-activation message (code unlocks 30 minutes before the event)"
-  },
-  "codeLoadError": "No se pudo cargar tu código.",
-  "@codeLoadError": {
-    "description": "Attendance code: code load error message"
-  },
-  "codeEventEnded": "El evento finalizó. Ya no se necesita un código de asistencia.",
-  "@codeEventEnded": {
-    "description": "Attendance code: post-event message"
-  },
-  "codeNotInvited": "No tienes un código para este evento.",
-  "@codeNotInvited": {
-    "description": "Attendance code: caller is not an attendee"
-  },
-  "codeServerPending": "El servidor aún no emitió tu código.",
-  "@codeServerPending": {
-    "description": "Attendance code: server refused inside the presumed window"
-  },
-  "codeServerPendingBody": "Si el problema continúa, presiona Reintentar.",
-  "@codeServerPendingBody": {
-    "description": "Attendance code: server-pending retry hint"
-  },
-  "codeAssistedDone": "LISTO",
-  "@codeAssistedDone": {
-    "description": "Attendance code: terminal word revealed under the check mark once assisted"
-  },
-  "cosmeticsShopTitle": "cosméticos",
-  "@cosmeticsShopTitle": {
-    "description": "Cosmetics shop screen app-bar title"
-  },
-  "cosmeticsTabFrames": "Marcos",
-  "@cosmeticsTabFrames": {
-    "description": "Cosmetics shop category tab: avatar frames"
-  },
-  "cosmeticsTabBackgrounds": "Fondos",
-  "@cosmeticsTabBackgrounds": {
-    "description": "Cosmetics shop category tab: profile backgrounds"
-  },
-  "cosmeticsTabBadges": "Insignias",
-  "@cosmeticsTabBadges": {
-    "description": "Cosmetics shop category tab: badges"
-  },
-  "cosmeticsTierVip": "VIP",
-  "@cosmeticsTierVip": {
-    "description": "VIP subscription tier label"
-  },
-  "cosmeticsTierPro": "PRO",
-  "@cosmeticsTierPro": {
-    "description": "PRO subscription tier label"
-  },
-  "cosmeticsTierFree": "Gratis",
-  "@cosmeticsTierFree": {
-    "description": "Free subscription tier label"
-  },
-  "cosmeticsPurchaseTitle": "Confirmar compra",
-  "@cosmeticsPurchaseTitle": {
-    "description": "Cosmetics purchase confirmation dialog title"
-  },
-  "cosmeticsPurchaseConfirm": "¿Comprar {name} por {cost} shards?",
-  "@cosmeticsPurchaseConfirm": {
-    "description": "Cosmetics purchase confirmation dialog body",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
-  "cosmeticsBuy": "Comprar",
-  "@cosmeticsBuy": {
-    "description": "Confirm button on the cosmetics purchase dialog"
-  },
-  "cosmeticsBuyWithCost": "Comprar — {cost}",
-  "@cosmeticsBuyWithCost": {
-    "description": "Cosmetics shop buy button showing the shard cost",
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
-  "cosmeticsPurchaseSuccess": "¡Cosmético adquirido!",
-  "@cosmeticsPurchaseSuccess": {
-    "description": "Snackbar after a successful cosmetics purchase"
-  },
-  "cosmeticsTierRequired": "Requiere una suscripción de nivel superior.",
-  "@cosmeticsTierRequired": {
-    "description": "Snackbar when the user's subscription tier is below the item requirement"
-  },
-  "cosmeticsOwned": "Adquirido",
-  "@cosmeticsOwned": {
-    "description": "Badge on an already-owned cosmetic card"
-  },
-  "cosmeticsEquipped": "Equipado",
-  "@cosmeticsEquipped": {
-    "description": "Button label when the cosmetic is currently equipped"
-  },
-  "cosmeticsEquip": "Equipar",
-  "@cosmeticsEquip": {
-    "description": "Button label to equip an owned cosmetic"
   },
   "cosmeticsRequiresTier": "Requiere {tier}",
   "@cosmeticsRequiresTier": {
@@ -2544,593 +1005,13 @@
       }
     }
   },
-  "cosmeticsEmptyCatalog": "No hay cosméticos disponibles aún",
-  "@cosmeticsEmptyCatalog": {
-    "description": "Empty state on the cosmetics shop"
-  },
   "minigamesTitle": "juegos",
-  "minigamesTagline": "Te atreves",
-  "@minigamesTagline": {
-    "description": "Second header row of the minigames hub (match list)"
-  },
-  "minigamesChooseGroup": "Elige un grupo",
-  "@minigamesChooseGroup": {
-    "description": "Título del selector de grupo al empezar un juego desde el feed principal"
-  },
-  "minigamesChooseGroupEllipsis": "…",
-  "@minigamesChooseGroupEllipsis": {
-    "description": "Create-partida wizard: placeholder shown where the selected group name goes before any group is chosen"
-  },
-  "minigamesNoGroups": "Aún no tienes grupos",
-  "@minigamesNoGroups": {
-    "description": "Título del snackbar al intentar jugar sin pertenecer a ningún grupo"
-  },
-  "minigamesNoGroupsBody": "Únete o crea un grupo para jugar con tus amigos.",
-  "@minigamesNoGroupsBody": {
-    "description": "Cuerpo del snackbar al intentar jugar sin pertenecer a ningún grupo"
-  },
   "@minigamesTitle": {
     "description": "App bar title of the group minigames hub"
-  },
-  "minigamesPickGame": "Elige un juego",
-  "@minigamesPickGame": {
-    "description": "Section heading above the five game-type cards"
   },
   "minigamesGameTruthDare": "Verdad o Reto",
   "@minigamesGameTruthDare": {
     "description": "Game #3 name (Truth or Dare)"
-  },
-  "minigamesGameTruthDareTagline": "¿Te atreves...?",
-  "@minigamesGameTruthDareTagline": {
-    "description": "Game #3 one-line tagline"
-  },
-  "minigamesGameTruthDareExplanation": "Cada jugador elige Verdad o Reto y el grupo decide si cumpliste. Sin escapatoria.",
-  "@minigamesGameTruthDareExplanation": {
-    "description": "Game #3 explanation on the dedicated game page"
-  },
-  "minigamesGameDrunkBottle": "Brújula",
-  "@minigamesGameDrunkBottle": {
-    "description": "Game #4 name (Drunk Bottle)"
-  },
-  "minigamesGameDrunkBottleTagline": "Lanza la aguja y mira a quién apunta",
-  "@minigamesGameDrunkBottleTagline": {
-    "description": "Game #4 one-line tagline"
-  },
-  "minigamesGameDrunkBottleExplanation": "Una aguja gira sobre un dial con todos los jugadores; el sector donde se detiene recibe la consigna. Una versión tranquila del clásico juego en ronda.",
-  "@minigamesGameDrunkBottleExplanation": {
-    "description": "Game #4 explanation on the dedicated game page"
-  },
-  "brujulaSpin": "Lanzar la aguja",
-  "@brujulaSpin": {
-    "description": "Compass: start the throw"
-  },
-  "brujulaStop": "Parar",
-  "@brujulaStop": {
-    "description": "Compass: stop the throw and reveal the seat"
-  },
-  "brujulaSpinning": "La aguja está girando…",
-  "@brujulaSpinning": {
-    "description": "Compass: status while the throw runs"
-  },
-  "brujulaLandedOn": "Apunta a {name}",
-  "@brujulaLandedOn": {
-    "description": "Compass: who the needle landed on",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "brujulaMinPlayers": "La brújula necesita al menos 3 jugadores.",
-  "@brujulaMinPlayers": {
-    "description": "Compass: minimum players notice"
-  },
-  "minigamesBottleSpin": "Girar",
-  "@minigamesBottleSpin": {
-    "description": "Drunk bottle: button that starts the spin"
-  },
-  "minigamesBottleStop": "Parar",
-  "@minigamesBottleStop": {
-    "description": "Drunk bottle: button that stops the spin"
-  },
-  "minigamesGameCharades": "Charadas",
-  "@minigamesGameCharades": {
-    "description": "Game #6 name (Charades)"
-  },
-  "minigamesGameCharadesTagline": "Celular en la frente y que adivinen",
-  "@minigamesGameCharadesTagline": {
-    "description": "Game #6 one-line tagline"
-  },
-  "minigamesGameCharadesExplanation": "Te pones el celular en la frente sin mirar la pantalla. El grupo actúa la palabra que aparece y tú adivinas. Cada acierto suma un punto y, cuando se acaba el tiempo, le toca al siguiente.",
-  "@minigamesGameCharadesExplanation": {
-    "description": "Game #6 explanation on the dedicated game page"
-  },
-  "charadesRulesTitle": "Cómo se juega",
-  "@charadesRulesTitle": {
-    "description": "Charades: rules card heading"
-  },
-  "charadesRule1": "Pon el celular en tu frente, con la pantalla hacia el grupo. No mires.",
-  "@charadesRule1": {
-    "description": "Charades rule 1"
-  },
-  "charadesRule2": "El grupo actúa la palabra sin decirla ni deletrearla.",
-  "@charadesRule2": {
-    "description": "Charades rule 2"
-  },
-  "charadesRule3": "Si adivinas, toca Acerté. Si se complica, toca Paso.",
-  "@charadesRule3": {
-    "description": "Charades rule 3"
-  },
-  "charadesRule4": "Al terminar el tiempo se cuentan tus aciertos y pasa el turno.",
-  "@charadesRule4": {
-    "description": "Charades rule 4"
-  },
-  "charadesPickCategory": "Elige una categoría",
-  "@charadesPickCategory": {
-    "description": "Charades: category picker heading"
-  },
-  "charadesDuration": "Duración",
-  "@charadesDuration": {
-    "description": "Charades: turn duration label"
-  },
-  "charadesSeconds": "{count} s",
-  "@charadesSeconds": {
-    "description": "Charades: a duration in seconds",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "charadesStartTurn": "Empezar mi turno",
-  "@charadesStartTurn": {
-    "description": "Charades: start button"
-  },
-  "charadesHit": "Acerté",
-  "@charadesHit": {
-    "description": "Charades: correct button"
-  },
-  "charadesPass": "Paso",
-  "@charadesPass": {
-    "description": "Charades: skip button"
-  },
-  "charadesFinish": "Terminar turno",
-  "@charadesFinish": {
-    "description": "Charades: end turn early"
-  },
-  "charadesPlayingBy": "Está jugando {name}",
-  "@charadesPlayingBy": {
-    "description": "Charades: spectator banner naming the active player",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "charadesActNow": "¡Actúen la palabra!",
-  "@charadesActNow": {
-    "description": "Charades: spectator instruction while a turn runs"
-  },
-  "charadesTimeUp": "¡Se acabó el tiempo!",
-  "@charadesTimeUp": {
-    "description": "Charades: time over heading"
-  },
-  "charadesTurnScore": "{count, plural, =0{Sin aciertos} =1{1 acierto} other{{count} aciertos}}",
-  "@charadesTurnScore": {
-    "description": "Charades: hits in the closed turn",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "charadesScoreboard": "Marcador",
-  "@charadesScoreboard": {
-    "description": "Charades: scoreboard heading"
-  },
-  "charadesNextPlayer": "Que juegue otro",
-  "@charadesNextPlayer": {
-    "description": "Charades: hand the turn over"
-  },
-  "charadesWaitingTurn": "Nadie está jugando todavía",
-  "@charadesWaitingTurn": {
-    "description": "Charades: idle heading"
-  },
-  "charadesCategoryAll": "Todas",
-  "@charadesCategoryAll": {
-    "description": "Charades category: every category"
-  },
-  "charadesCategoryPeliculas": "Películas",
-  "@charadesCategoryPeliculas": {
-    "description": "Charades category: movies"
-  },
-  "charadesCategoryAnimales": "Animales",
-  "@charadesCategoryAnimales": {
-    "description": "Charades category: animals"
-  },
-  "charadesCategoryAcciones": "Acciones",
-  "@charadesCategoryAcciones": {
-    "description": "Charades category: actions"
-  },
-  "charadesCategoryObjetos": "Objetos",
-  "@charadesCategoryObjetos": {
-    "description": "Charades category: objects"
-  },
-  "charadesCategoryFamosos": "Famosos",
-  "@charadesCategoryFamosos": {
-    "description": "Charades category: celebrities"
-  },
-  "charadesCategoryFiesta": "Fiesta",
-  "@charadesCategoryFiesta": {
-    "description": "Charades category: party"
-  },
-  "minigamesPublishTitle": "Partida abierta",
-  "@minigamesPublishTitle": {
-    "description": "Lobby: label of the host-only publish switch"
-  },
-  "minigamesPublishSubtitle": "Cualquiera en la app puede verla y unirse sin invitación",
-  "@minigamesPublishSubtitle": {
-    "description": "Lobby: helper text under the publish switch"
-  },
-  "minigamesErrorInvalidCode": "Ese código no es válido o venció.",
-  "@minigamesErrorInvalidCode": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeTitle": "Unirme con código",
-  "@minigamesJoinCodeTitle": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeHint": "Pídele al anfitrión el código de 6 caracteres de una partida directa.",
-  "@minigamesJoinCodeHint": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeButton": "Unirme con código",
-  "@minigamesJoinCodeButton": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodePlaceholder": "ABC234",
-  "@minigamesJoinCodePlaceholder": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeShareTitle": "Código de la partida",
-  "@minigamesJoinCodeShareTitle": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeShareBody": "Comparte este código: {code}",
-  "@minigamesJoinCodeShareBody": {
-    "description": "Join-code share body",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesJoinCodeShareHint": "Genera un código y compártelo. Solo se guarda un hash; se muestra una vez.",
-  "@minigamesJoinCodeShareHint": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeCopy": "Copiar",
-  "@minigamesJoinCodeCopy": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeDone": "Listo",
-  "@minigamesJoinCodeDone": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeGenerate": "Generar código",
-  "@minigamesJoinCodeGenerate": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeRevoke": "Revocar",
-  "@minigamesJoinCodeRevoke": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesJoinCodeRevoked": "El código fue revocado.",
-  "@minigamesJoinCodeRevoked": {
-    "description": "E4 code-only matches"
-  },
-  "minigamesPublicLobbyTitle": "Partidas abiertas",
-  "@minigamesPublicLobbyTitle": {
-    "description": "Open lobby section heading"
-  },
-  "minigamesPublicJoin": "Unirme",
-  "@minigamesPublicJoin": {
-    "description": "Open lobby: join button"
-  },
-  "minigamesPublicJoined": "Te uniste a la partida",
-  "@minigamesPublicJoined": {
-    "description": "Open lobby: confirmation after joining"
-  },
-  "minigamesPublicAlreadyIn": "Ya estás dentro",
-  "@minigamesPublicAlreadyIn": {
-    "description": "Open lobby: tag on a partida the user already belongs to"
-  },
-  "minigamesPublicEmpty": "Todavía nadie publicó una partida. Crea una y ábrela para que se sumen.",
-  "@minigamesPublicEmpty": {
-    "description": "Open lobby: empty state"
-  },
-  "minigamesPublicHostedBy": "de {name}",
-  "@minigamesPublicHostedBy": {
-    "description": "Open lobby: who hosts the partida",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesPublicPlayers": "{count}/{limit} jugadores",
-  "@minigamesPublicPlayers": {
-    "description": "Open lobby: roster size against the cap",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "limit": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesPublicFull": "Llena",
-  "@minigamesPublicFull": {
-    "description": "Open lobby: tag on a partida at its player cap"
-  },
-  "minigamesBottleSpinning": "Girando…",
-  "@minigamesBottleSpinning": {
-    "description": "Drunk bottle: status line while the bottle spins"
-  },
-  "minigamesBottleTapToSpin": "Toca Girar y que decida la botella",
-  "@minigamesBottleTapToSpin": {
-    "description": "Drunk bottle: idle status line before the first spin"
-  },
-  "minigamesBottleLandedOn": "Le tocó a {name}",
-  "@minigamesBottleLandedOn": {
-    "description": "Drunk bottle: status line naming the player the bottle landed on",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesBottleYourTurn": "¡Te tocó a ti!",
-  "@minigamesBottleYourTurn": {
-    "description": "Drunk bottle: status line when the bottle landed on the current user"
-  },
-  "minigamesBottleDareTitle": "Tu reto",
-  "@minigamesBottleDareTitle": {
-    "description": "Drunk bottle: heading of the dare card"
-  },
-  "minigamesBottleSpunBy": "Giró {name}",
-  "@minigamesBottleSpunBy": {
-    "description": "Drunk bottle: who launched the current spin",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesBottleCategorySuave": "suave",
-  "@minigamesBottleCategorySuave": {
-    "description": "Drunk bottle dare category: mild"
-  },
-  "minigamesBottleCategoryMedio": "medio",
-  "@minigamesBottleCategoryMedio": {
-    "description": "Drunk bottle dare category: medium"
-  },
-  "minigamesBottleCategoryPicante": "picante",
-  "@minigamesBottleCategoryPicante": {
-    "description": "Drunk bottle dare category: spicy"
-  },
-  "minigamesBottleCategoryCastigo": "castigo",
-  "@minigamesBottleCategoryCastigo": {
-    "description": "Drunk bottle dare category: penalty"
-  },
-  "minigamesBottleMinPlayers": "La botella necesita al menos {min} jugadores (tienes {count})",
-  "@minigamesBottleMinPlayers": {
-    "description": "Drunk bottle: minimum-player gate message on the lobby's Start button",
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesGameTwoLiesOneTruth": "2 Mentiras, 1 Verdad",
-  "@minigamesGameTwoLiesOneTruth": {
-    "description": "Game #6 name (Two Lies, One Truth)"
-  },
-  "minigamesGameTwoLiesOneTruthTagline": "Descubre la única frase verdadera",
-  "@minigamesGameTwoLiesOneTruthTagline": {
-    "description": "Game #6 one-line tagline"
-  },
-  "minigamesGameTwoLiesOneTruthExplanation": "Un jugador afirma tres cosas sobre sí mismo: dos son inventadas y una es real. La mesa decide cuál es cierta.",
-  "@minigamesGameTwoLiesOneTruthExplanation": {
-    "description": "Game #6 explanation on the dedicated game page"
-  },
-  "minigamesAudienceFriends": "Para jugar con amigos",
-  "@minigamesAudienceFriends": {
-    "description": "Per-game page: the game is meant to be played with friends"
-  },
-  "minigamesAudienceSolo": "Para jugar solo",
-  "@minigamesAudienceSolo": {
-    "description": "Per-game page: the game is meant to be played alone"
-  },
-  "minigamesAudienceBoth": "Con amigos o solo",
-  "@minigamesAudienceBoth": {
-    "description": "Per-game page: the game works both solo and with friends"
-  },
-  "minigamesNewPartida": "Nueva partida",
-  "@minigamesNewPartida": {
-    "description": "Create-partida flow: default capitalized form. The wizard AppBar title lowercases it (minigamesNewPartida.toLowerCase()); the detail CTA uses it as-is."
-  },
-  "minigamesScopeLabel": "Partida",
-  "@minigamesScopeLabel": {
-    "description": "Create-partida wizard: section title above the Directa/Grupo scope toggle"
-  },
-  "minigamesPartidaNameLabel": "Nombre (opcional)",
-  "@minigamesPartidaNameLabel": {
-    "description": "Create-partida wizard: name input label (blank = auto partida-XX)"
-  },
-  "minigamesPartidaNameHint": "{autoName}",
-  "@minigamesPartidaNameHint": {
-    "description": "Create-partida wizard: name input hint showing the next auto name (partida-1, partida-2, ...)",
-    "placeholders": {
-      "autoName": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesAutoName": "partida-{index}",
-  "@minigamesAutoName": {
-    "description": "Auto partida name when the player leaves the name blank (partida-1, partida-2, ...)",
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesOngoingTitle": "Partidas en curso",
-  "@minigamesOngoingTitle": {
-    "description": "Per-game page: section heading above the ongoing partidas list"
-  },
-  "minigamesDetailEmpty": "Aún no hay partidas de {game}",
-  "@minigamesDetailEmpty": {
-    "description": "Per-game page: empty state title when there are no ongoing partidas of this game",
-    "placeholders": {
-      "game": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesDetailEmptyBody": "Toca «Jugar ahora» para jugar la primera.",
-  "@minigamesDetailEmptyBody": {
-    "description": "Per-game page: empty state body prompting the user to start the first partida"
-  },
-  "minigamesWagerDefaultHint": "Por defecto: 10",
-  "@minigamesWagerDefaultHint": {
-    "description": "Create-partida wizard: wager input hint (default 10 shards)"
-  },
-  "minigamesRoundsLabel": "Rondas",
-  "@minigamesRoundsLabel": {
-    "description": "Create-partida wizard: total-turn target label (201_minigame_voting)"
-  },
-  "minigamesRoundsHint": "Por defecto: 5",
-  "@minigamesRoundsHint": {
-    "description": "Create-partida wizard: rounds input hint (default 5 turns)"
-  },
-  "minigamesWagerLabel": "Entrada",
-  "@minigamesWagerLabel": {
-    "description": "Create-partida wizard: wager input label above the amount (Entrada: = how many shards are being used)"
-  },
-  "minigamesWagerHint": "0 = sin apuesta",
-  "@minigamesWagerHint": {
-    "description": "Wager input hint: 0 means no wager"
-  },
-  "minigamesWagerBalanceCaption": "Disponibles",
-  "@minigamesWagerBalanceCaption": {
-    "description": "Create-partida wizard: small caption above the player's shard balance, right of the amount input"
-  },
-  "minigamesCreate": "Crear partida",
-  "@minigamesCreate": {
-    "description": "Button that creates the minigame session"
-  },
-  "minigamesCreated": "Partida creada",
-  "@minigamesCreated": {
-    "description": "Snackbar after a successful session creation"
-  },
-  "minigamesErrorInsufficientShards": "No tienes suficientes shards para esta apuesta.",
-  "@minigamesErrorInsufficientShards": {
-    "description": "Error snackbar: balance below the requested wager"
-  },
-  "minigamesErrorNotMember": "No eres miembro de este grupo.",
-  "@minigamesErrorNotMember": {
-    "description": "Error snackbar: caller is not a group member"
-  },
-  "minigamesErrorInvalidGameType": "No se pudo crear la partida.",
-  "@minigamesErrorInvalidGameType": {
-    "description": "Error snackbar: invalid game type"
-  },
-  "minigamesErrorCreate": "No se pudo crear la partida.",
-  "@minigamesErrorCreate": {
-    "description": "Generic error snackbar when the session could not be created"
-  },
-  "minigamesErrorInviteeNotAllowed": "Algunos jugadores no pudieron ser invitados.",
-  "@minigamesErrorInviteeNotAllowed": {
-    "description": "Error snackbar: an invitee is blocked/deleted/self"
-  },
-  "minigamesErrorInviteeFriendsOnly": "Uno o más jugadores solo aceptan invitaciones de amigos.",
-  "@minigamesErrorInviteeFriendsOnly": {
-    "description": "Error snackbar: an invitee opted into friends-only invites"
-  },
-  "minigamesErrorTooManyInvitees": "Puedes invitar hasta 20 jugadores.",
-  "@minigamesErrorTooManyInvitees": {
-    "description": "Error snackbar: more than the cap of 20 invitees"
-  },
-  "minigamesErrorLoad": "No se pudieron cargar las partidas",
-  "@minigamesErrorLoad": {
-    "description": "Error view message when the session list fails to load"
-  },
-  "minigamesEmpty": "Aún no hay partidas en este grupo",
-  "@minigamesEmpty": {
-    "description": "Empty state title on the minigames hub"
-  },
-  "minigamesEmptyBody": "Crea la primera partida con uno de los juegos de arriba.",
-  "@minigamesEmptyBody": {
-    "description": "Empty state body on the minigames hub"
-  },
-  "minigamesStatusActive": "Activa",
-  "@minigamesStatusActive": {
-    "description": "Lifecycle chip label for active sessions"
-  },
-  "minigamesStatusFinished": "Terminada",
-  "@minigamesStatusFinished": {
-    "description": "Lifecycle chip label for finished sessions"
-  },
-  "minigamesViewLeaderboard": "Ver clasificación",
-  "@minigamesViewLeaderboard": {
-    "description": "Button on a finished match's session detail that opens the finished leaderboard"
-  },
-  "minigamesPoolBreakdownTitle": "Premios",
-  "@minigamesPoolBreakdownTitle": {
-    "description": "Dialog title: how the partida's shard pool is split among the paid places"
-  },
-  "minigamesPoolRank": "{rank}º",
-  "@minigamesPoolRank": {
-    "description": "Pool breakdown row: the ordinal of a paid place (its amount renders separately beside the shard icon)",
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesPoolNoPrize": "Sin premio",
-  "@minigamesPoolNoPrize": {
-    "description": "Pool breakdown line for a free partida (no shard pool)"
-  },
-  "minigamesDetailComingSoon": "La partida se jugará aquí pronto.",
-  "@minigamesDetailComingSoon": {
-    "description": "Placeholder snackbar when tapping a session (per-game UIs are future work)"
-  },
-  "minigamesPlayTitle": "Verdad o Reto",
-  "@minigamesPlayTitle": {
-    "description": "Play screen app bar title for the Verdad o Reto game"
-  },
-  "minigamesBarWaiting": "esperando…",
-  "@minigamesBarWaiting": {
-    "description": "Play screen header title word shown while the game state loads"
-  },
-  "minigamesBarError": "error",
-  "@minigamesBarError": {
-    "description": "Play screen header title word shown when the game state fails to load"
-  },
-  "minigamesBarLeaderboard": "clasificación",
-  "@minigamesBarLeaderboard": {
-    "description": "Play screen header title word shown on the finished leaderboard"
-  },
-  "minigamesBarResponding": "respondiendo",
-  "@minigamesBarResponding": {
-    "description": "Async-mode header word while the caller still owes a round (they answer next)"
   },
   "minigamesTurnBarPrefix": "turno de ",
   "@minigamesTurnBarPrefix": {
@@ -3140,27 +1021,6 @@
   "@minigamesTurnBarSuffix": {
     "description": "Small muted trailing words after the current subject's name in the play header (empty for Spanish word order)"
   },
-  "minigamesResponseBarPrefix": "respuesta de ",
-  "@minigamesResponseBarPrefix": {
-    "description": "Small muted lead-in before the author's name in the async header (Spanish: 'respuesta de {name}'). Trailing space included."
-  },
-  "minigamesResponseBarSuffix": "",
-  "@minigamesResponseBarSuffix": {
-    "description": "Small muted trailing words after the author's name in the async header (empty for Spanish word order)"
-  },
-  "minigamesChoosePromptGeneric": "¡Es tu turno! Elige Verdad o Reto",
-  "@minigamesChoosePromptGeneric": {
-    "description": "Header asking the judge to pick a prompt kind when no subject name is resolved"
-  },
-  "minigamesChoosePromptFor": "Le toca a {name}: elige Verdad o Reto",
-  "@minigamesChoosePromptFor": {
-    "description": "Header asking the judge to pick a prompt kind for the named subject",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "minigamesTruth": "Verdad",
   "@minigamesTruth": {
     "description": "Button label for the truth (verdad) prompt kind"
@@ -3169,242 +1029,13 @@
   "@minigamesDare": {
     "description": "Button label for the dare (reto) prompt kind"
   },
-  "minigamesPromptHeader": "¡Toca {name}!",
-  "@minigamesPromptHeader": {
-    "description": "Header revealing who must answer the prompt",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesPromptGeneric": "¡Toca jugar!",
-  "@minigamesPromptGeneric": {
-    "description": "Prompt header when the subject name is not resolved"
-  },
-  "minigamesPromptDone": "Hecho",
-  "@minigamesPromptDone": {
-    "description": "Button the subject taps once the truth is answered / dare is done — closes the round and moves on"
-  },
-  "minigamesPromptLoadError": "ERROR AL CARGAR LA PREGUNTA",
-  "@minigamesPromptLoadError": {
-    "description": "Shown on the finished leaderboard in place of a question+answer when the prompt can no longer be resolved (deactivated/removed)"
-  },
-  "minigamesPromptSkip": "Saltar",
-  "@minigamesPromptSkip": {
-    "description": "Button the subject taps to skip the prompt — the round closes and the turn advances"
-  },
-  "minigamesTurnGeneric": "Turno de un jugador",
-  "@minigamesTurnGeneric": {
-    "description": "Turn label when the subject name is not resolved"
-  },
-  "minigamesYourTurn": "tu turno…",
-  "@minigamesYourTurn": {
-    "description": "By-turns header when the current subject is the caller"
-  },
-  "minigamesAnonAliasPrefix": "anónimo",
-  "@minigamesAnonAliasPrefix": {
-    "description": "Prefix of the default anonymous temp nickname (202_minigame_play_v2)"
-  },
-  "minigamesAnswerTitle": "Tu respuesta",
-  "@minigamesAnswerTitle": {
-    "description": "Title of the current-turn subject's answer input"
-  },
-  "minigamesAnswerPlaceholder": "Escribe tu respuesta…",
-  "@minigamesAnswerPlaceholder": {
-    "description": "Placeholder of the answer text field"
-  },
-  "minigamesAnswerImageLabel": "Añadir imagen",
-  "@minigamesAnswerImageLabel": {
-    "description": "Button to attach an image to a Reto answer"
-  },
-  "minigamesAnswerRemoveImage": "Quitar imagen",
-  "@minigamesAnswerRemoveImage": {
-    "description": "Button to remove the attached answer image"
-  },
-  "minigamesAnswerSubmit": "Responder",
-  "@minigamesAnswerSubmit": {
-    "description": "Button the subject taps to submit their answer"
-  },
-  "minigamesAnswerRevealed": "Respondida",
-  "@minigamesAnswerRevealed": {
-    "description": "Label shown to the others once the subject has answered"
-  },
-  "minigamesAnswerWaiting": "Esperando la respuesta…",
-  "@minigamesAnswerWaiting": {
-    "description": "Shown to the others while the subject has not answered yet"
-  },
-  "minigamesAnswerWaitingReactions": "esperando {reacted}/{required} reacciones…",
-  "@minigamesAnswerWaitingReactions": {
-    "description": "Shown to the subject after submitting: how many of the other participants have reacted so far",
-    "placeholders": {
-      "reacted": {
-        "type": "int"
-      },
-      "required": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesKeyRequesting": "Esperando a que otro participante se conecte para descifrar…",
-  "@minigamesKeyRequesting": {
-    "description": "Shown while a participant who reinstalled the app waits for another participant to resend the round key"
-  },
-  "minigamesKeyMissing": "Nadie conectado para reenviar la clave.",
-  "@minigamesKeyMissing": {
-    "description": "Shown when no participant was online to resend the lost round key — invites a retry"
-  },
-  "minigamesPasar": "Pasar",
-  "@minigamesPasar": {
-    "description": "Button the subject taps to skip (blocks reactions, score -1)"
-  },
-  "minigamesPasarSkipped": "pasó",
-  "@minigamesPasarSkipped": {
-    "description": "Suffix shown when the subject passed the round"
-  },
-  "minigamesModeLabel": "Modo de juego",
-  "@minigamesModeLabel": {
-    "description": "Label of the play-mode selector in the create wizard"
-  },
-  "minigamesModeByTurns": "Por turnos",
-  "@minigamesModeByTurns": {
-    "description": "By-turns play mode: answer -> all react -> next turn"
-  },
-  "minigamesModeAsync": "Asíncrono",
-  "@minigamesModeAsync": {
-    "description": "Async play mode: per-player rounds, reactable list, timer end"
-  },
-  "minigamesAsyncRoundsLabel": "Rondas por jugador",
-  "@minigamesAsyncRoundsLabel": {
-    "description": "Per-player round target in async mode"
-  },
-  "minigamesAsyncEndsLabel": "Tiempo de la partida (días)",
-  "@minigamesAsyncEndsLabel": {
-    "description": "Async timer duration in days (settable at creation, no override)"
-  },
-  "minigamesAnonymousLabel": "Partida anónima",
-  "@minigamesAnonymousLabel": {
-    "description": "Anonymous-mode toggle: hide usernames, temp nicknames during play"
-  },
-  "minigamesAliasLabel": "Apodo temporal",
-  "@minigamesAliasLabel": {
-    "description": "Label of the temp-nickname input in anonymous mode"
-  },
-  "minigamesAliasUpdate": "Actualizar nombre",
-  "@minigamesAliasUpdate": {
-    "description": "Button to update the temp nickname in anonymous mode"
-  },
-  "minigamesAliasUpdated": "Nombre actualizado",
-  "@minigamesAliasUpdated": {
-    "description": "Snackbar after a temp-nickname update"
-  },
-  "minigamesAsyncProgress": "Tus rondas: {done}/{target}",
-  "@minigamesAsyncProgress": {
-    "description": "Per-player async progress",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesAsyncAvailable": "Rondas para reaccionar",
-  "@minigamesAsyncAvailable": {
-    "description": "Heading of the async reactable-rounds list"
-  },
-  "minigamesAsyncTimerEnds": "La partida termina el {date}",
-  "@minigamesAsyncTimerEnds": {
-    "description": "Shows the async settable deadline",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "minigamesAnswerPasarLine": "puedes pasar si no quieres responder",
   "@minigamesAnswerPasarLine": {
     "description": "Hint under the answer card that Pasar is available"
   },
-  "minigamesTurnFor": "Turno de {name}",
-  "@minigamesTurnFor": {
-    "description": "Turn label naming the current subject",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesNextTurn": "Siguiente: {name}",
-  "@minigamesNextTurn": {
-    "description": "Caption naming the server-authoritative next player",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesWaitingChoiceGeneric": "Esperando al jugador actual…",
-  "@minigamesWaitingChoiceGeneric": {
-    "description": "Non-subject view before the prompt is revealed — waiting copy"
-  },
-  "minigamesCountdownStarting": "La partida empieza en…",
-  "@minigamesCountdownStarting": {
-    "description": "Lobby countdown overlay caption"
-  },
-  "minigamesCountdownWaitingHost": "Esperando al anfitrión…",
-  "@minigamesCountdownWaitingHost": {
-    "description": "Non-host countdown overlay after the on-device countdown ends — waiting for the host to confirm the match start"
-  },
-  "minigamesCountdownHostError": "El anfitrión no confirmó la partida. Inténtalo de nuevo.",
-  "@minigamesCountdownHostError": {
-    "description": "Non-host countdown overlay — the host did not confirm/cancel within the watchdog window"
-  },
-  "minigamesCountdownCancel": "Cancelar",
-  "@minigamesCountdownCancel": {
-    "description": "Lobby countdown overlay — host-only button that cancels the start"
-  },
-  "minigamesComplete": "Terminar juego",
-  "@minigamesComplete": {
-    "description": "Host-only X tooltip/action to end the party game (draw settlement)"
-  },
-  "minigamesCompleteConfirm": "¿Seguro? Las apuestas se redistribuirán.",
-  "@minigamesCompleteConfirm": {
-    "description": "Confirmation dialog body when ending the party game"
-  },
-  "minigamesCompleteConfirmTitle": "¿Terminar la partida?",
-  "@minigamesCompleteConfirmTitle": {
-    "description": "Confirmation dialog title when ending the party game"
-  },
   "minigamesFinished": "¡Juego terminado!",
   "@minigamesFinished": {
     "description": "Finished state header on the play screen"
-  },
-  "minigamesRoundCounter": "Ronda {current} / {total}",
-  "@minigamesRoundCounter": {
-    "description": "Play screen round counter: the current turn out of the total-turn target (201_minigame_voting)",
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesAnonymousPlayer": "Jugador",
-  "@minigamesAnonymousPlayer": {
-    "description": "Leaderboard fallback name when the winner username is missing"
-  },
-  "minigamesPrizeAmount": "{amount} shards",
-  "@minigamesPrizeAmount": {
-    "description": "Leaderboard prize per ranked winner (201_minigame_voting)",
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
   },
   "minigamesPointsAmount": "{count} puntos",
   "@minigamesPointsAmount": {
@@ -3415,281 +1046,9 @@
       }
     }
   },
-  "minigamesAnswersLoadError": "Ups, no pudimos cargar las respuestas de la partida. Inténtalo más tarde.",
-  "@minigamesAnswersLoadError": {
-    "description": "Discreet retry prompt inside a leaderboard card when the decrypted answers fail to load"
-  },
-  "minigamesNoAnswers": "Sin respuestas registradas",
-  "@minigamesNoAnswers": {
-    "description": "Neutral leaderboard card state for a player with no recorded answers"
-  },
-  "minigamesLeaderboardSwipeHint": "Desliza para ver más rangos",
-  "@minigamesLeaderboardSwipeHint": {
-    "description": "First-run hint on the finished-game leaderboard that swiping reveals more rank cards"
-  },
-  "minigamesErrorLoadGame": "No se pudo cargar el juego",
-  "@minigamesErrorLoadGame": {
-    "description": "Error state on the play screen when the game state fails to load"
-  },
-  "shardsLedgerTitle": "shards",
-  "@shardsLedgerTitle": {
-    "description": "Shard & preshard ledger screen app bar title"
-  },
-  "shardsLedgerTabShards": "Shards",
-  "@shardsLedgerTabShards": {
-    "description": "Ledger tab label for the earned shard movements"
-  },
-  "shardsLedgerTabPreshards": "Preshards",
-  "@shardsLedgerTabPreshards": {
-    "description": "Ledger tab label for the preshard movements"
-  },
-  "shardsLedgerNet": "Neto",
-  "@shardsLedgerNet": {
-    "description": "Label above the derived sum of the visible ledger entries"
-  },
-  "shardsLedgerEmpty": "Sin movimientos todavía",
-  "@shardsLedgerEmpty": {
-    "description": "Empty state heading when a ledger side has no movements"
-  },
-  "shardsLedgerEmptyBody": "Cuando ganes o gastes shards, aparecerán aquí.",
-  "@shardsLedgerEmptyBody": {
-    "description": "Empty state body explaining where new movements appear"
-  },
-  "shardsLedgerLoadError": "No se pudieron cargar los movimientos",
-  "@shardsLedgerLoadError": {
-    "description": "Error state when the ledger history fails to load"
-  },
-  "shardsLedgerEarned": "Ganados",
-  "@shardsLedgerEarned": {
-    "description": "Balance header label for personal (earned) shards"
-  },
-  "shardsLedgerBought": "Comprados/Bonos",
-  "@shardsLedgerBought": {
-    "description": "Balance header label for preshards (bought or granted)"
-  },
-  "shardsLedgerEarnedNote": "Los shards ganados nunca expiran.",
-  "@shardsLedgerEarnedNote": {
-    "description": "Economy note: earned shards never expire"
-  },
-  "shardsLedgerPreshardsNote": "Los preshards solo se usan para eventos.",
-  "@shardsLedgerPreshardsNote": {
-    "description": "Economy note: preshards are event-only"
-  },
-  "shardsLedgerReference": "Ref: {reference}",
-  "@shardsLedgerReference": {
-    "description": "Short reference id of the entity that caused a movement",
-    "placeholders": {
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
-  "shardsReasonEventAttendance": "Asistencia a evento",
-  "@shardsReasonEventAttendance": {
-    "description": "Ledger reason: shards earned by attending an event"
-  },
-  "shardsReasonCosmeticPurchase": "Compra de cosmético",
-  "@shardsReasonCosmeticPurchase": {
-    "description": "Ledger reason: shards spent on a cosmetic"
-  },
-  "shardsReasonGroupDonation": "Donación a grupo",
-  "@shardsReasonGroupDonation": {
-    "description": "Ledger reason: shards donated to a group"
-  },
-  "shardsReasonMinigameWager": "Apuesta en minigame",
-  "@shardsReasonMinigameWager": {
-    "description": "Ledger reason: shards wagered on a minigame"
-  },
-  "shardsReasonMinigameWin": "¡Ganaste el minigame!",
-  "@shardsReasonMinigameWin": {
-    "description": "Ledger reason: shards won on a minigame"
-  },
-  "shardsReasonMinigameRefund": "Reembolso de minigame",
-  "@shardsReasonMinigameRefund": {
-    "description": "Ledger reason: shards refunded from a minigame"
-  },
-  "shardsReasonSubscriptionGrant": "Bono de suscripción",
-  "@shardsReasonSubscriptionGrant": {
-    "description": "Ledger reason: shards granted by a subscription bonus"
-  },
-  "shardsReasonAdminGrant": "Otorgado por Samay",
-  "@shardsReasonAdminGrant": {
-    "description": "Ledger reason: shards granted by the Samay team"
-  },
-  "shardsReasonFeedPost": "Publicación en feed",
-  "@shardsReasonFeedPost": {
-    "description": "Ledger reason: shards earned by posting to the feed"
-  },
-  "preshardsReasonPurchased": "Compra de preshards",
-  "@preshardsReasonPurchased": {
-    "description": "Preshard ledger reason: preshards bought"
-  },
-  "preshardsReasonSubscriptionGrant": "Bono mensual",
-  "@preshardsReasonSubscriptionGrant": {
-    "description": "Preshard ledger reason: monthly subscription preshard bonus"
-  },
-  "preshardsReasonEventPoolSet": "Asignado a evento",
-  "@preshardsReasonEventPoolSet": {
-    "description": "Preshard ledger reason: preshards assigned to an event pool"
-  },
-  "preshardsReasonEventPoolConsumed": "Distribuido en evento",
-  "@preshardsReasonEventPoolConsumed": {
-    "description": "Preshard ledger reason: event pool consumed by distribution"
-  },
-  "preshardsReasonEventPoolReturned": "Devuelto de evento",
-  "@preshardsReasonEventPoolReturned": {
-    "description": "Preshard ledger reason: event pool returned to the host"
-  },
-  "preshardsReasonAdminGrant": "Otorgado por Samay",
-  "@preshardsReasonAdminGrant": {
-    "description": "Preshard ledger reason: preshards granted by the Samay team"
-  },
-  "eventsTabTitle": "eventos",
-  "@eventsTabTitle": {
-    "description": "Events tab hero heading (R1 events sweep)"
-  },
-  "eventsCreateCta": "Crear evento",
-  "@eventsCreateCta": {
-    "description": "Events tab create-event CTA"
-  },
-  "eventsCreateCtaBody": "Crea tu evento e invita personas — tu plan limita los asistentes.",
-  "@eventsCreateCtaBody": {
-    "description": "Events tab helper under the create-event CTA"
-  },
-  "eventsCapacityTitle": "¿Cuántas personas pueden asistir?",
-  "@eventsCapacityTitle": {
-    "description": "Create-event capacity section heading"
-  },
-  "eventsCapacityHint": "Personas en total, incluyéndote.",
-  "@eventsCapacityHint": {
-    "description": "Create-event capacity helper under the stepper"
-  },
-  "eventsCapacityContact": "¿Quieres más? Contáctanos",
-  "@eventsCapacityContact": {
-    "description": "Create-event upsell button shown when the plan cap is reached"
-  },
-  "eventsContactSoon": "Muy pronto — te contactaremos.",
-  "@eventsContactSoon": {
-    "description": "Snackbar for the static contact-us button"
-  },
-  "eventsEmpty": "Aún no tienes eventos",
-  "@eventsEmpty": {
-    "description": "Events tab empty state heading"
-  },
-  "eventsEmptyBody": "Cuando te inviten o crees uno, aparecerá aquí.",
-  "@eventsEmptyBody": {
-    "description": "Events tab empty state body"
-  },
   "searchTooShort": "Escribe al menos 2 caracteres para buscar",
   "@searchTooShort": {
     "description": "Validation message for a too-short search query (SR002)"
-  },
-  "eventsSearchHint": "Buscar eventos",
-  "@eventsSearchHint": {
-    "description": "Events tab search field placeholder"
-  },
-  "eventsSearchTooltip": "Buscar eventos",
-  "@eventsSearchTooltip": {
-    "description": "Events tab search action tooltip"
-  },
-  "eventsFilterTooltip": "Filtrar por distancia",
-  "@eventsFilterTooltip": {
-    "description": "Events tab km filter action tooltip"
-  },
-  "eventsUseMyLocation": "Usar mi ubicación",
-  "@eventsUseMyLocation": {
-    "description": "Events tab button that resolves the device location"
-  },
-  "eventsPickLocation": "Elegir ubicación",
-  "@eventsPickLocation": {
-    "description": "Events tab button that opens the map picker; becomes the chosen location"
-  },
-  "eventsDistanceKm": "{km} km",
-  "@eventsDistanceKm": {
-    "placeholders": {
-      "km": {
-        "type": "String"
-      }
-    },
-    "description": "Distance to an event rendered on a card"
-  },
-  "eventsFriendsGoing": "{count} amigos van",
-  "@eventsFriendsGoing": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "description": "Accepted-friend signal on an event card"
-  },
-  "eventsLocationSectionTitle": "Ubicación",
-  "@eventsLocationSectionTitle": {
-    "description": "Create/edit event location section heading"
-  },
-  "eventsLocationOptionalHint": "Opcional — arrastra el mapa para fijar el punto exacto.",
-  "@eventsLocationOptionalHint": {
-    "description": "Create/edit event location helper"
-  },
-  "locationPickerTitle": "Elegir una ubicación",
-  "@locationPickerTitle": {
-    "description": "Location picker sheet title"
-  },
-  "locationPickerLinkTab": "Enlace",
-  "@locationPickerLinkTab": {
-    "description": "Location picker: paste a maps link"
-  },
-  "locationPickerCoordsTab": "Coords",
-  "@locationPickerCoordsTab": {
-    "description": "Location picker: type lat,lng"
-  },
-  "locationPickerMapTab": "Mapa",
-  "@locationPickerMapTab": {
-    "description": "Location picker: pick on the map"
-  },
-  "locationPickerLinkHint": "Pega un enlace de Google Maps o lat,lng",
-  "@locationPickerLinkHint": {
-    "description": "Location picker link-mode hint"
-  },
-  "locationPickerCoordsHint": "p. ej. -16.3988, -71.5369",
-  "@locationPickerCoordsHint": {
-    "description": "Location picker coords-mode hint"
-  },
-  "locationPickerResolve": "Resolver",
-  "@locationPickerResolve": {
-    "description": "Location picker resolve button"
-  },
-  "locationPickerUse": "Usar",
-  "@locationPickerUse": {
-    "description": "Location picker use resolved point"
-  },
-  "locationPickerUseThisLocation": "Usar esta ubicación",
-  "@locationPickerUseThisLocation": {
-    "description": "Location picker confirm map center"
-  },
-  "locationPickerCoordinates": "Coordenadas: {value}",
-  "@locationPickerCoordinates": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    },
-    "description": "Resolved coordinates readout"
-  },
-  "locationPickerDenied": "Permiso de ubicación denegado",
-  "@locationPickerDenied": {
-    "description": "Location picker permission denied error"
-  },
-  "locationPickerUnavailable": "Ubicación no disponible",
-  "@locationPickerUnavailable": {
-    "description": "Location picker device-location failure"
-  },
-  "locationPickerResolveFailed": "No se pudo resolver esa ubicación",
-  "@locationPickerResolveFailed": {
-    "description": "Location picker link/coords resolve failure"
-  },
-  "locationPickerPastePrompt": "Primero pega un enlace o coordenadas",
-  "@locationPickerPastePrompt": {
-    "description": "Location picker empty-input prompt"
   },
   "featureUnavailableTitle": "No disponible",
   "@featureUnavailableTitle": {
@@ -3699,27 +1058,6 @@
   "@featureUnavailableBody": {
     "description": "Neutral flag-gate fallback body"
   },
-  "collageTitle": "collage",
-  "@collageTitle": {
-    "description": "Event collage screen app bar title"
-  },
-  "collageEmpty": "Aún no hay fotos para el collage",
-  "@collageEmpty": {
-    "description": "Event collage empty state heading"
-  },
-  "collageEmptyBody": "El collage se arma solo con las fotos del evento.",
-  "@collageEmptyBody": {
-    "description": "Event collage empty state body"
-  },
-  "collagePhotoCount": "{count} fotos",
-  "@collagePhotoCount": {
-    "description": "Event collage photo count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "connectivityOfflineBanner": "Sin conexión — los datos podrían no estar actualizados",
   "@connectivityOfflineBanner": {
     "description": "Global banner shown while the device has no network connection (I-67)"
@@ -3728,400 +1066,18 @@
   "@crashRecoveryBannerTitle": {
     "description": "Dismissible banner shown after the app recovered from a previous crash (LOG-03)"
   },
-  "chatMessageInfo": "Información del mensaje",
-  "@chatMessageInfo": {
-    "description": "Long-press action: show the own message's delivery/read status sheet"
-  },
-  "chatMessageInfoSent": "Enviado",
-  "@chatMessageInfoSent": {
-    "description": "Message-info sheet: the send timestamp label"
-  },
-  "chatMessageInfoReadBy": "Leído por {count} de {total}",
-  "@chatMessageInfoReadBy": {
-    "description": "Message-info sheet (group): how many of the other members read the message. {count} readers, {total} other members",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "chatMessageInfoReadAt": "Leído",
-  "@chatMessageInfoReadAt": {
-    "description": "Message-info sheet (1:1): the read timestamp label"
-  },
-  "chatMessageInfoNotRead": "No leído",
-  "@chatMessageInfoNotRead": {
-    "description": "Message-info sheet (1:1): the peer has not read the message yet"
-  },
-  "minigamesInviteTitle": "invitar",
-  "@minigamesInviteTitle": {
-    "description": "App bar title of the minigame player picker"
-  },
-  "minigamesInviteCount": "Enviar ({count})",
-  "@minigamesInviteCount": {
-    "description": "App bar confirm action for the minigame player picker",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesDetailTitle": "partida",
-  "@minigamesDetailTitle": {
-    "description": "App bar title of the minigame session detail"
-  },
-  "minigamesParticipantsTitle": "Jugadores",
-  "@minigamesParticipantsTitle": {
-    "description": "Partida lobby: heading above the realtime participant list"
-  },
-  "minigamesReady": "Listo",
-  "@minigamesReady": {
-    "description": "Partida lobby: the ready chip/label on a participant row"
-  },
-  "minigamesNotReady": "No listo",
-  "@minigamesNotReady": {
-    "description": "Partida lobby: a participant who has not toggled ready"
-  },
-  "minigamesReadyQuestion": "¿Listo?",
-  "@minigamesReadyQuestion": {
-    "description": "Partida lobby: the emphasized ready toggle for a non-creator participant who is not ready yet"
-  },
-  "minigamesCreator": "Anfitrión",
-  "@minigamesCreator": {
-    "description": "Partida lobby: marker on the session creator's participant row"
-  },
-  "minigamesStart": "Empezar",
-  "@minigamesStart": {
-    "description": "Partida lobby: creator-only button that starts the partida"
-  },
-  "minigamesRejoin": "Volver a la partida",
-  "@minigamesRejoin": {
-    "description": "Partida lobby: button for a returning participant (host or player) to get back into an already-running match"
-  },
-  "minigamesRemovePlayer": "Quitar jugador",
-  "@minigamesRemovePlayer": {
-    "description": "Partida lobby: creator-only tooltip/action to remove a participant"
-  },
-  "minigamesRemovePlayerConfirm": "¿Quitar a {name} de esta partida?",
-  "@minigamesRemovePlayerConfirm": {
-    "description": "Partida lobby: confirmation dialog title before removing a participant",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesRemovePlayerConfirmBody": "Se le devolverá su apuesta y se le quitará del juego.",
-  "@minigamesRemovePlayerConfirmBody": {
-    "description": "Partida lobby: confirmation dialog body before removing a participant"
-  },
-  "minigamesStartOnlyCreator": "Solo el anfitrión puede empezar la partida.",
-  "@minigamesStartOnlyCreator": {
-    "description": "Partida lobby: error when a non-creator tries to start"
-  },
-  "minigamesWaitingReady": "Esperando a que {names} estén listos",
-  "@minigamesWaitingReady": {
-    "description": "Lobby: host's Start is blocked until every other player is ready (2+ names)",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesWaitingReadyOne": "Esperando a que {name} esté listo",
-  "@minigamesWaitingReadyOne": {
-    "description": "Lobby: host's Start is blocked until every other player is ready (one name)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesRulesTitle": "Cómo se juega",
-  "@minigamesRulesTitle": {
-    "description": "Rules sheet heading, shared by every game"
-  },
-  "minigamesRulesAction": "Cómo se juega",
-  "@minigamesRulesAction": {
-    "description": "Play-screen action that opens the rules sheet"
-  },
-  "truthDareRule1": "Cada turno un jugador está en la mira y elige Verdad o Reto.",
-  "@truthDareRule1": {
-    "description": "Rules step for the truthDare sheet"
-  },
-  "truthDareRule2": "La app reparte una pregunta o un reto al azar.",
-  "@truthDareRule2": {
-    "description": "Rules step for the truthDare sheet"
-  },
-  "truthDareRule3": "Responde con sinceridad o cumple el reto, luego envía tu respuesta.",
-  "@truthDareRule3": {
-    "description": "Rules step for the truthDare sheet"
-  },
-  "truthDareRule4": "La mesa reacciona y el foco pasa al siguiente jugador.",
-  "@truthDareRule4": {
-    "description": "Rules step for the truthDare sheet"
-  },
-  "bottleRule1": "Cada jugador tiene un sector del dial.",
-  "@bottleRule1": {
-    "description": "Rules step for the bottle sheet"
-  },
-  "bottleRule2": "Toca para lanzar la aguja y vuelve a tocar Parar cuando quieras.",
-  "@bottleRule2": {
-    "description": "Rules step for the bottle sheet"
-  },
-  "bottleRule3": "La aguja se detiene sola; el sector donde queda es el elegido.",
-  "@bottleRule3": {
-    "description": "Rules step for the bottle sheet"
-  },
-  "bottleRule4": "Ese jugador cumple la consigna que aparece y empieza el siguiente lanzamiento.",
-  "@bottleRule4": {
-    "description": "Rules step for the bottle sheet"
-  },
-  "twoLiesRule1": "En cada turno un jugador escribe tres frases sobre sí mismo.",
-  "@twoLiesRule1": {
-    "description": "Rules step for the twoLies sheet"
-  },
-  "twoLiesRule2": "Dos son mentira y una es verdad; quedan ocultas mientras escribe.",
-  "@twoLiesRule2": {
-    "description": "Rules step for the twoLies sheet"
-  },
-  "twoLiesRule3": "Los demás votan por la frase que creen verdadera.",
-  "@twoLiesRule3": {
-    "description": "Rules step for the twoLies sheet"
-  },
-  "twoLiesRule4": "Se revela la verdad, se reparten puntos y pasa el turno.",
-  "@twoLiesRule4": {
-    "description": "Rules step for the twoLies sheet"
-  },
-  "minigamesWaitingForPlayers": "Esperando jugadores...",
-  "@minigamesWaitingForPlayers": {
-    "description": "Partida lobby: shown before the creator starts the game"
-  },
-  "minigamesScopeDirect": "Directa",
-  "@minigamesScopeDirect": {
-    "description": "Hub toggle: play without a group (direct session)"
-  },
-  "minigamesScopeGroup": "Grupo",
-  "@minigamesScopeGroup": {
-    "description": "Hub toggle: play inside a group"
-  },
-  "minigamesPlayDirect": "Jugar directo",
-  "@minigamesPlayDirect": {
-    "description": "Home games sheet: start a group-less (direct) session"
-  },
-  "minigamesChangeGroup": "Cambiar grupo",
-  "@minigamesChangeGroup": {
-    "description": "Hub: switch to another group"
-  },
-  "minigamesDirectEmpty": "Aún no hay partidas directas",
-  "@minigamesDirectEmpty": {
-    "description": "Direct hub: empty state title"
-  },
-  "minigamesDirectEmptyBody": "Crea una partida para jugar ya con un amigo, sin necesidad de un grupo.",
-  "@minigamesDirectEmptyBody": {
-    "description": "Direct hub: empty state body"
-  },
-  "minigamesErrorPlayerLimitReached": "Esta partida alcanzó su límite de jugadores.",
-  "@minigamesErrorPlayerLimitReached": {
-    "description": "Create/join/accept rejection: the session is at its frozen player cap"
-  },
-  "minigamesErrorInvalidRounds": "El número de rondas no es válido.",
-  "@minigamesErrorInvalidRounds": {
-    "description": "Create rejection: p_rounds < 1 (201_minigame_voting)"
-  },
-  "minigamesErrorInvalidPrizePositions": "El número de puestos premiados no es válido.",
-  "minigamesErrorInvalidPlayMode": "El modo de juego no es válido.",
-  "@minigamesErrorInvalidPlayMode": {
-    "description": "Create rejection: p_play_mode is not by_turns/async (202_minigame_play_v2)"
-  },
-  "minigamesErrorInvalidAsyncRounds": "Las rondas por jugador no son válidas.",
-  "@minigamesErrorInvalidAsyncRounds": {
-    "description": "Create rejection: p_async_rounds_per_player < 1 (202_minigame_play_v2)"
-  },
-  "minigamesErrorInvalidAsyncEndsAt": "La fecha de fin de la partida asíncrona no es válida.",
-  "@minigamesErrorInvalidAsyncEndsAt": {
-    "description": "Create rejection: async deadline missing/past (202_minigame_play_v2)"
-  },
-  "@minigamesErrorInvalidPrizePositions": {
-    "description": "Create rejection: p_prize_positions < 1 (201_minigame_voting)"
-  },
-  "minigamesErrorNotAllowed": "No puedes unirte a esta partida.",
-  "@minigamesErrorNotAllowed": {
-    "description": "Join/finish rejection: a non-participant on a direct session"
-  },
-  "minigamesInvitePendingBody": "Te invitaron a esta partida.",
-  "@minigamesInvitePendingBody": {
-    "description": "Session detail: the user has a pending invite"
-  },
-  "minigamesInviteFromDirect": "Invitado por {name}",
-  "@minigamesInviteFromDirect": {
-    "description": "Per-game list pending invite: who invited you (direct session)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesInviteFromGroup": "Grupo {name}",
-  "@minigamesInviteFromGroup": {
-    "description": "Per-game list pending invite: which group invited you (group session)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesGroupMessage": "Nueva partida de {game}",
-  "@minigamesGroupMessage": {
-    "description": "Group chat notice bubble: a group match was created (216_minigame_group_message)",
-    "placeholders": {
-      "game": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesJoin": "Unirse",
-  "@minigamesJoin": {
-    "description": "Group chat notice: direct access to the minigame"
-  },
-  "minigamesView": "Ver",
-  "@minigamesView": {
-    "description": "Group chat notice: view a finished minigame"
-  },
-  "minigamesInvitedBy": "Invitado por",
-  "@minigamesInvitedBy": {
-    "description": "Session detail pending invite: subtitle under the inviter's username (mirrors the participant 'Anfitrión' subtitle)"
-  },
-  "minigamesInviteAccept": "Aceptar",
-  "@minigamesInviteAccept": {
-    "description": "Session detail: accept the pending invite button"
-  },
-  "minigamesInviteDecline": "Rechazar",
-  "@minigamesInviteDecline": {
-    "description": "Session detail: decline the pending invite button"
-  },
-  "minigamesInviteAccepted": "Te uniste a la partida",
-  "@minigamesInviteAccepted": {
-    "description": "Snackbar after accepting a minigame invite"
-  },
-  "minigamesInviteDeclined": "Invitación rechazada",
-  "@minigamesInviteDeclined": {
-    "description": "Snackbar after declining a minigame invite"
-  },
-  "minigamesInviteSent": "Invitación enviada",
-  "@minigamesInviteSent": {
-    "description": "Snackbar after the HOST invites players from the lobby (205_minigame_invite_lobby)"
-  },
-  "minigamesInviteSentTag": "enviada",
-  "@minigamesInviteSentTag": {
-    "description": "Lobby invite picker: compact right-aligned tag on a user who already holds a pending invite for this session"
-  },
-  "minigamesInviteClosed": "Esta partida ya terminó. Ya no puedes aceptar la invitación.",
-  "@minigamesInviteClosed": {
-    "description": "Session detail: the invite can no longer be accepted because the game finished"
-  },
-  "minigamesKickedTitle": "¡Oops!",
-  "@minigamesKickedTitle": {
-    "description": "Removed-player popup title when the host kicks the current user"
-  },
-  "minigamesInviteFriendsOnly": "Solo amigos pueden invitarme",
-  "@minigamesInviteFriendsOnly": {
-    "description": "Settings switch label: friends-only minigame invites"
-  },
-  "minigamesInviteFriendsOnlyBody": "Cuando está activado, solo tus amigos pueden invitarte a un minijuego.",
-  "@minigamesInviteFriendsOnlyBody": {
-    "description": "Settings switch body: explains the friends-only invite privacy option"
-  },
-  "minigamesInviteFriendsOnlySaveError": "No se pudo guardar la preferencia.",
-  "@minigamesInviteFriendsOnlySaveError": {
-    "description": "Settings snackbar when persisting the friends-only invite switch fails"
-  },
-  "minigamesTwoLiesInstructions": "Escribe dos mentiras y una verdad sobre ti, en cualquier orden. Marca la verdadera.",
-  "@minigamesTwoLiesInstructions": {
-    "description": "Subject editor instructions for Two Truths"
-  },
-  "minigamesTwoLiesSubmitStatements": "Enviar mis frases",
-  "@minigamesTwoLiesSubmitStatements": {
-    "description": "Subject editor submit button"
-  },
-  "minigamesTwoLiesStatementPlaceholder": "Frase {n}",
-  "@minigamesTwoLiesStatementPlaceholder": {
-    "description": "Placeholder for each statement field",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesTwoLiesGuessPrompt": "¿Cuál frase crees que es la verdad?",
-  "@minigamesTwoLiesGuessPrompt": {
-    "description": "Header for voters asking which statement is the truth"
-  },
-  "minigamesTwoLiesTruthBadge": "VERDAD",
-  "@minigamesTwoLiesTruthBadge": {
-    "description": "Badge marking the revealed true statement"
-  },
-  "minigamesTwoLiesWaitingSubject": "{name} está eligiendo sus frases…",
-  "@minigamesTwoLiesWaitingSubject": {
-    "description": "Waiting message shown to non-subjects while subject is writing",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesTwoLiesWaitingVotes": "Reuniendo votos… ({voted}/{total})",
-  "@minigamesTwoLiesWaitingVotes": {
-    "description": "Tally shown to the subject after submitting",
-    "placeholders": {
-      "voted": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "minigamesTwoLiesFillAllError": "Primero completa las tres frases",
-  "@minigamesTwoLiesFillAllError": {
-    "description": "Validation error when some statements are empty"
-  },
-  "codeAlreadyAttendedReturn": "Regresar",
-  "@codeAlreadyAttendedReturn": {
-    "description": "Attendance code: return button on the already-attended terminal state"
-  },
   "minigamesLeaderboardTitle": "clasificación",
   "@minigamesLeaderboardTitle": {
     "description": "Local leaderboard heading"
-  },
-  "chatReportMessage": "Reportar mensaje",
-  "@chatReportMessage": {
-    "description": "Chat long-press action: report the specific message (226_chat_moderation)"
-  },
-  "chatBlockUser": "Bloquear usuario",
-  "@chatBlockUser": {
-    "description": "Chat long-press action: block the message sender (226_chat_moderation)"
   },
   "legalOpenOnline": "Ver en el navegador",
   "@legalOpenOnline": {
     "description": "Legal screen action: open the policy in the browser"
   },
-  "authDobRequired": "La fecha de nacimiento es obligatoria.",
-  "@authDobRequired": {
-    "description": "Q17: missing DOB blocked before create_my_profile"
-  },
-  "authDobInvalid": "La fecha de nacimiento no es válida.",
-  "@authDobInvalid": {
-    "description": "Q17: unparsable DOB blocked before create_my_profile"
-  },
   "profileExportSaved": "Copia guardada en el almacenamiento de la app:",
   "@profileExportSaved": {
     "description": "SEC-050: export file path shown to the user"
   },
-  "notificationCategoryMinigames": "Minijuegos",
   "notificationCategoryMarketing": "Promociones",
   "notificationCategorySecurity": "Seguridad",
   "notificationCategoryModeration": "Moderación",
@@ -4149,8 +1105,6 @@
   "reportCategoryOther": "Otro",
   "reportAvatar": "Reportar avatar",
   "reportGroupCover": "Reportar portada del grupo",
-  "reportEventDescription": "Reportar descripción del evento",
-  "reportMinigameAnswer": "Reportar respuesta",
   "appealsTitle": "Apelaciones",
   "appealsEmpty": "No tienes apelaciones",
   "appealsSubmit": "Enviar apelación",
@@ -4165,40 +1119,6 @@
   "reportOutcomeEmpty": "Aún no hay resultados de reportes",
   "bannedAppealCta": "Apelar esta decisión",
   "bannedAppealTitle": "Enviar apelación de suspensión",
-  "bannedAppealSubmitted": "Apelación de suspensión enviada.",
-  "eventsVenueLabel": "Lugar exacto",
-  "eventsCityLabel": "Ciudad",
-  "eventsShareLink": "Compartir enlace",
-  "eventsShareLinkRotate": "Rotar enlace",
-  "eventsShareLinkRevoke": "Revocar enlace",
-  "eventsShareLinkCopied": "Enlace copiado",
-  "eventsShareLinkCopiedBody": "Comparte este enlace: {url}",
-  "@eventsShareLinkCopiedBody": {
-    "placeholders": {
-      "url": {
-        "type": "String"
-      }
-    }
-  },
-  "eventsShareLinkRevoked": "Enlace revocado",
-  "linkConsentTitle": "Invitación",
-  "linkJoinEvent": "Unirme al evento",
-  "linkRequestJoin": "Solicitar unirme",
-  "linkJoinGroup": "Unirme al grupo",
-  "linkAddFriend": "Enviar solicitud",
-  "linkRequestSent": "Solicitud enviada",
-  "linkEventJoined": "Te uniste al evento",
-  "linkInvalid": "Enlace inválido o vencido",
-  "linkDistance": "a {km} km",
-  "@linkDistance": {
-    "placeholders": {
-      "km": {
-        "type": "String"
-      }
-    }
-  },
-  "linkAlreadyMember": "Ya eres miembro",
-  "linkOwnProfile": "Este es tu perfil",
   "groupThemeTitle": "Tema del grupo",
   "groupThemePreview": "Vista previa",
   "groupThemeControl": "Quién puede cambiarlo",
@@ -4262,6 +1182,138 @@
   "@authSignInBody": {
     "description": "Optional account upgrade: explains guest play and what signing in adds"
   },
+  "commonSignIn": "Entrar",
+  "@commonSignIn": {
+    "description": "Login screen submit button"
+  },
+  "commonPassword": "Contraseña",
+  "@commonPassword": {
+    "description": "Password field placeholder"
+  },
+  "commonConfirmPassword": "Confirmar contraseña",
+  "@commonConfirmPassword": {
+    "description": "Confirm-password field placeholder"
+  },
+  "authForgotPassword": "Olvidé mi contraseña",
+  "@authForgotPassword": {
+    "description": "Login screen secondary action that emails a reset link"
+  },
+  "authForgotPasswordPrompt": "Escribe tu correo para enviarte el enlace de recuperación.",
+  "@authForgotPasswordPrompt": {
+    "description": "Hint shown when the user taps forgot password without an email"
+  },
+  "authPasswordWithRequirements": "Contraseña (mín. 8 caracteres, 1 número)",
+  "@authPasswordWithRequirements": {
+    "description": "Register password field placeholder"
+  },
+  "authPasswordsDontMatch": "Las contraseñas no coinciden.",
+  "@authPasswordsDontMatch": {
+    "description": "Register confirm-password mismatch"
+  },
+  "authFieldRequired": "Este campo es obligatorio.",
+  "@authFieldRequired": {
+    "description": "Generic empty-field validation message"
+  },
+  "authCheckFields": "Revisa los campos marcados.",
+  "@authCheckFields": {
+    "description": "Form-level error when any field is invalid"
+  },
+  "authOrDivider": "o",
+  "@authOrDivider": {
+    "description": "Divider between password login and provider buttons"
+  },
+  "commonCreateAccount": "Crear cuenta",
+  "@commonCreateAccount": {
+    "description": "Login screen link to the register screen"
+  },
+  "authRegister": "Registrarse",
+  "@authRegister": {
+    "description": "Register screen submit button"
+  },
+  "authCreateYourAccount": "crea tu cuenta",
+  "@authCreateYourAccount": {
+    "description": "Register screen hero"
+  },
+  "authConfirmEmailSent": "Te enviamos un correo para confirmar tu cuenta.",
+  "@authConfirmEmailSent": {
+    "description": "Shown after registering with email"
+  },
+  "authPasswordResetSent": "Te enviamos un correo para restablecer tu contraseña.",
+  "@authPasswordResetSent": {
+    "description": "Shown after requesting a password reset"
+  },
+  "authUnknownLoginError": "Error desconocido al iniciar sesión",
+  "@authUnknownLoginError": {
+    "description": "Fallback login error"
+  },
+  "authContinueAsGuest": "Continuar como invitado",
+  "@authContinueAsGuest": {
+    "description": "Small link under the provider buttons on the first (no-session) auth screen"
+  },
+  "menuSignOut": "cerrar sesión",
+  "@menuSignOut": {
+    "description": "Games menu tag for a real account"
+  },
+  "settingsGuestSignOutTitle": "tu cuenta de invitado se eliminará",
+  "@settingsGuestSignOutTitle": {
+    "description": "Guest sign-out warning title"
+  },
+  "settingsGuestSignOutBody": "Al cerrar sesión se borrará esta cuenta de invitado y sus datos. No se puede deshacer.",
+  "@settingsGuestSignOutBody": {
+    "description": "Guest sign-out warning body"
+  },
+  "authChooseUsernameTitle": "elige tu nombre",
+  "@authChooseUsernameTitle": {
+    "description": "One-time username chooser hero"
+  },
+  "authChooseUsernameBody": "Este es el único momento en que puedes cambiar tu nombre de usuario.",
+  "@authChooseUsernameBody": {
+    "description": "One-time username chooser explanation"
+  },
+  "authUsernameLabel": "nombre de usuario",
+  "@authUsernameLabel": {
+    "description": "Username field placeholder"
+  },
+  "authUsernameSave": "guardar",
+  "@authUsernameSave": {
+    "description": "Save the chosen username"
+  },
+  "authUsernameInvalid": "Elige un nombre de al menos 5 caracteres, sin espacios ni @.",
+  "@authUsernameInvalid": {
+    "description": "Client-side username validation"
+  },
+  "authUsernameTaken": "Ese nombre de usuario ya está en uso.",
+  "@authUsernameTaken": {
+    "description": "Server-side username uniqueness error"
+  },
+  "guestProfileLabel": "invitado",
+  "@guestProfileLabel": {
+    "description": "Profile badge shown while the session is an anonymous guest"
+  },
+  "guestProfileHint": "crea una cuenta para desbloquear todo",
+  "@guestProfileHint": {
+    "description": "Profile hint under the guest badge"
+  },
+  "guestUpsellTitle": "Crea una cuenta",
+  "@guestUpsellTitle": {
+    "description": "Guest upsell dialog/sheet title"
+  },
+  "guestUpsellBody": "Para desbloquear todas las funciones de la app, considera crear una cuenta.",
+  "@guestUpsellBody": {
+    "description": "Guest upsell: one line, no feature list"
+  },
+  "guestUpsellCta": "crear cuenta",
+  "@guestUpsellCta": {
+    "description": "Guest upsell: primary action, opens the sign-in/upgrade screen"
+  },
+  "guestUpsellLater": "ahora no",
+  "@guestUpsellLater": {
+    "description": "Guest upsell: dismiss action"
+  },
+  "guestActionNeedsAccount": "necesitas una cuenta para hacer esto",
+  "@guestActionNeedsAccount": {
+    "description": "Snackbar/dialog when a guest triggers an account-only action (buy, rename)"
+  },
   "minigamesLocalNeedPlayers": "Agrega al menos dos jugadores.",
   "@minigamesLocalNeedPlayers": {
     "description": "Single-device setup error: fewer than two valid players"
@@ -4269,10 +1321,6 @@
   "minigamesLocalNoPack": "Todavía no hay cartas descargadas. Conéctate una vez para cargarlas.",
   "@minigamesLocalNoPack": {
     "description": "Single-device setup error: the prompt pack cache is empty"
-  },
-  "minigamesLocalIntro": "Un solo teléfono, todos en la misma sala. Pasa el teléfono: el juez lee, el jugador responde y luego tocas listo o pasar.",
-  "@minigamesLocalIntro": {
-    "description": "Single-device setup: explains pass-the-phone play"
   },
   "minigamesLocalPlayerName": "Jugador {number}",
   "@minigamesLocalPlayerName": {
@@ -4287,10 +1335,6 @@
   "@minigamesLocalAddPlayer": {
     "description": "Single-device setup: adds another seat"
   },
-  "minigamesLocalStart": "empezar",
-  "@minigamesLocalStart": {
-    "description": "Single-device setup: starts the match"
-  },
   "minigamesLocalTie": "empate",
   "@minigamesLocalTie": {
     "description": "Single-device scoreboard: no unique winner"
@@ -4298,15 +1342,6 @@
   "minigamesLocalPlayAgain": "jugar otra vez",
   "@minigamesLocalPlayAgain": {
     "description": "Single-device scoreboard: returns to setup"
-  },
-  "minigamesLocalJudge": "{name} lee",
-  "@minigamesLocalJudge": {
-    "description": "Single-device turn: who reads the prompt",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "minigamesLocalNoPrompt": "No hay carta para esta ronda.",
   "@minigamesLocalNoPrompt": {
@@ -4320,28 +1355,10 @@
   "@minigamesLocalSkip": {
     "description": "Single-device turn: the player passed"
   },
-  "minigamesLocalSingleDevice": "en este teléfono",
-  "@minigamesLocalSingleDevice": {
-    "description": "Mode label: play on this device"
-  },
-  "minigamesLocalMode": "un solo teléfono",
-  "@minigamesLocalMode": {
-    "description": "Mode label: single-device play"
-  },
-  "minigamesLeave": "salir de la partida",
-  "@minigamesLeave": {
-    "description": "Lobby: participant leaves the partida"
-  },
-  "minigamesLeaveConfirm": "¿Salir de esta partida?",
-  "@minigamesLeaveConfirm": {
-    "description": "Lobby: confirmation before leaving the partida"
-  },
   "onboardingAcceptTerms": "Términos",
   "onboardingAcceptAnd": "y la",
   "onboardingAcceptPrivacy": "Política de Privacidad",
   "minigamesPlayNow": "Jugar ahora",
-  "minigamesChoosePlayers": "elegir jugadores",
-  "minigamesEditPlayers": "jugadores",
   "menuSocial": "social",
   "@menuSocial": {
     "description": "Games menu: opens friends and groups"
@@ -4369,10 +1386,6 @@
   "minigamesLobbyPlayersQuestion": "¿Cuántos juegan?",
   "@minigamesLobbyPlayersQuestion": {
     "description": "Lobby: asks for the player count before play"
-  },
-  "minigamesLobbyPlayersHint": "Mínimo 2 jugadores.",
-  "@minigamesLobbyPlayersHint": {
-    "description": "Lobby: the player-count rule"
   },
   "minigamesLobbyNamePrompt": "Escribe tu nombre o alias",
   "@minigamesLobbyNamePrompt": {
@@ -4402,10 +1415,6 @@
   "@minigamesLobbySaveGroupHint": {
     "description": "Lobby: why saving helps"
   },
-  "minigamesLobbyGroupNameLabel": "Nombre del grupo",
-  "@minigamesLobbyGroupNameLabel": {
-    "description": "Lobby: label of the saved-group name field"
-  },
   "minigamesLobbySavedGroups": "Grupos guardados",
   "@minigamesLobbySavedGroups": {
     "description": "Lobby: saved-groups section heading"
@@ -4422,14 +1431,6 @@
   "@minigamesLobbyPlayersTitle": {
     "description": "Lobby: roster heading"
   },
-  "minigamesLobbyEditPlayer": "cambiar nombre",
-  "@minigamesLobbyEditPlayer": {
-    "description": "Lobby: edit a player's name"
-  },
-  "minigamesLobbyRoundsTitle": "Rondas",
-  "@minigamesLobbyRoundsTitle": {
-    "description": "Lobby: rounds heading"
-  },
   "minigamesLobbyPlay": "jugar",
   "@minigamesLobbyPlay": {
     "description": "Lobby: big play button"
@@ -4438,139 +1439,13 @@
   "@minigamesLobbyNameRequired": {
     "description": "Lobby: blank name rejected"
   },
-  "minigamesLobbySaved": "grupo guardado",
-  "@minigamesLobbySaved": {
-    "description": "Lobby: confirmation after saving"
-  },
   "minigamesLobbyDeleteGroup": "Eliminar grupo",
   "@minigamesLobbyDeleteGroup": {
     "description": "Lobby: delete a saved group"
   },
-  "charadesTiltDown": "Inclina el celular hacia abajo si aciertan",
-  "@charadesTiltDown": {
-    "description": "Charades: the correct-answer gesture"
-  },
-  "charadesTiltUp": "Inclina hacia arriba para pasar",
-  "@charadesTiltUp": {
-    "description": "Charades: the pass gesture"
-  },
-  "charadesHoldForehead": "Pon el celular en tu frente",
-  "@charadesHoldForehead": {
-    "description": "Charades: how the guesser holds the phone"
-  },
-  "charadesGetReady": "Prepárate…",
-  "@charadesGetReady": {
-    "description": "Charades: countdown before the turn"
-  },
-  "charadesCorrect": "¡Correcto!",
-  "@charadesCorrect": {
-    "description": "Charades: correct feedback"
-  },
-  "charadesPassed": "Pasada",
-  "@charadesPassed": {
-    "description": "Charades: pass feedback"
-  },
-  "charadesWordsLeft": "Quedan {count} palabras",
-  "@charadesWordsLeft": {
-    "description": "Charades: words remaining",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "charadesPrecision": "Precisión {percent}%",
-  "@charadesPrecision": {
-    "description": "Charades: precision on the summary",
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "charadesCategoryAnimals": "Animales",
-  "@charadesCategoryAnimals": {
-    "description": "Charades category"
-  },
-  "charadesCategoryPop": "Cultura pop",
-  "@charadesCategoryPop": {
-    "description": "Charades category"
-  },
-  "charadesCategoryLiterature": "Literatura",
-  "@charadesCategoryLiterature": {
-    "description": "Charades category"
-  },
-  "charadesCategoryArt": "Arte",
-  "@charadesCategoryArt": {
-    "description": "Charades category"
-  },
-  "charadesCategorySports": "Deportes",
-  "@charadesCategorySports": {
-    "description": "Charades category"
-  },
-  "charadesCategoryDrama": "Drama y TV",
-  "@charadesCategoryDrama": {
-    "description": "Charades category"
-  },
-  "charadesCategoryFood": "Comida",
-  "@charadesCategoryFood": {
-    "description": "Charades category"
-  },
-  "charadesLobbyTitle": "Charadas",
-  "@charadesLobbyTitle": {
-    "description": "Charades lobby heading"
-  },
-  "charadesLobbyPlayers": "Jugador del turno",
-  "@charadesLobbyPlayers": {
-    "description": "Charades lobby: whose turn"
-  },
   "commonSkip": "Omitir",
   "@commonSkip": {
     "description": "Skips an optional step"
-  },
-  "minigamesLocalTurnOf": "turno de {name}",
-  "@minigamesLocalTurnOf": {
-    "description": "Local play: whose turn it is; {name} is the player",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesLocalPassTo": "pasa el teléfono a {name}",
-  "@minigamesLocalPassTo": {
-    "description": "Local play: hand the device to the next player",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesLocalSpin": "girar la botella",
-  "@minigamesLocalSpin": {
-    "description": "Local bottle: spin control"
-  },
-  "minigamesLocalSpinning": "girando…",
-  "@minigamesLocalSpinning": {
-    "description": "Local bottle: while the bottle turns"
-  },
-  "minigamesLocalLandedOn": "le tocó a {name}",
-  "@minigamesLocalLandedOn": {
-    "description": "Local bottle: the seat the bottle landed on",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "minigamesLocalCharadesTurn": "{name} adivina",
-  "@minigamesLocalCharadesTurn": {
-    "description": "Local charades: the player holding the phone",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "minigamesLocalRoundOf": "ronda {round} de {total}",
   "@minigamesLocalRoundOf": {
@@ -4618,25 +1493,9 @@
       }
     }
   },
-  "minigamesLobbyRosterHint": "Toca un nombre para cambiarlo",
-  "@minigamesLobbyRosterHint": {
-    "description": "Roster: how to edit a player"
-  },
-  "minigamesLobbyCustom": "Personalizado",
-  "@minigamesLobbyCustom": {
-    "description": "Lobby: opens a custom value instead of the presets"
-  },
   "minigamesLobbyCustomRounds": "Cantidad de rondas…",
   "@minigamesLobbyCustomRounds": {
     "description": "Dialog title: type a custom round count"
-  },
-  "minigamesLobbyCustomSeconds": "Cantidad de segundos…",
-  "@minigamesLobbyCustomSeconds": {
-    "description": "Dialog title: type a custom turn length in seconds"
-  },
-  "minigamesLobbyReorderHint": "Mantén y arrastra para cambiar el orden",
-  "@minigamesLobbyReorderHint": {
-    "description": "Roster: explains the drag handle"
   },
   "minigamesLocalRecent": "recientes",
   "@minigamesLocalRecent": {

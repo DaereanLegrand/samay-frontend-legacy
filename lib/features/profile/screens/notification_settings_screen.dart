@@ -27,7 +27,6 @@ class NotificationSettingsScreen extends ConsumerWidget {
         'friends',
         true,
       ),
-      (Icons.casino, l10n.notificationCategoryMinigames, 'minigames', true),
       (
         Icons.campaign_outlined,
         l10n.notificationCategoryMarketing,

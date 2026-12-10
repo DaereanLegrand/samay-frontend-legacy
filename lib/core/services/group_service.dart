@@ -41,11 +41,6 @@ class GroupService {
       'role': 'host',
     });
 
-    await client.from('chats').insert({
-      'type': 'group',
-      'reference_id': groupId,
-    });
-
     return {
       'id': groupId,
       'name': name,
@@ -78,7 +73,6 @@ class GroupService {
         .limit(1);
     if (remaining.isEmpty) {
       await client.from('groups').delete().eq('id', groupId);
-      await client.from('chats').delete().eq('reference_id', groupId).eq('type', 'group');
     }
   }
 
@@ -94,23 +88,6 @@ class GroupService {
     if (groupIds.isEmpty) return const [];
     final res = await client.from('groups').select().inFilter('id', groupIds);
     return [for (final g in res) Map<String, dynamic>.from(g)];
-  }
-
-  /// The chat id of [groupId]'s group chat — the `chats` row with
-  /// `type = 'group'` and `reference_id = [groupId]` — or null when the chat
-  /// row does not exist. Active members can read the group chat row
-  /// (`chats_read_participant`, migration 20260817000002 — the group branch
-  /// gates on `group_members.status = 'active'`), so the lookup is
-  /// participant-gated server-side. Consumed by the UI agent to open a
-  /// group's E2EE chat (`ChatService` takes the chat id).
-  Future<String?> getGroupChatId(String groupId) async {
-    final res = await client
-        .from('chats')
-        .select('id')
-        .eq('type', 'group')
-        .eq('reference_id', groupId)
-        .maybeSingle();
-    return res == null ? null : res['id'] as String?;
   }
 
   Future<List<Map<String, dynamic>>> getGroupMembers(String groupId) async {

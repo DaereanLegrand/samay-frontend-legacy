@@ -1,6 +1,6 @@
 import 'package:samay/core/errors/app_error.dart';
 import 'package:samay/core/logging/app_logger.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/core/services/prompt_pack_service.dart';
 import 'package:samay/core/services/storage_service.dart';
 import 'package:samay/features/minigames/local/local_prompt_pack.dart';
@@ -67,6 +67,33 @@ class PacksRepository {
     }
     await _writePack(content);
     return content;
+  }
+
+  /// Network-first pack content for the read-only catalogue preview, falling
+  /// back to the cached copy on failure. Unlike [open] (cache-first, used by
+  /// the offline engine), this reflects server-side content edits without
+  /// requiring a cache wipe.
+  Future<PromptPackContent> refreshPack(String packId) async {
+    try {
+      final content = await service.fetchPack(packId);
+      if (content == null) throw const NotFoundError('Pack');
+      await _writePack(content);
+      return content;
+    } on ConflictError {
+      // A pack that is now locked must surface to the paywall — never be
+      // served from a stale unlocked cache.
+      rethrow;
+    } catch (e) {
+      final cached = _readPack(packId);
+      if (cached != null) {
+        AppLogger.instance.warn(
+          'prompt pack refresh failed, serving cached pack: $e',
+          '',
+        );
+        return cached;
+      }
+      rethrow;
+    }
   }
 
   /// Every cached pack as engine-ready banks (fully offline).

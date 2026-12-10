@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:samay/core/design_tokens/app_colors.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/design_tokens/app_typography.dart';
-import 'package:samay/features/minigames/widgets/minigame_session_surface.dart';
+import 'package:samay/features/minigames/widgets/minigame_inks.dart';
 
 /// One row of a ranking in the leaderboard cards' voice: a fixed-width,
 /// right-aligned Playfair rank numeral (podium gold/silver/bronze, the page's

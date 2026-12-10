@@ -69,46 +69,39 @@ class _SocialScreenState extends ConsumerState<SocialScreen>
     final pendingCount = ref.watch(pendingCountsProvider);
     return Scaffold(
       backgroundColor: context.palette.background,
-      body: NestedScrollView(
-        headerSliverBuilder: (context, innerBoxIsScrolled) => [
-          SliverOverlapAbsorber(
-            handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-            sliver: VHeaderSliver(
-              // The page Header — the one verbatim/lowercase surface.
-              title: l10n.socialTitle,
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.search),
-                  tooltip: l10n.socialSearchTooltip,
-                  onPressed: () => context.push(RoutePaths.userSearch),
-                ),
-                if (_index == _groupsTab)
-                  IconButton(
-                    icon: const Icon(Icons.add),
-                    tooltip: l10n.groupsCreateGroupAction,
-                    onPressed: _createGroup,
-                  )
-                else
-                  _RequestsButton(count: pendingCount),
-              ],
-              bottomHeight: _kSegmentTabBarHeight,
-              bottom: Padding(
-                padding: const EdgeInsets.only(
-                  left: AppSpacing.screenHorizontal,
-                  right: AppSpacing.screenHorizontal,
-                  top: _kSegmentInsetTop,
-                  bottom: _kSegmentInsetBottom,
-                ),
-                child: VPillTabBar(
-                  key: const ValueKey('socialSegmentedTabBar'),
-                  controller: _tabController,
-                  labels: [l10n.socialTabGroups, l10n.socialTabFriends],
-                ),
-              ),
-            ),
+      body: VHeaderBar(
+        // The page Header — the one verbatim/lowercase surface, fixed like
+        // every other screen's header.
+        title: l10n.socialTitle,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search),
+            tooltip: l10n.socialSearchTooltip,
+            onPressed: () => context.push(RoutePaths.userSearch),
           ),
+          if (_index == _groupsTab)
+            IconButton(
+              icon: const Icon(Icons.add),
+              tooltip: l10n.groupsCreateGroupAction,
+              onPressed: _createGroup,
+            )
+          else
+            _RequestsButton(count: pendingCount),
         ],
-        body: TabBarView(
+        bottom: Padding(
+          padding: const EdgeInsets.only(
+            left: AppSpacing.screenHorizontal,
+            right: AppSpacing.screenHorizontal,
+            top: _kSegmentInsetTop,
+            bottom: _kSegmentInsetBottom,
+          ),
+          child: VPillTabBar(
+            key: const ValueKey('socialSegmentedTabBar'),
+            controller: _tabController,
+            labels: [l10n.socialTabGroups, l10n.socialTabFriends],
+          ),
+        ),
+        child: TabBarView(
           controller: _tabController,
           children: const [GroupsTab(), AmigosTab()],
         ),
@@ -123,10 +116,6 @@ const double _kSegmentInsetTop = AppSpacing.lg;
 
 /// Bottom inset of the segment band (breathing room above the list content).
 const double _kSegmentInsetBottom = AppSpacing.xs;
-
-/// Height of the segmented band (track + top/bottom inset).
-const double _kSegmentTabBarHeight =
-    VPillTabBar.trackHeight + _kSegmentInsetTop + _kSegmentInsetBottom;
 
 /// The requests action on the Amigos segment: a person-add icon carrying the
 /// pending count (received friend requests + group invites) as a red circle.

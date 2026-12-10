@@ -7,7 +7,7 @@ import 'package:hive/hive.dart';
 import 'package:samay/core/services/storage_service.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/design_tokens/app_typography.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/core/theme/app_palette_context.dart';
 import 'package:samay/features/minigames/local/local_match.dart';
 import 'package:samay/features/minigames/local/local_match_config.dart';
@@ -18,23 +18,19 @@ import 'package:samay/features/minigames/logic/minigame_meta.dart';
 import 'package:samay/features/minigames/widgets/minigame_header_title.dart';
 import 'package:samay/features/minigames/widgets/minigame_prompt_pill.dart';
 import 'package:samay/features/minigames/widgets/minigame_rank_row.dart';
-import 'package:samay/features/minigames/widgets/minigame_session_surface.dart';
+import 'package:samay/features/minigames/widgets/minigame_inks.dart';
 import 'package:samay/features/packs/providers/packs_providers.dart';
 import 'package:samay/l10n/app_localizations.dart';
 import 'package:samay/shared/widgets/v_button.dart';
 import 'package:samay/shared/widgets/v_display_text.dart';
 import 'package:samay/shared/widgets/v_header_bar.dart';
 
-/// Single-device ("pass the phone") play for the PROMPT games —
-/// verdad o reto, 2 mentiras 1 verdad.
+/// Single-device ("pass the phone") play for verdad o reto.
 ///
 /// The roster, the round target and the rest of the setup come from the lobby
 /// ([localRosterProvider]), so this screen never asks anything: opening it with
 /// a playable roster deals round 1 immediately, exactly like the deck's play
 /// button promises.
-///
-/// Charadas and botella have their own local screens (a forehead tilt game and
-/// a spinning board cannot share this turn shape).
 class LocalMatchScreen extends ConsumerStatefulWidget {
   const LocalMatchScreen({super.key, required this.gameType});
 

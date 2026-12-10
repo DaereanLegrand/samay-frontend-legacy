@@ -22,9 +22,6 @@ enum AppFeatureFlag {
   /// Minigames — the app's whole purpose here. LIVE.
   minigames,
 
-  /// QR join for multi-device partidas (scanner + lobby code). LIVE.
-  qr,
-
   /// In-app notification center. LIVE.
   notifications,
 
@@ -44,7 +41,6 @@ enum AppFeatureFlag {
 class AppFeatureFlags {
   const AppFeatureFlags({
     this.minigames = true,
-    this.qr = true,
     this.notifications = true,
     this.push = false,
     this.subscriptions = false,
@@ -52,7 +48,6 @@ class AppFeatureFlags {
   });
 
   final bool minigames;
-  final bool qr;
   final bool notifications;
   final bool push;
   final bool subscriptions;
@@ -61,7 +56,6 @@ class AppFeatureFlags {
   /// Resolves [flag] to its current state.
   bool isEnabled(AppFeatureFlag flag) => switch (flag) {
     AppFeatureFlag.minigames => minigames,
-    AppFeatureFlag.qr => qr,
     AppFeatureFlag.notifications => notifications,
     AppFeatureFlag.push => push,
     AppFeatureFlag.subscriptions => subscriptions,
@@ -72,7 +66,6 @@ class AppFeatureFlags {
   bool operator ==(Object other) =>
       other is AppFeatureFlags &&
       other.minigames == minigames &&
-      other.qr == qr &&
       other.notifications == notifications &&
       other.push == push &&
       other.subscriptions == subscriptions &&
@@ -81,7 +74,6 @@ class AppFeatureFlags {
   @override
   int get hashCode => Object.hash(
     minigames,
-    qr,
     notifications,
     push,
     subscriptions,

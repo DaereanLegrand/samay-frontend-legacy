@@ -22,8 +22,9 @@ dependencies:
   # Push notifications (Track 2 PUSH): FCM HTTP v1 (Android) + APNs (iOS).
   # Client wiring is dark-first behind AppFeatureFlag.push; the backend sends
   # with an operator-supplied FCM service account. Requires Firebase platform
-  # config (android/app/google-services.json via `flutterfire configure`) and
-  # the google-services Gradle plugin (settings.gradle.kts / app build.gradle.kts).
+  # config (android/app/src/<flavor>/google-services.json, provisioned
+  # out-of-band — never committed, see .gitignore) and the google-services
+  # Gradle plugin (settings.gradle.kts / app build.gradle.kts).
   firebase_core: ^4.15.0
   firebase_messaging: ^16.7.0
   image_picker: ^1.1.2
@@ -45,13 +46,6 @@ dependencies:
   flutter_cache_manager: ^3.4.1
   unorm_dart: ^0.3.2
   uuid: ^4.5.3
-  # Minigame join QR: `qr_flutter` renders `samay://join/<CODE>` in the lobby
-  # and `mobile_scanner` backs `lib/features/minigames/screens/
-  # join_scanner_screen.dart` (attendance/events were removed). 7.x: iOS backend
-  # moved from MLKit (no arm64-simulator slice — blocked `flutter run` on
-  # Apple Silicon iOS 26+ simulators) to Apple Vision.
-  qr_flutter: ^4.1.0
-  mobile_scanner: ^7.4.0
   # Client-side image downscale + JPEG re-encode for every upload (PERF-03 /
   # M-36): Flutter's dart:ui can decode most formats but only re-encode to PNG,
   # so the `image` package (pure Dart) does the quality-80 JPEG encode that
@@ -73,12 +67,10 @@ dependencies:
   http: ^1.4.0
   google_sign_in: ^7.2.0
   sign_in_with_apple: ^8.2.0
+  # Logo-only Sign in with Apple control (official artwork is SVG).
+  flutter_svg: ^2.3.0
   crypto: ^3.0.7
   flutter_local_notifications: ^22.3.2
-  # Accelerometer for the local charadas turn: the player holds the phone on
-  # their forehead, face-DOWN = +1 and face-UP = skip. Falls back to tap zones,
-  # so the game is still playable when the sensor is unavailable.
-  sensors_plus: ^7.1.0
 
 dev_dependencies:
   # Q16 (owner decision): the no-Dart-tests rule is rescinded for critical
@@ -102,9 +94,9 @@ flutter:
   # Google "G" (from the Google Sign-In SDK, Apache-2.0), density variants under
   # assets/icons/{2.0x,3.0x}/google.png; and Apple's logo-only SVG from Apple
   # Design Resources (Logo-Sign-in-with-Apple.dmg). Both are bundled verbatim
-  # for brand compliance but are currently UNREFERENCED by Dart code (the
-  # sign-in screen uses full-width text buttons; flutter_svg is not a
-  # dependency). See assets/icons/NOTICE for provenance and usage terms.
+  # for brand compliance and used by the icon-only sign-in screen
+  # (flutter_svg renders the Apple mark). See assets/icons/NOTICE for
+  # provenance and usage terms.
   assets:
     - assets/icons/google.png
     - assets/icons/apple_logo_only.svg

@@ -22,6 +22,11 @@ import 'package:samay/core/design_tokens/app_colors.dart';
 ///   null in [textTheme]; `ThemeData` merges Material defaults for them
 ///   (zero visual change — M3 metrics with the Inter family).
 abstract final class AppTypography {
+  /// Shared weights/tracking used by the body + label roles below.
+  static const FontWeight _regular = FontWeight.w400;
+  static const double _labelTracking = 0.8;
+  static const double _sectionTracking = 1.0;
+
   /// Display/fancy voice — Playfair Display, display roles ONLY (§3.1).
   static const String playfair = 'Playfair Display';
 
@@ -179,15 +184,13 @@ abstract final class AppTypography {
   );
 
   /// Long-form body copy: Inter at 16, regular weight.
-  ///
-  /// Regular (w400) rather than light (w300): light strokes shimmer and
-  /// fade on an OLED black page and lose contrast in daylight. Switching the
-  /// stem width keeps the family, metrics and colour intact, so layouts do
-  /// not shift.
+  /// Regular (w400) rather than light (w300): light strokes shimmer and fade on
+  /// an OLED black page and lose contrast in daylight; switching the stem width
+  /// keeps the family, metrics and colour intact so layouts do not shift.
   static const TextStyle bodyLarge = TextStyle(
     fontFamily: inter,
     fontSize: 16,
-    fontWeight: FontWeight.w400,
+    fontWeight: _regular,
     letterSpacing: 0,
     height: 1.5,
   );
@@ -196,7 +199,7 @@ abstract final class AppTypography {
   static const TextStyle bodyMedium = TextStyle(
     fontFamily: inter,
     fontSize: 14,
-    fontWeight: FontWeight.w400,
+    fontWeight: _regular,
     letterSpacing: 0,
     height: 1.5,
   );
@@ -205,7 +208,7 @@ abstract final class AppTypography {
   static const TextStyle bodySmall = TextStyle(
     fontFamily: inter,
     fontSize: 12,
-    fontWeight: FontWeight.w400,
+    fontWeight: _regular,
     letterSpacing: 0,
     height: 1.5,
   );
@@ -224,7 +227,7 @@ abstract final class AppTypography {
     fontFamily: inter,
     fontSize: 12,
     fontWeight: FontWeight.w600,
-    letterSpacing: 0.8,
+    letterSpacing: _labelTracking,
     height: 1.3,
   );
 
@@ -235,7 +238,7 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w500,
     // 0.08em: enough tracking to read as a badge label, loose enough that the
     // smallest text does not fracture into separate letters.
-    letterSpacing: 0.8,
+    letterSpacing: _labelTracking,
     height: 1.3,
   );
 
@@ -259,7 +262,7 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     // 0.08em: a section eyebrow needs air but not so much that all-caps words
     // break into loose letters. This stays inside the usual small-caps band.
-    letterSpacing: 1.0,
+    letterSpacing: _sectionTracking,
     color: AppColors.mutedStrong,
   );
 
@@ -271,7 +274,7 @@ abstract final class AppTypography {
     fontSize: 11,
     fontWeight: FontWeight.w600,
     // Matches [sectionLabel]'s tracking, tuned down for the smaller size.
-    letterSpacing: 1.0,
+    letterSpacing: _sectionTracking,
     color: AppColors.mutedStrong,
   );
 

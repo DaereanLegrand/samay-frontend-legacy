@@ -6,7 +6,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/features/minigames/local/local_player.dart';
 
 @immutable

@@ -115,7 +115,7 @@ tests=(
   "7.5|Ranks: Pull-to-refresh|Leaderboard refreshes"
   "7.6|Ranks: Detail badge matches leaderboard|Consistent data"
 
-  "8.1|Plugged: Games tab lists the plugged games|4 rows: Verdad o Reto, Botella, 2 Mentiras 1 Verdad, Charadas"
+  "8.1|Plugged: Games tab lists the plugged games|Verdad o Reto row present"
   "8.2|Plugged: Tap a Games row|Opens the game page (Nueva partida + partidas)"
   "8.3|Plugged: Social header trophy icon|Single Ranking screen (Usuarios | Grupos)"
   "8.4|Plugged: Social Grupos sub-tab|Big cover cards (cover + name + shards)"

@@ -326,38 +326,6 @@ class HiveService {
     }
   }
 
-  // On-device minigame match summary (202_minigame_play_v2 — the history /
-  // summary lives on the device; the user directive said the server would
-  // purge it later, so the device copy is the durable record).
-  // Keys are `minigame:<sessionId>`; values are the JSON-encoded summary map:
-  // `{results, answers, reactions, aliases}` written when the match finishes.
-  // AES-256 at rest (same box cipher as every Hive cache).
-
-  /// Persists the finished match [summary] for [sessionId] on-device.
-  Future<void> cacheMinigameSummary(
-    String sessionId,
-    Map<String, dynamic> summary,
-  ) async {
-    final box = _hive.box<String>(minigameSummaryBoxName);
-    await box.put('minigame:$sessionId', jsonEncode(summary));
-  }
-
-  /// The on-device match summary for [sessionId], or null when the device has
-  /// no record yet.
-  Map<String, dynamic>? getCachedMinigameSummary(String sessionId) {
-    final box = _hive.box<String>(minigameSummaryBoxName);
-    final raw = box.get('minigame:$sessionId');
-    if (raw == null) return null;
-    try {
-      final decoded = jsonDecode(raw);
-      return decoded is Map
-          ? Map<String, dynamic>.from(decoded)
-          : null;
-    } on FormatException {
-      return null;
-    }
-  }
-
   // Legacy on-device feed cache. The feed feature was removed from the slim
   // build, so nothing calls these three methods; they are kept with the box
   // name because the encoded payload is cached per user id (an account switch

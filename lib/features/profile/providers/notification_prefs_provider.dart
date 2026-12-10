@@ -6,9 +6,11 @@ import 'package:samay/core/providers/service_providers.dart';
 ///
 /// The category contract lives on `users.notification_preferences` and is
 /// read/written through `get_notification_preferences` /
-/// `set_notification_preferences`. chat/events/friends/minigames default ON,
-/// marketing defaults OFF, and security/moderation/legal are always delivered
-/// (the server ignores attempts to disable them).
+/// `set_notification_preferences`. friends defaults ON, marketing defaults OFF,
+/// and security/moderation/legal are always delivered (the server ignores
+/// attempts to disable them). The dormant chat/events/minigames categories
+/// belonged to removed features and are not surfaced here (see
+/// docs/RE-ADD-FEATURES.md).
 final notificationPrefsProvider =
     AsyncNotifierProvider<NotificationPrefsNotifier, Map<String, bool>>(
       NotificationPrefsNotifier.new,
@@ -16,13 +18,7 @@ final notificationPrefsProvider =
 
 class NotificationPrefsNotifier extends AsyncNotifier<Map<String, bool>> {
   /// User-toggleable categories, in display order.
-  static const toggleable = <String>[
-    'chat',
-    'events',
-    'friends',
-    'minigames',
-    'marketing',
-  ];
+  static const toggleable = <String>['friends', 'marketing'];
 
   /// Always-delivered categories (rendered as locked rows).
   static const locked = <String>['security', 'moderation', 'legal'];

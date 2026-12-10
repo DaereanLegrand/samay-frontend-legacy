@@ -1,18 +1,13 @@
 /// The roster a pass-the-phone game starts with, and the lobby that collects it.
 ///
-/// The lobby is deliberately the same for every game: ask how many people play,
-/// collect one name per seat ("pass the device to your right"), offer to save
-/// the roster as a reusable group, then show the roster with symbol-only CRUD
-/// and one big play button.
-///
-/// The game-specific knobs live here too — rounds for the prompt games, turn
-/// seconds and deck for charadas — so a play screen only reads one object and
-/// never re-asks anything.
+/// The lobby is deliberate: ask how many people play, collect one name per seat
+/// ("pass the device to your right"), offer to save the roster as a reusable
+/// group, then show the roster with symbol-only CRUD and one big play button.
 library;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/features/minigames/local/local_player.dart';
 
 /// Which game the lobby is configuring, and with what.
@@ -22,23 +17,14 @@ class LocalRoster {
     required this.gameType,
     required this.players,
     this.rounds = 5,
-    this.seconds = 60,
-    this.deckId,
   });
 
   final MinigameType gameType;
   final List<LocalPlayer> players;
 
-  /// Rounds PER PLAYER for the prompt games (truth/dare, two lies). The match
-  /// target is this times the seated player count, so every seat gets the same
-  /// number of turns.
+  /// Rounds PER PLAYER. The match target is this times the seated player count,
+  /// so every seat gets the same number of turns.
   final int rounds;
-
-  /// Turn length for charadas.
-  final int seconds;
-
-  /// The charades deck id; null = every deck.
-  final String? deckId;
 
   /// The smallest playable party. Two is the floor the game rules need (a judge
   /// and a subject); the lobby lets the table grow from there with `+`.
@@ -49,16 +35,11 @@ class LocalRoster {
   LocalRoster copyWith({
     List<LocalPlayer>? players,
     int? rounds,
-    int? seconds,
-    String? deckId,
-    bool clearDeck = false,
   }) {
     return LocalRoster(
       gameType: gameType,
       players: players ?? this.players,
       rounds: rounds ?? this.rounds,
-      seconds: seconds ?? this.seconds,
-      deckId: clearDeck ? null : (deckId ?? this.deckId),
     );
   }
 }
@@ -122,12 +103,6 @@ class LocalRosterNotifier extends FamilyNotifier<LocalRoster, MinigameType> {
   }
 
   void setRounds(int rounds) => state = state.copyWith(rounds: rounds);
-
-  void setSeconds(int seconds) => state = state.copyWith(seconds: seconds);
-
-  void setDeck(String? deckId) => state = deckId == null
-      ? state.copyWith(clearDeck: true)
-      : state.copyWith(deckId: deckId);
 
   void reset() => state = LocalRoster(gameType: arg, players: const []);
 }

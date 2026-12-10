@@ -108,8 +108,8 @@ Surfaces that mount the group surface:
 - **Group detail** — banner identity strip, description, action row, events
   section, header menu; loading/error/invited states too.
 - **Group chat**, **member list**, **theme editor**.
-- **Group minigames** — hub (`/minigames/:groupId`), the partida lobby, every
-  play screen (truth/dare, 2 lies, charades, bottle) and the finished
+- **Group minigames** — hub (`/minigames/:groupId`), the pass-the-phone lobby, every
+  truth-or-dare play screen and the finished
   leaderboard, via `MinigameSessionSurface` (resolves the session's `group_id`;
   a DIRECT partida stays on the ambient app theme).
 

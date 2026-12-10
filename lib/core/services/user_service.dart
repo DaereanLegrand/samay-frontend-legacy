@@ -1,5 +1,5 @@
-import 'package:samay/core/errors/app_error.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:samay/core/utils/input_sanitizer.dart';
 
 /// User profile operations: read/update own profile, avatar, bio, and
 /// interest tags.
@@ -85,28 +85,13 @@ class UserService {
     await client.rpc('update_my_profile', params: {'p_bio': bio});
   }
 
-  /// The minigame-invite privacy switch (`users.minigame_invite_friends_only`,
-  /// migration 140_minigame_invites, default FALSE = anyone may invite me).
-  Future<bool> getMinigameInviteFriendsOnly() async {
-    final user = auth.currentUser;
-    if (user == null) return false;
-    final res = await client
-        .from('users')
-        .select('minigame_invite_friends_only')
-        .eq('id', user.id)
-        .maybeSingle();
-    return res?['minigame_invite_friends_only'] as bool? ?? false;
-  }
-
-  /// Persists the minigame-invite privacy switch via the
-  /// set_minigame_invite_friends_only RPC (profile-RPC lockdown — clients
-  /// hold no UPDATE on `users`).
-  Future<void> setMinigameInviteFriendsOnly(bool value) async {
-    final user = auth.currentUser;
-    if (user == null) throw const UnauthorizedError();
+  /// The one-time username choice after a guest becomes a real account. The
+  /// server rejects the call once the username is no longer the generated
+  /// guest handle, so this cannot be used as a rename.
+  Future<void> updateUsername(String username) async {
     await client.rpc(
-      'set_minigame_invite_friends_only',
-      params: {'p_value': value},
+      'set_my_username',
+      params: {'p_username': InputSanitizer.sanitizeUsername(username)},
     );
   }
 }

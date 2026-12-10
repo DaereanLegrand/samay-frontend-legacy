@@ -1,6 +1,6 @@
 # Samay frontend — Flutter app.
 .PHONY: help init start build dev install build-install uninstall clear clean env test \
-        analyze check secrets hooks guard-local guard-env guard-release track-guard deploy publish \
+        analyze check secrets hooks guard-local guard-firebase guard-env guard-release track-guard deploy publish \
         testing-kong-register \
         tunnel-android tunnel-waydroid signing-restore login \
         release bundle-install ruby-toolchain
@@ -35,8 +35,9 @@ TESTING := $(if $(filter testing-local,$(ENV)),true,false)
 BUILD_MODE     ?= $(if $(RELEASE),release,debug)
 # Android product flavor (build.gradle.kts flavorDimensions "env"). The testing
 # env maps to the "dev" flavor: AGP reserves product-flavor names starting with
-# "test", and `android/app/src/dev/google-services.json` is the committed
-# testing config. staging/prod use their own flavor.
+# "test". `android/app/src/<flavor>/google-services.json` is NEVER committed
+# (GitHub secret scanning flags its `AIza...` client key); release ENVs fetch it
+# from the vault, testing-local needs an operator-supplied local copy.
 ANDROID_FLAVOR ?= $(if $(filter testing,$(ENV)),dev,$(if $(RELEASE),$(ENV),dev))
 # Compile define for the app (paywall picks RC price vs custom app_config on it).
 APP_ENV := $(if $(filter prod,$(ENV)),prod,dev)
@@ -427,10 +428,12 @@ build:
 # `build` validates TRACK when supplied (PROD ios/android); it is not required
 # here — only `deploy` requires it (see the track-aware deploy section).
 build: guard-local
+build: guard-firebase
 build: track-guard
 build: ruby-toolchain
 
 dev: guard-local
+dev: guard-firebase
 	$(load-env)
 	@UNAME=$$(uname); \
 	PLIST_BACKUP=""; FIREBASE_BACKUP=""; GS_DEST=""; GS_BACKUP=""; \
@@ -701,6 +704,7 @@ test:
 	bash test/opt-008-makefile-static.sh
 
 check: secrets ruby-toolchain
+	@bash tools/check_no_contributor_traces.sh
 	dart analyze
 	flutter analyze
 
@@ -740,6 +744,28 @@ login:
 guard-local:
 	@if [ -n "$(RELEASE)" ] && { [ -n "$$CI" ] || [ -n "$$GITHUB_ACTIONS" ] || [ -n "$$GITEA_ACTIONS" ] || [ -n "$$ACT" ]; }; then \
 		echo "ENV=$(ENV) is a release environment (staging/prod); LOCAL-ONLY — refusing in CI."; exit 1; \
+	fi
+
+# Firebase client config is provisioned out-of-band, never committed (the file
+# carries the project's `AIza...` client key). Release ENVs fetch it into the
+# vault RAM disk and copy it into place; testing-local has no vault, so an
+# operator-supplied local copy is required. Fail early instead of letting Gradle
+# (`process<Flavor>DebugGoogleServices`) or Xcode die on a missing resource.
+guard-firebase:
+	@if [ "$(TESTING)" = "true" ]; then \
+		need_ios=0; need_android=0; \
+		case "$(TARGET)" in simulator|ios|ios-adhoc) need_ios=1;; esac; \
+		case "$(TARGET)" in android|waydroid) need_android=1;; esac; \
+		if [ "$$need_android" = "1" ] && [ ! -f "android/app/src/$(ANDROID_FLAVOR)/google-services.json" ]; then \
+			echo "ENV=testing-local: android/app/src/$(ANDROID_FLAVOR)/google-services.json missing."; \
+			echo "  Firebase client config is not committed. Copy the adjacent .example and fill it in,"; \
+			echo "  or use a release ENV (testing|staging|prod), whose vault profile supplies it."; exit 1; \
+		fi; \
+		if [ "$$need_ios" = "1" ] && [ ! -f "ios/Runner/GoogleService-Info.plist" ]; then \
+			echo "ENV=testing-local: ios/Runner/GoogleService-Info.plist missing."; \
+			echo "  Firebase client config is not committed. Copy the adjacent .example and fill it in,"; \
+			echo "  or use a release ENV, whose vault profile supplies it."; exit 1; \
+		fi; \
 	fi
 
 # True only when make was invoked with -n/--just-print/--dry-run. Reads the

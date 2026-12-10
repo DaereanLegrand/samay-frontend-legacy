@@ -12,6 +12,7 @@ import 'package:samay/core/services/ban_service.dart';
 import 'package:samay/core/services/crash_reporter.dart';
 import 'package:samay/core/services/push_service.dart';
 import 'package:samay/core/utils/async_ops.dart';
+import 'package:samay/core/utils/input_sanitizer.dart';
 
 class AuthState {
   final bool authenticated;
@@ -25,6 +26,14 @@ class AuthState {
   /// credential that is missing, so the account can later be upgraded in
   /// place by linking Apple/Google (same uid).
   final bool isGuest;
+
+  /// The caller's current `users.username` (own row), when a profile exists.
+  final String? username;
+
+  /// True when the account is real but still carries the auto-generated guest
+  /// handle — the guard routes it to the one-time username chooser.
+  final bool needsUsername;
+
   /// True after GoTrue emits [AuthChangeEvent.passwordRecovery]; the guard
   /// confines the app to the reset screen until the new password is set.
   final bool passwordRecovery;
@@ -36,6 +45,8 @@ class AuthState {
     this.banReason,
     this.user,
     this.isGuest = false,
+    this.username,
+    this.needsUsername = false,
     this.passwordRecovery = false,
   });
 
@@ -46,6 +57,8 @@ class AuthState {
     String? banReason,
     Map<String, dynamic>? user,
     bool? isGuest,
+    String? username,
+    bool? needsUsername,
     bool? passwordRecovery,
   }) {
     return AuthState(
@@ -55,6 +68,8 @@ class AuthState {
       banReason: banReason ?? this.banReason,
       user: user ?? this.user,
       isGuest: isGuest ?? this.isGuest,
+      username: username ?? this.username,
+      needsUsername: needsUsername ?? this.needsUsername,
       passwordRecovery: passwordRecovery ?? this.passwordRecovery,
     );
   }
@@ -242,12 +257,11 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
         );
         break;
       case AuthChangeEvent.userUpdated:
+        // Email confirmation flips `is_anonymous`; re-resolve so the guest ->
+        // account transition (and the one-time username prompt) is seen live.
         if (session?.user != null) {
-          final current = state.valueOrNull;
           state = AsyncData(
-            current == null
-                ? AuthState(user: session!.user.toJson())
-                : current.copyWith(user: session!.user.toJson()),
+            await _authStateForUserSafe(session!.user.toJson()),
           );
         }
         break;
@@ -298,23 +312,43 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
         user: user,
       );
     }
+    // A credentialed session whose DB row is still flagged as a guest (email
+    // confirmation finished, or a link that skipped the client call) is
+    // promoted here. Idempotent; a profile-less account just returns
+    // `profile_required` and is left untouched.
+    if (user['is_anonymous'] != true) {
+      try {
+        await _service.confirmAccount();
+      } catch (e, st) {
+        AppLogger.instance.warn('confirmAccount failed: $e', '$st');
+      }
+    }
     // crash-reporter user context — scrubbed (SHA-256) by the reporter,
     // never PII. One line covering every authenticated transition: initial
     // restore, signIn, verifyOtp, signUp-via-auth-event, tokenRefreshed.
     unawaited(ref.read(crashReporterProvider).setUser(user['id'] as String?));
-    final hasProfile = await _userHasProfile(user);
+    final profile = await _getOwnProfile(user);
+    final hasProfile = profile != null;
+    final isGuest = user['is_anonymous'] == true;
+    final username = profile?['username']?.toString();
     return AuthState(
       authenticated: true,
       hasProfile: hasProfile,
       user: user,
-      isGuest: user['is_anonymous'] == true,
+      isGuest: isGuest,
+      username: username,
+      // A real account still on the generated guest handle must choose a
+      // username once; a guest (still anonymous) is never asked.
+      needsUsername:
+          hasProfile && !isGuest &&
+          InputSanitizer.isPlaceholderUsername(username),
     );
   }
 
-  Future<bool> _userHasProfile(Map<String, dynamic> user) async {
+  Future<Map<String, dynamic>?> _getOwnProfile(Map<String, dynamic> user) async {
     final uid = user['id'] as String?;
-    if (uid == null) return false;
-    return _service.userHasProfile(uid);
+    if (uid == null) return null;
+    return _service.getOwnProfile(uid);
   }
 
   /// Returns 'signup' if email is available (new or cleaned up), 'exists' if
@@ -381,6 +415,49 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
     } catch (e, st) {
       state = AsyncError(e.toAppError(), st);
     }
+  }
+
+  /// Email + password registration.
+  ///
+  /// A guest is upgraded IN PLACE (`updateUser`) so its uid — and therefore its
+  /// username, friends and groups — survives the guest → account change. An
+  /// already-credentialed session (should not happen from the UI) falls back to
+  /// a fresh `signUp`.
+  ///
+  /// With email confirmations enabled the address stays pending until the user
+  /// taps the emailed link; the session remains the guest until then.
+  Future<void> linkEmailPassword(String email, String password) async {
+    state = const AsyncLoading<AuthState>().copyWithPrevious(state);
+    try {
+      if (_service.isCurrentUserAnonymous) {
+        await _service.updateUser({'email': email, 'password': password});
+      } else {
+        await _service.signUp(email, password);
+      }
+      final user = _service.getCurrentUser();
+      state = user == null
+          ? AsyncData(state.valueOrNull ?? const AuthState())
+          : AsyncData(await _authStateForUser(user, forceBanCheck: true));
+    } catch (e, st) {
+      state = AsyncError(e.toAppError(), st);
+      rethrow;
+    }
+  }
+
+  /// Sends the password-recovery email. GoTrue answers success for any valid
+  /// request shape, so the screen never reveals whether an address exists.
+  Future<void> sendPasswordReset(String email) {
+    return _service.resetPasswordForEmail(email);
+  }
+
+  /// Mirrors the one-time username choice into the auth state WITHOUT a full
+  /// reload (a reload would briefly surface `AsyncLoading`, and the guard would
+  /// bounce to the welcome). The server is still the source of truth on the
+  /// next session probe.
+  void markUsernameSet(String username) {
+    final prev = state.valueOrNull;
+    if (prev == null) return;
+    state = AsyncData(prev.copyWith(username: username, needsUsername: false));
   }
 
   Future<void> signIn(String email, String password) async {

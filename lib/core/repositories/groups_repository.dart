@@ -38,12 +38,6 @@ class GroupsRepository {
     return [for (final g in res) Group.fromJson(g)];
   }
 
-  /// The chat id of [groupId]'s group chat (type='group', reference_id), or
-  /// null when the chat row does not exist — the UI opens the group's E2EE
-  /// chat with this id.
-  Future<String?> getGroupChatId(String groupId) =>
-      _groups.getGroupChatId(groupId);
-
   /// Active members of a group (each [GroupMember] carries the `users` join
   /// → [GroupMember.username]).
   Future<List<GroupMember>> getGroupMembers(String groupId) async {

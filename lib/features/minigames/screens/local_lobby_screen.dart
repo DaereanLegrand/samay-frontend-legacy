@@ -6,9 +6,8 @@ import 'package:samay/core/design_tokens/app_radius.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/design_tokens/app_typography.dart';
 import 'package:samay/core/router/route_paths.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/core/theme/app_palette_context.dart';
-import 'package:samay/features/minigames/local/charades_decks.dart';
 import 'package:samay/features/minigames/local/local_group_providers.dart';
 import 'package:samay/features/minigames/local/local_group_store.dart';
 import 'package:samay/features/minigames/local/local_player.dart';
@@ -382,13 +381,9 @@ class _LocalLobbyScreenState extends ConsumerState<LocalLobbyScreen> {
     );
   }
 
-  /// Where this game's local play screen lives: charadas and botella have
-  /// their own turn shapes, the prompt games share one surface.
-  static String _playRoute(MinigameType gameType) => switch (gameType) {
-    MinigameType.charadas => RoutePaths.localCharades(gameType.value),
-    MinigameType.compass => RoutePaths.localBottle(gameType.value),
-    _ => RoutePaths.localMatch(gameType.value),
-  };
+  /// Where this game's local play screen lives.
+  static String _playRoute(MinigameType gameType) =>
+      RoutePaths.localMatch(gameType.value);
 
   Future<void> _editPlayer(LocalPlayer player) async {
     final l10n = AppLocalizations.of(context);
@@ -648,37 +643,6 @@ class _GameKnobs extends ConsumerWidget {
     final roster = ref.watch(localRosterProvider(gameType));
     final notifier = ref.read(localRosterProvider(gameType).notifier);
 
-    if (gameType == MinigameType.charadas) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _SectionLabel(l10n.charadesDuration),
-          const SizedBox(height: AppSpacing.sm),
-          _PresetPicker(
-            presets: const [30, 60, 90],
-            value: roster.seconds,
-            format: l10n.charadesSeconds,
-            onPreset: notifier.setSeconds,
-            customTitle: l10n.minigamesLobbyCustomSeconds,
-            min: 5,
-            max: 600,
-            suffix: 's',
-            onCustom: notifier.setSeconds,
-          ),
-          const SizedBox(height: AppSpacing.xxl),
-          _SectionLabel(l10n.charadesPickCategory),
-          const SizedBox(height: AppSpacing.sm),
-          // Decks are a longer, icon-led list: cards read better than chips.
-          _DeckGrid(
-            selectedId: roster.deckId,
-            labelFor: (deck) => _deckLabel(l10n, deck),
-            allLabel: l10n.charadesCategoryAll,
-            onSelected: notifier.setDeck,
-          ),
-        ],
-      );
-    }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -706,23 +670,8 @@ class _GameKnobs extends ConsumerWidget {
       ],
     );
   }
-
-  static String _deckLabel(AppLocalizations l10n, CharadesDeck deck) {
-    return switch (deck.labelKey) {
-      'Animals' => l10n.charadesCategoryAnimals,
-      'Pop' => l10n.charadesCategoryPop,
-      'Literature' => l10n.charadesCategoryLiterature,
-      'Art' => l10n.charadesCategoryArt,
-      'Sports' => l10n.charadesCategorySports,
-      'Drama' => l10n.charadesCategoryDrama,
-      'Food' => l10n.charadesCategoryFood,
-      _ => deck.id,
-    };
-  }
 }
 
-/// One person the device has already played with: a quiet pill that fills with
-/// a check once they hold a seat, so a tap both adds and confirms.
 class _KnownPlayerChip extends StatelessWidget {
   const _KnownPlayerChip({
     required this.name,
@@ -1439,114 +1388,6 @@ class _Segment extends StatelessWidget {
   }
 }
 
-/// The charades decks as a two-column grid of tap cards: emoji, name, and a
-/// filled state. A card per deck scans faster than eight chips and gives each
-/// category enough room for its own emoji.
-class _DeckGrid extends StatelessWidget {
-  const _DeckGrid({
-    required this.selectedId,
-    required this.labelFor,
-    required this.allLabel,
-    required this.onSelected,
-  });
-
-  /// Selected deck id; null = every deck.
-  final String? selectedId;
-  final String Function(CharadesDeck deck) labelFor;
-  final String allLabel;
-  final ValueChanged<String?> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final entries = <({String? id, String emoji, String label})>[
-      (id: null, emoji: '🎲', label: allLabel),
-      for (final deck in kCharadesDecks)
-        (id: deck.id, emoji: deck.emoji, label: labelFor(deck)),
-    ];
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = constraints.maxWidth > 340 ? 2 : 2;
-        final gap = AppSpacing.sm;
-        final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final entry in entries)
-              SizedBox(
-                width: width,
-                child: _DeckCard(
-                  emoji: entry.emoji,
-                  label: entry.label,
-                  selected: entry.id == selectedId,
-                  onTap: () => onSelected(entry.id),
-                ),
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _DeckCard extends StatelessWidget {
-  const _DeckCard({
-    required this.emoji,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String emoji;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: label,
-      child: Material(
-        color: selected
-            ? context.palette.foreground
-            : context.palette.surfaceAlt,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.md,
-            ),
-            child: Row(
-              children: [
-                Text(emoji, style: const TextStyle(fontSize: 20)),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.bodyMedium.copyWith(
-                      color: selected
-                          ? context.palette.background
-                          : context.palette.foreground,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// The roster as a reorderable list.
 ///
 /// Wraps [ReorderableListView] in shrink-wrap mode inside the lobby's scroll
@@ -1616,7 +1457,6 @@ class _PresetPicker extends StatelessWidget {
     required this.min,
     required this.max,
     required this.onCustom,
-    this.suffix = '',
   });
 
   final List<int> presets;
@@ -1627,7 +1467,9 @@ class _PresetPicker extends StatelessWidget {
   final int min;
   final int max;
   final ValueChanged<int> onCustom;
-  final String suffix;
+
+  /// Unit suffix painted after the value (empty for rounds).
+  String get suffix => '';
 
   bool get _isPreset => presets.contains(value);
 

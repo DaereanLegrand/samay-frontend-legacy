@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:samay/core/errors/app_error.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/features/minigames/local/local_prompt_pack.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -295,29 +295,13 @@ class PromptPackContent {
       'PromptPackContent($packId, $gameType, ${prompts.length} prompts)';
 }
 
-/// Maps wire `game_type` strings to the playable [MinigameType].
-///
-/// This mirrors `minigameTypeFromString` in `minigame_meta.dart` locally on
-/// purpose: that helper lives in a Flutter/l10n layer, and this core service
-/// must stay widget-free. Unknown game types (the DB enum runs ahead of the
-/// four playable games) map to null and are SKIPPED, never thrown.
-MinigameType? _minigameTypeFor(String wire) {
-  return switch (wire) {
-    'truth_dare' => MinigameType.truthDare,
-    'compass' => MinigameType.compass,
-    'two_truths' => MinigameType.twoTruths,
-    'charadas' => MinigameType.charadas,
-    _ => null,
-  };
-}
-
 /// Builds the single-device engine's prompt banks from fetched packs.
 ///
 /// A pack whose `game_type` has no playable [MinigameType] is skipped.
 List<LocalPromptPack> toLocalPacks(Iterable<PromptPackContent> contents) {
   final packs = <LocalPromptPack>[];
   for (final content in contents) {
-    final gameType = _minigameTypeFor(content.gameType);
+    final gameType = MinigameType.fromWire(content.gameType);
     if (gameType == null) continue;
     packs.add(
       LocalPromptPack(

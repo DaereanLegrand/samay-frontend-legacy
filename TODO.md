@@ -1,3 +1,10 @@
+# TODO — samay-frontend (clean-room)
+
+> **Clean-room build.** The multi-device minigame tier and the dormant features
+> (events, chat, photos, cosmetics, feed, rankings) are intentionally absent.
+> Bring any of them back via `docs/RE-ADD-FEATURES.md` (no-duplication map).
+> The sections below are carried over from the pre-split tree and are history.
+
 # TODO — samay-frontend (slim-prod)
 
 > This file is repo-scoped.
@@ -119,10 +126,8 @@ Gates at that time: `flutter analyze` clean, `flutter test` 102/102,
    save-group step, roster with tap-to-rename + X + 3-line drag handle
    (reorder = turn order), segmented rounds/duration with a separate
    custom-value row (`minigamesLobbyCustom`), 3-segment step progress bar.
-3. **Local play screens:** prompt games (`local_match_screen.dart`), charadas
-   forehead-tilt game with Peruvian decks + tile/haptic/timer
-   (`local_charades_screen.dart`, `local/charades_decks.dart`), botella with the
-   real spinning animation extracted to a shared `widgets/bottle_board.dart`.
+3. **Local play screen:** verdad o reto (`local_match_screen.dart`), dealt
+   straight from the lobby's roster.
 4. **Local leaderboard** from the persisted match history
    (`local_leaderboard_screen.dart`), entry in the header menu.
 5. **Release pipeline restored to one command:** `RELEASE_SECRETS` points at
@@ -136,8 +141,9 @@ Gates at that time: `flutter analyze` clean, `flutter test` 102/102,
    flavor (AGP reserves `test*`) and `Fastfile:prebuilt_android_aab` now maps
    `testing → dev`, otherwise the upload looks for `testingRelease/`.
 8. **Fixed tracked-file deletion hazard:** the `dev` flavor's
-   `google-services.json` is git-tracked; the release cleanup now backs it up and
-   restores it instead of `rm -f`.
+   `google-services.json` is NO LONGER git-tracked (ignored for every flavor;
+   GitHub flagged its `AIza...` key); the release cleanup still backs up and
+   restores any operator-supplied local copy instead of `rm -f`.
 9. `pubspec.yaml` → `1.0.0+6` (build 5 was consumed by `401b0c2`).
 
 `Admin/infra/tools/release-secrets.sh` was promoted from the stale 101-line copy

@@ -9,7 +9,9 @@ import 'package:samay/core/router/route_paths.dart';
 import 'package:samay/features/auth/screens/banned_screen.dart';
 import 'package:samay/features/auth/screens/onboarding_screen.dart';
 import 'package:samay/features/auth/screens/onboarding_declined_screen.dart';
+import 'package:samay/features/auth/screens/choose_username_screen.dart';
 import 'package:samay/features/auth/screens/sign_in_screen.dart';
+import 'package:samay/features/auth/screens/sign_up_screen.dart';
 import 'package:samay/features/friends/screens/blocked_users_screen.dart';
 import 'package:samay/features/friends/screens/friends_list_screen.dart';
 import 'package:samay/features/friends/screens/muted_users_screen.dart';
@@ -20,22 +22,11 @@ import 'package:samay/features/groups/screens/group_detail_screen.dart';
 import 'package:samay/features/groups/screens/group_members_screen.dart';
 import 'package:samay/features/groups/screens/group_theme_screen.dart';
 import 'package:samay/features/groups/screens/invite_screen.dart';
-import 'package:samay/features/minigames/logic/minigame_meta.dart';
-import 'package:samay/features/minigames/screens/brujula_screen.dart';
-import 'package:samay/features/minigames/screens/charadas_screen.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/features/minigames/screens/games_home_screen.dart';
-import 'package:samay/features/minigames/screens/local_bottle_screen.dart';
-import 'package:samay/features/minigames/screens/local_charades_screen.dart';
 import 'package:samay/features/minigames/screens/local_lobby_screen.dart';
 import 'package:samay/features/minigames/screens/local_leaderboard_screen.dart';
 import 'package:samay/features/minigames/screens/local_match_screen.dart';
-import 'package:samay/features/minigames/screens/minigame_detail_screen.dart';
-import 'package:samay/features/minigames/screens/minigame_leaderboard_screen.dart';
-import 'package:samay/features/minigames/screens/minigame_session_detail_screen.dart';
-import 'package:samay/features/minigames/screens/minigames_screen.dart';
-import 'package:samay/features/minigames/screens/join_scanner_screen.dart';
-import 'package:samay/features/minigames/screens/truth_dare_screen.dart';
-import 'package:samay/features/minigames/screens/two_truths_screen.dart';
 import 'package:samay/features/moderation/screens/appeals_screen.dart';
 import 'package:samay/features/notifications/screens/notification_center_screen.dart';
 import 'package:samay/features/packs/screens/prompt_packs_screen.dart';
@@ -101,6 +92,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.signIn,
         builder: (_, _) => const SignInScreen(),
       ),
+      GoRoute(
+        path: RoutePaths.signUp,
+        builder: (_, _) => const SignUpScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.chooseUsername,
+        builder: (_, _) => const ChooseUsernameScreen(),
+      ),
       GoRoute(path: RoutePaths.banned, builder: (_, _) => const BannedScreen()),
       GoRoute(
         path: RoutePaths.appeals,
@@ -108,37 +107,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             AppealsScreen(banAppeal: state.uri.queryParameters['ban'] == '1'),
       ),
 
-      // ── Games: server (multi-device) ──────────────────────────────────────
-      GoRoute(
-        path: RoutePaths.minigamesDirect,
-        builder: (_, _) => const MinigamesScreen(),
-      ),
-      GoRoute(
-        path: RoutePaths.joinScanner,
-        builder: (_, _) => const JoinScannerScreen(),
-      ),
-      GoRoute(
-        path: RoutePaths.minigames(':groupId'),
-        builder: (context, state) => _screenForId(
-          state,
-          'groupId',
-          (groupId) => MinigamesScreen(groupId: groupId),
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
-      ),
-      GoRoute(
-        path: RoutePaths.minigame(':gameType'),
-        builder: (context, state) => _screenForId(
-          state,
-          'gameType',
-          (gameType) {
-            final type = minigameTypeFromString(gameType);
-            if (type == null) return const RouteErrorScreen();
-            return MinigameDetailScreen(gameType: type);
-          },
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
-      ),
+      // ── Games: pass-the-phone ─────────────────────────────────────────────
       // The games-first flow: the deck's play button opens the LOBBY, the
       // lobby's play button opens the game itself. Only the lobby collects
       // players; every play screen just reads the roster it left behind.
@@ -148,7 +117,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           state,
           'gameType',
           (gameType) {
-            final type = minigameTypeFromString(gameType);
+            final type = MinigameType.fromWire(gameType);
             if (type == null) return const RouteErrorScreen();
             return LocalLobbyScreen(gameType: type);
           },
@@ -161,7 +130,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           state,
           'gameType',
           (gameType) {
-            final type = minigameTypeFromString(gameType);
+            final type = MinigameType.fromWire(gameType);
             if (type == null) return const RouteErrorScreen();
             return LocalMatchScreen(gameType: type);
           },
@@ -169,95 +138,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
-        path: RoutePaths.localCharades(':gameType'),
-        builder: (context, state) => _screenForId(
-          state,
-          'gameType',
-          (gameType) {
-            final type = minigameTypeFromString(gameType);
-            if (type == null) return const RouteErrorScreen();
-            return LocalCharadesScreen(gameType: type);
-          },
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
-      ),
-      GoRoute(
-        path: RoutePaths.localBottle(':gameType'),
-        builder: (context, state) => _screenForId(
-          state,
-          'gameType',
-          (gameType) {
-            final type = minigameTypeFromString(gameType);
-            if (type == null) return const RouteErrorScreen();
-            return LocalBottleScreen(gameType: type);
-          },
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
-      ),
-      GoRoute(
         path: RoutePaths.localLeaderboard,
         builder: (_, _) => const LocalLeaderboardScreen(),
-      ),
-      GoRoute(
-        path: RoutePaths.minigameSession(':sessionId'),
-        builder: (context, state) => _screenForId(
-          state,
-          'sessionId',
-          (sessionId) => MinigameSessionDetailScreen(sessionId: sessionId),
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
-      ),
-      GoRoute(
-        path: RoutePaths.truthDare(':sessionId'),
-        pageBuilder: (context, state) => NoTransitionPage(
-          key: state.pageKey,
-          name: state.name ?? state.path,
-          child: _screenForId(
-            state,
-            'sessionId',
-            (sessionId) => TruthDareScreen(sessionId: sessionId),
-            errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-          ),
-        ),
-      ),
-      GoRoute(
-        path: RoutePaths.twoTruths(':sessionId'),
-        builder: (context, state) => _screenForId(
-          state,
-          'sessionId',
-          (sessionId) => TwoTruthsScreen(sessionId: sessionId),
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
-      ),
-      GoRoute(
-        path: RoutePaths.brujula(':sessionId'),
-        builder: (context, state) => _screenForId(
-          state,
-          'sessionId',
-          (sessionId) => BrujulaScreen(sessionId: sessionId),
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
-      ),
-      GoRoute(
-        path: RoutePaths.charades(':sessionId'),
-        builder: (context, state) => _screenForId(
-          state,
-          'sessionId',
-          (sessionId) => CharadesScreen(sessionId: sessionId),
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
-      ),
-      GoRoute(
-        path: RoutePaths.minigameLeaderboard(':sessionId'),
-        builder: (context, state) => _screenForId(
-          state,
-          'sessionId',
-          (sessionId) => MinigameLeaderboardScreen(
-            sessionId: sessionId,
-            initialParticipantId: state.uri.queryParameters['p'],
-          ),
-          errorMessage: AppLocalizations.of(context).routerGroupNotFound,
-        ),
       ),
 
       // ── Social: friends + groups ──────────────────────────────────────────

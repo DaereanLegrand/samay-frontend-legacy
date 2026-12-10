@@ -4,11 +4,13 @@ import 'package:intl/intl.dart';
 import 'package:samay/core/config/env_config.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/extensions/error_mapper.dart';
+import 'package:samay/core/providers/auth_provider.dart';
 import 'package:samay/core/providers/config_provider.dart';
 import 'package:samay/features/profile/providers/profile_providers.dart';
 import 'package:samay/core/services/revenuecat_service.dart';
 import 'package:samay/l10n/app_localizations.dart';
 import 'package:samay/shared/widgets/error_view.dart';
+import 'package:samay/shared/widgets/guest_upsell.dart';
 import 'package:samay/shared/widgets/state_views.dart';
 import 'package:samay/shared/widgets/v_card.dart';
 import 'package:samay/shared/widgets/v_badge.dart';
@@ -269,6 +271,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   BillingPeriod _period = BillingPeriod.monthly;
 
   Future<void> _purchase(String productId) async {
+    // Buying requires a real account: a guest has no recoverable identity to
+    // tie a store purchase to. The upgrade keeps the same uid.
+    final isGuest =
+        ref.read(authStateProvider).valueOrNull?.isGuest ?? false;
+    if (isGuest) {
+      await promptGuestUpgrade(context);
+      return;
+    }
     final messenger = ScaffoldMessenger.of(context);
     try {
       await ref.read(revenueCatServiceProvider).purchase(productId);

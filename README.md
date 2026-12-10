@@ -1,14 +1,19 @@
 # Samay — Flutter client
 
 Samay is a party/minigames app for groups of friends: four games, one-tap
-guest onboarding, and either a single shared phone or a multi-device session.
+guest onboarding, played pass-the-phone on a single shared device.
+
+> This is the clean-room build: the multi-device minigame tier and the dormant
+> features (events, chat, photos, cosmetics, feed, rankings) are intentionally
+> absent. See [`docs/RE-ADD-FEATURES.md`](docs/RE-ADD-FEATURES.md) for the
+> no-duplication map to bring any of them back.
 
 - Client: <https://github.com/DaereanLegrand/samay-frontend>
 - Backend: <https://github.com/DaereanLegrand/samay-backend>
 
 ## What this is
 
-- **Games only.** Verdad o Reto, Botella, 2 Mentiras 1 Verdad and Charadas.
+- **Games only.** Verdad o Reto, pass-the-phone.
   There is no bottom navigation: the app opens on the vertical games deck (the
   current game centred, drag to cycle, tap to open), and social, packs,
   notifications, profile and settings live in the header menu.

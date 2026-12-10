@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:samay/core/providers/service_providers.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/core/services/prompt_pack_service.dart';
 import 'package:samay/features/minigames/local/local_prompt_pack.dart';
 import 'package:samay/features/packs/packs_repository.dart';
@@ -19,17 +19,20 @@ final packsRepositoryProvider = Provider<PacksRepository>((ref) {
   );
 });
 
-/// The pack catalogue (`list_prompt_packs`), cache-first.
+/// The pack catalogue (`list_prompt_packs`).
 ///
-/// `ref.invalidate(promptPacksProvider)` re-runs the read — which serves the
-/// cached copy when present. Use `ref.read(packsRepositoryProvider).refresh()`
-/// to force a network round-trip (the refresh writes the new catalogue back to
-/// the cache before the invalidation re-reads it).
+/// The catalogue is small and is the one surface where a stale cache is most
+/// visible (a removed/renamed pack lingered forever), so this read refreshes
+/// from the server and writes the result back to the cache. Offline it still
+/// falls back to the cached copy — the single-device engine reads its banks
+/// from [localPacksForProvider], never from this catalogue.
 final promptPacksProvider = FutureProvider<List<PromptPackInfo>>((ref) {
-  return ref.watch(packsRepositoryProvider).list();
+  return ref.watch(packsRepositoryProvider).refresh();
 });
 
-/// One pack's content (`get_prompt_pack`), cache-first.
+/// One pack's content (`get_prompt_pack`) for the read-only preview:
+/// network-first (so server-side content edits show up), cached fallback
+/// offline.
 ///
 /// Throws `ConflictError(code: 'pack_locked')` for a locked pack — the screen
 /// routes that into the paywall instead of an error view.
@@ -37,7 +40,7 @@ final promptPackProvider = FutureProvider.family<PromptPackContent, String>((
   ref,
   packId,
 ) {
-  return ref.watch(packsRepositoryProvider).open(packId);
+  return ref.watch(packsRepositoryProvider).refreshPack(packId);
 });
 
 /// Engine-ready prompt banks for [type], read from the on-device cache only

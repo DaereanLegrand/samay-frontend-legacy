@@ -284,13 +284,16 @@ class AuthService {
   /// PostgREST/network errors PROPAGATE — the caller decides how to surface
   /// them (an error must never masquerade as
   /// "no profile" and silently change the flow).
-  Future<bool> userHasProfile(String userId) async {
+  /// The caller's profile summary (`id`, `username`), or null when the row does
+  /// not exist. Errors PROPAGATE (no-fallback policy) — a failed probe must
+  /// never masquerade as "no profile".
+  Future<Map<String, dynamic>?> getOwnProfile(String userId) async {
     final res = await client
         .from('users')
-        .select('id')
+        .select('id, username')
         .eq('id', userId)
         .maybeSingle();
-    return res != null;
+    return res == null ? null : Map<String, dynamic>.from(res);
   }
 
   /// Creates the signed-in user's profile row via the create_my_profile RPC

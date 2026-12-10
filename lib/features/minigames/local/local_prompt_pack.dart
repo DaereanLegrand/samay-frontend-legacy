@@ -9,11 +9,10 @@ library;
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 
 /// One prompt row: [promptType] is the game-specific wire value (`verdad` /
-/// `reto` for truth-or-dare, `suave` / `medio` / `picante` / `castigo` for the
-/// bottle, `word` for charades, …). [category] is the human-facing bucket.
+/// `reto` for truth-or-dare). [category] is the human-facing bucket.
 @immutable
 class LocalPrompt {
   const LocalPrompt({

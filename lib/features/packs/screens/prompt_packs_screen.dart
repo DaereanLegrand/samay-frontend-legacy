@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/extensions/error_mapper.dart';
+import 'package:samay/core/providers/auth_provider.dart';
 import 'package:samay/core/router/route_paths.dart';
 import 'package:samay/core/services/prompt_pack_service.dart';
 import 'package:samay/features/minigames/logic/minigame_meta.dart';
 import 'package:samay/features/packs/providers/packs_providers.dart';
 import 'package:samay/l10n/app_localizations.dart';
 import 'package:samay/shared/widgets/error_view.dart';
+import 'package:samay/shared/widgets/guest_upsell.dart';
 import 'package:samay/shared/widgets/state_views.dart';
 import 'package:samay/shared/widgets/v_card.dart';
 import 'package:samay/shared/widgets/v_chip.dart';
@@ -60,13 +62,13 @@ class PromptPacksScreen extends ConsumerWidget {
   }
 }
 
-class _PackRow extends StatelessWidget {
+class _PackRow extends ConsumerWidget {
   const _PackRow({required this.pack});
 
   final PromptPackInfo pack;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final tierLabel = pack.tierRequirement.toUpperCase();
     return VCard(
@@ -93,9 +95,17 @@ class _PackRow extends StatelessWidget {
                   ),
                 )
               : const Icon(Icons.chevron_right),
-          onTap: () {
+          onTap: () async {
             if (pack.locked) {
-              context.push(RoutePaths.subscriptions);
+              // Buying needs a real account; a guest is offered the upgrade
+              // (same uid) instead of the paywall.
+              final isGuest =
+                  ref.read(authStateProvider).valueOrNull?.isGuest ?? false;
+              if (isGuest) {
+                await promptGuestUpgrade(context);
+              } else if (context.mounted) {
+                context.push(RoutePaths.subscriptions);
+              }
             } else {
               _openPack(context, pack);
             }

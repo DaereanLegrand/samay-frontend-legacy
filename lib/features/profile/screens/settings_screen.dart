@@ -8,10 +8,10 @@ import 'package:samay/core/design_tokens/app_typography.dart';
 import 'package:samay/core/providers/auth_provider.dart';
 import 'package:samay/core/providers/theme_provider.dart';
 import 'package:samay/core/router/route_paths.dart';
-import 'package:samay/features/minigames/providers/minigames_providers.dart';
 import 'package:samay/features/profile/screens/notification_settings_screen.dart';
 import 'package:samay/features/profile/screens/privacy_info_screen.dart';
 import 'package:samay/l10n/app_localizations.dart';
+import 'package:samay/shared/widgets/guest_upsell.dart';
 import 'package:samay/shared/widgets/v_card.dart';
 import 'package:samay/shared/widgets/v_chip.dart';
 import 'package:samay/shared/widgets/v_header_bar.dart';
@@ -22,14 +22,26 @@ class SettingsScreen extends ConsumerWidget {
 
   /// Sign-out goes through the confirm dialog (the same
   /// dialog discipline as the delete-account flow) — a stray tap can no
-  /// longer drop the session. Confirmed → signOut + login; cancel → stay.
+  /// longer drop the session.
+  ///
+  /// A GUEST has no credentials to return with, so signing out would strand an
+  /// unreachable anonymous account: the dialog warns that the guest account and
+  /// its data will be deleted, and the delete happens on confirm.
   Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
+    final isGuest =
+        ref.read(authStateProvider).valueOrNull?.isGuest ?? false;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(l10n.profileSignOutQuestion),
-        content: Text(l10n.profileSignOutBody),
+        title: Text(
+          isGuest
+              ? l10n.settingsGuestSignOutTitle
+              : l10n.profileSignOutQuestion,
+        ),
+        content: Text(
+          isGuest ? l10n.settingsGuestSignOutBody : l10n.profileSignOutBody,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -47,10 +59,13 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (confirmed == true) {
+    if (confirmed != true) return;
+    if (isGuest) {
+      await ref.read(authStateProvider.notifier).deleteAccountNow();
+    } else {
       await ref.read(authStateProvider.notifier).signOut();
-      if (context.mounted) context.go(RoutePaths.onboarding);
     }
+    if (context.mounted) context.go(RoutePaths.signIn);
   }
 
   /// SEC-033: explicit local wipe. Signs out, revokes the push token and
@@ -131,16 +146,6 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            // Minigames group (140_minigame_invites): the invite privacy
-            // switch — when ON only accepted friends may invite this user to
-            // a minigame (enforced server-side in create_minigame_session).
-            _SectionHeader(l10n.settingsSectionGames),
-            VCard(
-              child: Material(
-                type: MaterialType.transparency,
-                child: Column(children: [_MinigameInvitePrivacyTile()]),
-              ),
-            ),
             _SectionHeader(l10n.settingsSectionAccount),
             VCard(
               child: Material(
@@ -162,7 +167,18 @@ class SettingsScreen extends ConsumerWidget {
                     _SettingsTile(
                       icon: Icons.person,
                       label: l10n.profileEditTitle,
-                      onTap: () => context.push(RoutePaths.profileEdit),
+                      // Guests cannot edit their name/profile; offer the
+                      // account upgrade (same uid) instead.
+                      onTap: () {
+                        final isGuest =
+                            ref.read(authStateProvider).valueOrNull?.isGuest ??
+                            false;
+                        if (isGuest) {
+                          promptGuestUpgrade(context);
+                        } else {
+                          context.push(RoutePaths.profileEdit);
+                        }
+                      },
                     ),
                     Divider(height: 1, color: context.palette.hairline),
                     // The privacy row opens the static privacy/terms info
@@ -299,7 +315,9 @@ class _SettingsTile extends StatelessWidget {
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
-                label,
+                // The screen's voice is lowercase; section headers
+                // (Appearance/Account) are the only exception.
+                label.toLowerCase(),
                 style: Theme.of(
                   context,
                 ).textTheme.titleMedium?.copyWith(color: color),
@@ -336,7 +354,7 @@ class _ThemeSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.settingsTheme,
+            l10n.settingsTheme.toLowerCase(),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -344,7 +362,7 @@ class _ThemeSection extends StatelessWidget {
             children: [
               Expanded(
                 child: VChip(
-                  label: l10n.settingsThemeDark,
+                  label: l10n.settingsThemeDark.toLowerCase(),
                   selected: themeMode == ThemeMode.dark,
                   onSelected: () => onChanged(ThemeMode.dark),
                 ),
@@ -352,7 +370,7 @@ class _ThemeSection extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: VChip(
-                  label: l10n.settingsThemeSystem,
+                  label: l10n.settingsThemeSystem.toLowerCase(),
                   selected: themeMode == ThemeMode.system,
                   onSelected: () => onChanged(ThemeMode.system),
                 ),
@@ -361,46 +379,6 @@ class _ThemeSection extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// The minigame-invite privacy switch (140_minigame_invites):
-/// `users.minigame_invite_friends_only` via
-/// [minigameInviteFriendsOnlyProvider]. When ON only accepted friends may
-/// invite this user to a minigame; the gate is enforced server-side in
-/// create_minigame_session. Optimistic — a persistence failure rolls the
-/// switch back and surfaces a snackbar.
-class _MinigameInvitePrivacyTile extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final enabled =
-        ref.watch(minigameInviteFriendsOnlyProvider).valueOrNull ?? false;
-    return SwitchListTile(
-      contentPadding: EdgeInsets.zero,
-      secondary: const Icon(Icons.sports_esports),
-      title: Text(l10n.minigamesInviteFriendsOnly),
-      subtitle: Text(
-        l10n.minigamesInviteFriendsOnlyBody,
-        style: Theme.of(
-          context,
-        ).textTheme.bodySmall?.copyWith(color: context.palette.mutedForeground),
-      ),
-      value: enabled,
-      onChanged: (value) async {
-        try {
-          await ref
-              .read(minigameInviteFriendsOnlyProvider.notifier)
-              .setFriendsOnly(value);
-        } catch (_) {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.minigamesInviteFriendsOnlySaveError)),
-            );
-          }
-        }
-      },
     );
   }
 }

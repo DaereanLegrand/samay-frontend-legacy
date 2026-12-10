@@ -8,7 +8,6 @@ import 'package:samay/core/providers/user_provider.dart';
 import 'package:samay/features/friends/providers/friends_cache_provider.dart';
 import 'package:samay/features/friends/providers/friends_providers.dart';
 import 'package:samay/features/groups/providers/groups_providers.dart';
-import 'package:samay/features/minigames/providers/minigames_providers.dart';
 import 'package:samay/features/notifications/providers/notifications_providers.dart';
 import 'package:samay/features/packs/providers/packs_providers.dart';
 import 'package:samay/features/profile/providers/profile_providers.dart' as profile;
@@ -58,21 +57,8 @@ class AuthScopeReset extends ConsumerWidget {
     profile.myProfileProvider,
     profile.myGroupsProvider,
     currentUserProvider,
-    // notifications / minigames / packs
+    // notifications / packs
     notificationsProvider,
-    minigameSessionsProvider,
-    myMinigameSessionsProvider,
-    myPendingInvitesProvider,
-    minigameInviteProvider,
-    minigameInviteFriendsOnlyProvider,
-    minigameInviteContextProvider,
-    minigameInviteeStatesProvider,
-    minigameAliasesProvider,
-    minigameGameStateProvider,
-    minigameParticipantsProvider,
-    minigamePlayerContentProvider,
-    minigameResultProvider,
-    sessionStatusProvider,
     promptPacksProvider,
     localPacksForProvider,
   ];

@@ -661,13 +661,12 @@ echo ""
 echo "━━━ 7. iOS platform contract (M-28) ━━━"
 INFOPLIST="$REPO/ios/Runner/Info.plist"
 if [ -f "$INFOPLIST" ]; then
-  for KEY in NSCameraUsageDescription NSPhotoLibraryUsageDescription; do
-    grep -q "<key>$KEY</key>" "$INFOPLIST" && pass "Info.plist declares $KEY (I-28/M-28)" || fail "Info.plist missing $KEY"
-  done
-  # SEC-054: unused Always-location and photo-add purpose strings must stay
-  # removed (the app only requests when-in-use location and the Photo Picker).
-  for KEY in NSLocationAlwaysAndWhenInUseUsageDescription NSPhotoLibraryAddUsageDescription; do
-    grep -q "<key>$KEY</key>" "$INFOPLIST" && fail "Info.plist still declares unused $KEY (SEC-054)" || pass "Info.plist no unused $KEY (SEC-054)"
+  grep -q "<key>NSPhotoLibraryUsageDescription</key>" "$INFOPLIST" && pass "Info.plist declares NSPhotoLibraryUsageDescription (group cover picker)" || fail "Info.plist missing NSPhotoLibraryUsageDescription"
+  # This build ships no camera/location surfaces (QR scanner + event radius
+  # were removed); those purpose strings must stay absent. Re-adding the QR
+  # scanner restores NSCameraUsageDescription (see docs/RE-ADD-FEATURES.md).
+  for KEY in NSCameraUsageDescription NSLocationAlwaysAndWhenInUseUsageDescription NSLocationWhenInUseUsageDescription NSPhotoLibraryAddUsageDescription; do
+    grep -q "<key>$KEY</key>" "$INFOPLIST" && fail "Info.plist still declares unused $KEY (removed surface)" || pass "Info.plist no unused $KEY"
   done
 else
   fail "ios/Runner/Info.plist missing"
@@ -744,144 +743,26 @@ else
   pass "no .mobileprovision/.p12/.cer/.p8 tracked under ios/"
 fi
 
-# ── 8. Non-product platform contract (M-29) ──────────────────────────────────
-# web/macos/linux/windows are Flutter-scaffold dirs kept for tooling (removing
-# them breaks `flutter create .`-style workflows) — the app ships iOS+Android
-# only (product scope: iOS+Android). This section pins their product naming +
-# hygiene so the dirs stay consistent and documented without ever becoming
-# products.
+# ── 8. Mobile-only platform scope (M-29 superseded) ──────────────────────────
+# This build ships iOS + Android only. web/macos/linux/windows are intentionally
+# absent (they return in a later branch — see docs/RE-ADD-FEATURES.md). This
+# section pins that scope: the dirs must not be tracked, so desktop/web targets
+# can never silently re-enter the product tree.
 echo ""
-echo "━━━ 8. Non-product platform contract (M-29) ━━━"
+echo "━━━ 8. Mobile-only platform scope ━━━"
 
-# 8a. web/ placeholder polish: title + description + apple meta + black theme.
-IDX="$REPO/web/index.html"
-if [ -f "$IDX" ]; then
-  grep -q '<title>Samay</title>' "$IDX" && pass "web title = Samay" || fail "web/index.html <title> is not 'Samay'"
-  grep -q 'name="description" content="Samay — Social event planning app"' "$IDX" && pass "web description = Samay tagline" || fail "web/index.html description is not the Samay tagline"
-  grep -q 'content="A new Flutter project."' "$IDX" && fail "web/index.html still has the Flutter-template description" || pass "web/index.html has no Flutter-template description"
-  grep -q '<meta name="theme-color" content="#000000">' "$IDX" && pass "web theme-color = #000000" || fail "web/index.html missing theme-color #000000"
-  grep -q '<meta name="apple-mobile-web-app-capable" content="yes">' "$IDX" && pass "web apple-mobile-web-app-capable present" || fail "web/index.html missing apple-mobile-web-app-capable"
-  grep -q 'content="Samay"' "$IDX" && pass "web apple-mobile-web-app-title = Samay" || fail "web/index.html apple-mobile-web-app-title is not 'Samay'"
-  grep -q 'content="#0175C2"' "$IDX" && fail "web/index.html still has the template #0175C2 blue" || pass "web/index.html has no template #0175C2 blue"
-else
-  fail "web/index.html missing"
-fi
-
-MFN="$REPO/web/manifest.json"
-if [ -f "$MFN" ]; then
-  grep -q '"name": "Samay"' "$MFN" && pass "manifest name = Samay" || fail "manifest.json name is not 'Samay'"
-  grep -q '"short_name": "Samay"' "$MFN" && pass "manifest short_name = Samay" || fail "manifest.json short_name is not 'Samay'"
-  grep -q '"theme_color": "#000000"' "$MFN" && pass "manifest theme_color = #000000" || fail "manifest.json theme_color is not #000000"
-  grep -q '"background_color": "#000000"' "$MFN" && pass "manifest background_color = #000000" || fail "manifest.json background_color is not #000000"
-  grep -q '"description": "Samay — Social event planning app"' "$MFN" && pass "manifest description = Samay tagline" || fail "manifest.json description is not the Samay tagline"
-  grep -q '#0175C2' "$MFN" && fail "manifest.json still has the template #0175C2 blue" || pass "manifest.json has no template #0175C2 blue"
-  if python3 -c "import json,sys; json.load(open('$MFN'))" 2>/dev/null; then
-    pass "manifest.json parses as JSON"
+for d in web macos linux windows; do
+  if git -C "$REPO" ls-files "$d/" | grep -q .; then
+    fail "non-product platform dir '$d/' is tracked (mobile-only build)"
   else
-    fail "manifest.json is not valid JSON"
+    pass "non-product platform dir '$d/' absent"
   fi
+done
+if git -C "$REPO" ls-files macos/ linux/ windows/ web/ | grep -qE '/(Pods|ephemeral|\.symlinks|DerivedData|xcuserdata|build)/|\.app/$|/build/|(^|/)(\.dSYM|Runner\.app|flutter_assets)(/|$)|\.(o|dylib|a)$'; then
+  fail "build artifacts tracked in a removed platform dir"
 else
-  fail "web/manifest.json missing"
+  pass "no build artifacts under any platform dir"
 fi
-
-# 8b. macos/ product naming: bundle name = pubspec name, display name = Samay.
-AIC="$REPO/macos/Runner/Configs/AppInfo.xcconfig"
-if [ -f "$AIC" ]; then
-  grep -q '^PRODUCT_NAME = samay$' "$AIC" && pass "macos PRODUCT_NAME = samay (== pubspec name)" || fail "macos AppInfo.xcconfig PRODUCT_NAME is not 'samay'"
-  grep -q '^PRODUCT_BUNDLE_IDENTIFIER = com.qallariy.samay$' "$AIC" && pass "macos bundle id = com.qallariy.samay" || fail "macos AppInfo.xcconfig bundle id mismatch"
-else
-  fail "macos/Runner/Configs/AppInfo.xcconfig missing"
-fi
-
-MPL="$REPO/macos/Runner/Info.plist"
-if [ -f "$MPL" ]; then
-  grep -q '<key>CFBundleDisplayName</key>' "$MPL" && grep -A1 '<key>CFBundleDisplayName</key>' "$MPL" | grep -q '<string>Samay</string>' && pass "macos CFBundleDisplayName = Samay" || fail "macos Info.plist CFBundleDisplayName is not 'Samay'"
-else
-  fail "macos/Runner/Info.plist missing"
-fi
-
-# The pre-campaign 'samay_app' rename artifact must be fully gone from the
-# tracked macos/ tree (pbxproj TEST_HOST ×3 + product reference, xcscheme
-# BuildableName ×5, AppInfo.xcconfig).
-STALE="$(git -C "$REPO" ls-files macos/ | xargs grep -l 'samay_app' 2>/dev/null || true)"
-if [ -n "$STALE" ]; then
-  fail "stale 'samay_app' literal(s) remain in tracked macos/ files: $STALE"
-else
-  pass "no 'samay_app' literal remains in tracked macos/ files"
-fi
-if [ -f "$REPO/macos/Runner.xcodeproj/project.pbxproj" ]; then
-  COUNT=$(grep -c 'TEST_HOST = "$(BUILT_PRODUCTS_DIR)/samay.app' "$REPO/macos/Runner.xcodeproj/project.pbxproj")
-  if [ "$COUNT" -eq 3 ]; then
-    pass "macos RunnerTests TEST_HOST → samay.app ×3 (matches PRODUCT_NAME)"
-  else
-    fail "macos pbxproj TEST_HOST expects samay.app ×3, found $COUNT"
-  fi
-fi
-
-# 8c. The I-01/I-19-era SPM/CocoaPods state: generated plugin registrant +
-# Podfile.lock are committed deliberately; ephemeral/ + Pods/ are generated
-# and MUST stay untracked.
-GPR="$REPO/macos/Flutter/GeneratedPluginRegistrant.swift"
-if [ -f "$GPR" ] && git -C "$REPO" ls-files --error-unmatch -- "macos/Flutter/GeneratedPluginRegistrant.swift" >/dev/null 2>&1; then
-  pass "macos GeneratedPluginRegistrant.swift committed (deliberate)"
-else
-  fail "macos/Flutter/GeneratedPluginRegistrant.swift missing or untracked"
-fi
-MPL_LCK="$REPO/macos/Podfile.lock"
-if [ -f "$MPL_LCK" ] && git -C "$REPO" ls-files --error-unmatch -- "macos/Podfile.lock" >/dev/null 2>&1; then
-  pass "macos/Podfile.lock committed"
-  grep -q 'purchases_flutter (10.8.0)' "$MPL_LCK" && fail "macos Podfile.lock must NOT list purchases_flutter (SPM-managed since Flutter 3.44)" || pass "macos Podfile.lock keeps the RevenueCat chain SPM-managed"
-  grep -q 'PurchasesHybridCommon (18.29.0)' "$MPL_LCK" && fail "macos Podfile.lock must NOT list PurchasesHybridCommon (SPM-managed)" || pass "macos Podfile.lock keeps PurchasesHybridCommon SPM-managed"
-else
-  fail "macos/Podfile.lock missing or untracked"
-fi
-# macOS SPM resolution pins the same I-71 chain versions (Flutter 3.44
-# SwiftPM). Presence-based (like the iOS Package.resolved check) — the
-# file lands in git with the migration to SPM.
-MPACKAGE_RESOLVED="$REPO/macos/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
-if [ -f "$MPACKAGE_RESOLVED" ]; then
-  grep -q '"version" : "18.29.0"' "$MPACKAGE_RESOLVED" && pass "macos SPM Package.resolved PurchasesHybridCommon 18.29.0 (I-71 conflict resolved)" || fail "macos SPM Package.resolved does not pin PurchasesHybridCommon 18.29.0"
-  grep -q '"version" : "5.83.0"' "$MPACKAGE_RESOLVED" && pass "macos SPM Package.resolved RevenueCat 5.83.0" || fail "macos SPM Package.resolved does not pin RevenueCat 5.83.0"
-else
-  echo "  ⏭  macos Package.resolved absent (generated on first build; gitignored)"
-fi
-
-# 8d. No build outputs may EVER be tracked in any platform dir (git ls-files
-# scan for generated/gitignore-class files — the template .gitignore rules
-# keep them out; this pins that contract).
-BUILD_PAT='/(Pods|ephemeral|\.symlinks|DerivedData|xcuserdata|build)/|\.app/$|/build/|(^|/)(\.dSYM|Runner\.app|flutter_assets)(/|$)|\.(o|dylib|a)$'
-STRAYS="$(git -C "$REPO" ls-files macos/ linux/ windows/ web/ | grep -E "$BUILD_PAT" || true)"
-if [ -n "$STRAYS" ]; then
-  fail "build artifacts tracked in platform dirs: $STRAYS"
-else
-  pass "no build artifacts tracked in macos/ linux/ windows/ web/"
-fi
-
-# 8e. linux/ + windows/ window titles read Samay; binary names stay samay_app
-# (build-level identity — changing them breaks the desktop build systems).
-LCC="$REPO/linux/runner/my_application.cc"
-if [ -f "$LCC" ]; then
-  grep -q 'gtk_header_bar_set_title(header_bar, "Samay")' "$LCC" && pass "linux header-bar title = Samay" || fail "linux my_application.cc header-bar title is not 'Samay'"
-  grep -q 'gtk_window_set_title(window, "Samay")' "$LCC" && pass "linux window title = Samay" || fail "linux my_application.cc window title is not 'Samay'"
-else
-  fail "linux/runner/my_application.cc missing"
-fi
-WCP="$REPO/windows/runner/main.cpp"
-if [ -f "$WCP" ]; then
-  grep -q 'window.Create(L"Samay"' "$WCP" && pass "windows window title = Samay" || fail "windows main.cpp window title is not 'Samay'"
-else
-  fail "windows/runner/main.cpp missing"
-fi
-WRC="$REPO/windows/runner/Runner.rc"
-if [ -f "$WRC" ]; then
-  grep -q 'VALUE "FileDescription", "Samay"' "$WRC" && pass "windows FileDescription = Samay" || fail "windows Runner.rc FileDescription is not 'Samay'"
-  grep -q 'VALUE "ProductName", "Samay"' "$WRC" && pass "windows ProductName = Samay" || fail "windows Runner.rc ProductName is not 'Samay'"
-  grep -q 'VALUE "OriginalFilename", "samay_app.exe"' "$WRC" && pass "windows OriginalFilename stays samay_app.exe (binary identity)" || fail "windows Runner.rc OriginalFilename drifted from samay_app.exe"
-else
-  fail "windows/runner/Runner.rc missing"
-fi
-grep -q 'set(BINARY_NAME "samay_app")' "$REPO/linux/CMakeLists.txt" && pass "linux BINARY_NAME stays samay_app (build-level, documented)" || fail "linux BINARY_NAME drifted"
-grep -q 'set(BINARY_NAME "samay_app")' "$REPO/windows/CMakeLists.txt" && pass "windows BINARY_NAME stays samay_app (build-level, documented)" || fail "windows BINARY_NAME drifted"
 
 echo ""
 if [ "$FAILURES" -gt 0 ]; then

@@ -134,4 +134,16 @@ class InputSanitizer {
   static bool validateUsername(String input) {
     return input.length < usernameMinLength ? false : true;
   }
+
+  /// The auto-generated guest handle (`invitado-NNNN`). A profile still on this
+  /// handle has not chosen a username yet; `set_my_username` is allowed exactly
+  /// once and only while this matches.
+  static final RegExp _placeholderUsername = RegExp(
+    r'^invitado-[0-9]{4}$',
+    caseSensitive: false,
+  );
+
+  static bool isPlaceholderUsername(String? username) {
+    return username != null && _placeholderUsername.hasMatch(username.trim());
+  }
 }

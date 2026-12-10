@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:samay/core/design_tokens/app_colors.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
-import 'package:samay/core/design_tokens/app_typography.dart';
 import 'package:samay/core/logging/app_logger.dart';
 import 'package:samay/core/repositories/repository_providers.dart';
+import 'package:samay/core/design_tokens/app_typography.dart';
 import 'package:samay/shared/widgets/profile_avatar.dart';
 import 'package:samay/l10n/app_localizations.dart';
 import 'package:samay/shared/widgets/show_app_error.dart';
@@ -68,10 +68,7 @@ Future<void> showMemberActionsSheet(
                 title: Text(username),
                 subtitle: Text(
                   role.toUpperCase(),
-                  style: AppTypography.labelMedium.copyWith(
-                    color: context.palette.mutedForeground,
-                    letterSpacing: 0.6,
-                  ),
+                  style: _roleChipStyle(context),
                 ),
               ),
             ),
@@ -199,3 +196,9 @@ Future<void> _kickMember(
     if (sheetContext.mounted) showErrorSnackBar(sheetContext, e);
   }
 }
+
+TextStyle _roleChipStyle(BuildContext context) =>
+    AppTypography.labelMedium.copyWith(
+      letterSpacing: 0.6,
+      color: context.palette.mutedForeground,
+    );

@@ -5,10 +5,9 @@ import 'package:flutter/physics.dart';
 import 'package:samay/core/design_tokens/app_colors.dart';
 import 'package:samay/core/design_tokens/app_radius.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/features/minigames/logic/minigame_meta.dart';
 import 'package:samay/l10n/app_localizations.dart';
-import 'package:samay/shared/widgets/v_count_badge.dart';
 import 'package:samay/shared/widgets/v_display_text.dart';
 import 'package:samay/core/theme/app_palette_context.dart';
 
@@ -39,22 +38,17 @@ import 'package:samay/core/theme/app_palette_context.dart';
 /// (`MediaQuery.disableAnimationsOf`) snaps instead of animating.
 ///
 /// Pure widget: no provider dependency, so static data can drive it — the
-/// root screen resolves the game list and the pending invite counts and passes
-/// them in.
+/// root screen resolves the game list and passes it in.
 class GamesDeck extends StatefulWidget {
   const GamesDeck({
     super.key,
     required this.games,
-    required this.pendingByType,
     required this.onOpen,
     required this.onPlay,
   });
 
   /// The plugged minigames, in deck order.
   final List<MinigameType> games;
-
-  /// Pending invite counts keyed by `game_type` value (the red badge source).
-  final Map<String?, int> pendingByType;
 
   /// Opens the game page for the centred card (its own tap).
   final ValueChanged<MinigameType> onOpen;
@@ -402,7 +396,6 @@ class _GamesDeckState extends State<GamesDeck>
     final type = widget.games[slot.game];
     final card = _DeckCard(
       name: minigameGameName(l10n, type.value),
-      pending: widget.pendingByType[type.value] ?? 0,
       onPlay: () => widget.onPlay(type),
       pastelOrder: _pastelOrder,
       pastelIndex: slot.game,
@@ -442,7 +435,6 @@ class _GamesDeckState extends State<GamesDeck>
 class _DeckCard extends StatelessWidget {
   const _DeckCard({
     required this.name,
-    required this.pending,
     required this.onPlay,
     required this.pastelOrder,
     required this.pastelIndex,
@@ -450,7 +442,6 @@ class _DeckCard extends StatelessWidget {
 
   /// Natural-case name, painted lowercase like every other game surface.
   final String name;
-  final int pending;
 
   /// Starts the game from the card's play button.
   final VoidCallback onPlay;
@@ -505,12 +496,6 @@ class _DeckCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (pending > 0)
-                    Positioned(
-                      top: 0,
-                      right: 0,
-                      child: VCountBadge(count: pending),
-                    ),
                   // Symbol-only primary action: circular, floating in the
                   // bottom-right corner, so it never collides with the title.
                   Positioned(
@@ -577,8 +562,7 @@ const int _stackedWordsMax = 3;
 
 /// The title's lines, lowercase: one word per line for names of up to
 /// [_stackedWordsMax] words ("verdad o reto" → ["verdad", "o", "reto"]). A
-/// longer name splits in two lines balanced by length ("2 mentiras, 1 verdad" →
-/// ["2 mentiras,", "1 verdad"], never "2 mentiras, 1" / "verdad").
+/// longer name splits in two lines balanced by length.
 List<String> _cardTitleLines(String name) {
   final words = name.toLowerCase().trim().split(RegExp(r'\s+'));
   if (words.isEmpty || words.first.isEmpty) return const [];

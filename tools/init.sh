@@ -37,4 +37,16 @@ fi
 port="$(sed -n 's/^KONG_HTTP_PORT=\([0-9]*\).*/\1/p' "$BACKEND_ENV" | head -1)"
 echo "  ok   $BACKEND_ENV (Kong :${port:-54396})"
 echo
+
+# Firebase client config is NOT committed (GitHub secret scanning flags its
+# `AIza...` key). Release ENVs get it from the vault; testing-local needs an
+# operator-supplied local copy. Warn here, fail in `guard-firebase` at build.
+for f in android/app/src/dev/google-services.json ios/Runner/GoogleService-Info.plist; do
+  if [ -r "$f" ]; then
+    echo "  ok   $f"
+  else
+    echo "  MISS $f (copy ${f}.example and fill it in; release ENVs get it from the vault)"
+  fi
+done
+echo
 echo "next: make start ENV=testing-local"

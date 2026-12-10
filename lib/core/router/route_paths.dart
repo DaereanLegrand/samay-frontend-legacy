@@ -11,9 +11,15 @@ abstract final class RoutePaths {
   /// recorded until acceptance (store consent requirement).
   static const onboardingDeclined = '/onboarding/declined';
 
-  /// Optional account upgrade (Sign in with Apple / Google). Reachable from
-  /// the games menu and from Settings; never required to play.
+  /// Login / optional account upgrade (email+password, Apple/Google).
+  /// Reachable from the games menu and from Settings; never required to play.
   static const signIn = '/sign-in';
+
+  /// Email + password registration (upgrades the guest in place).
+  static const signUp = '/sign-up';
+
+  /// One-time username chooser shown once a guest becomes a real account.
+  static const chooseUsername = '/choose-username';
 
   /// Store-compliance surfaces for a suspended account.
   static const banned = '/banned';
@@ -22,15 +28,13 @@ abstract final class RoutePaths {
   static String appeal({bool banAppeal = false}) =>
       banAppeal ? '/appeals?ban=1' : '/appeals';
 
-  // ── Games ──────────────────────────────────────────────────────────────
-  /// A game's landing page: rules, packs, "nueva partida", ongoing partidas.
-  static String minigame(String gameType) => '/minigames/game/$gameType';
-
-  /// The server (multi-device) partida lobby.
-  static String minigameSession(String sessionId) =>
-      '/minigames/session/$sessionId';
-
-  /// The single-device "pass the phone" LOBBY: player count, names, roster.
+  // ── Games (pass-the-phone) ─────────────────────────────────────────────
+  // The single-device "pass the phone" LOBBY: player count, names, roster.
+  // This is the game's entry point; the multi-device landing (`/minigames/game`),
+  // session (`/minigames/session/:id`), per-game play routes, hub, QR scanner
+  // and session leaderboard are intentionally absent from this build. Re-adding
+  // multiplayer restores those constants from the legacy repo (see
+  // docs/RE-ADD-FEATURES.md) without touching the local tier below.
   static String localLobby(String gameType) => '/minigames/local/$gameType';
 
   /// The single-device play surface for a PROMPT game (verdad o reto, 2
@@ -38,46 +42,8 @@ abstract final class RoutePaths {
   static String localMatch(String gameType) =>
       '/minigames/local/$gameType/play';
 
-  /// The single-device charadas turn (forehead tilt).
-  static String localCharades(String gameType) =>
-      '/minigames/local/$gameType/charadas';
-
-  /// The single-device bottle board (same animation as the multi-device one).
-  static String localBottle(String gameType) =>
-      '/minigames/local/$gameType/bottle';
-
   /// Pass-the-phone history/leaderboard.
   static const localLeaderboard = '/minigames/local/history';
-
-  /// The multi-device hub (direct + group scopes, join-by-code).
-  static const minigamesDirect = '/minigames';
-
-  /// The group-scoped hub.
-  static String minigames(String groupId) => '/minigames/$groupId';
-
-  static String truthDare(String sessionId) =>
-      '/minigames/play/truth-dare/$sessionId';
-
-  static String twoTruths(String sessionId) =>
-      '/minigames/play/two-lies/$sessionId';
-
-  static String brujula(String sessionId) =>
-      '/minigames/play/drunk-bottle/$sessionId';
-
-  static String charades(String sessionId) =>
-      '/minigames/play/charades/$sessionId';
-
-  static String minigameLeaderboard(String sessionId, {String? participantId}) {
-    final base = '/minigames/leaderboard/$sessionId';
-    return participantId == null || participantId.isEmpty
-        ? base
-        : '$base?p=$participantId';
-  }
-
-  /// QR join: the scanner reads a partida's join code. The QR itself encodes
-  /// `samay://join/<CODE>`; the code is the same 6-character code the manual
-  /// entry dialog accepts.
-  static const joinScanner = '/minigames/scan';
 
   // ── Social (friends + groups) ──────────────────────────────────────────
   static const social = '/social';

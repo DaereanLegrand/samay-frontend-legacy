@@ -7,7 +7,6 @@ import 'package:samay/core/services/friendship_service.dart';
 import 'package:samay/core/services/group_service.dart';
 import 'package:samay/core/services/local_data_purger.dart';
 import 'package:samay/core/services/media_service.dart';
-import 'package:samay/core/services/minigame_service.dart';
 import 'package:samay/core/services/moderation_service.dart';
 import 'package:samay/core/services/notification_service.dart';
 import 'package:samay/core/services/realtime_service.dart';
@@ -93,11 +92,4 @@ final discoveryServiceProvider = Provider<DiscoveryService>((ref) {
 
 final mediaServiceProvider = Provider<MediaService>((ref) {
   return MediaService(client: ref.watch(supabaseClientProvider));
-});
-
-final minigameServiceProvider = Provider<MinigameService>((ref) {
-  return MinigameService(
-    client: ref.watch(supabaseClientProvider),
-    realtime: ref.watch(realtimeServiceProvider),
-  );
 });

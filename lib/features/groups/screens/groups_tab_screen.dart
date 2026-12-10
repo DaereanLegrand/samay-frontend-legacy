@@ -38,9 +38,6 @@ class GroupsTab extends ConsumerWidget {
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          SliverOverlapInjector(
-            handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-          ),
           ...ref
               .watch(myGroupsProvider)
               .when(

@@ -36,6 +36,11 @@ The Flutter app **Samay** (`com.qallariy.samay`); split from `Vive`.
   (`.opencode/DEV-SERVER.md`).
 - No app env file exists. Local config lives in the backend's
   `../backend/.env/testing-local.env` (gitignored); release config comes from the vault.
+- Firebase client config is NEVER committed (`android/app/src/*/google-services.json`,
+  `ios/Runner/GoogleService-Info.plist`; see `.gitignore` — its client API key is
+  what GitHub secret scanning flags). Release ENVs get it from the vault;
+  `testing-local` needs an operator-supplied local copy (adjacent `.example`
+  files). `build`/`dev` fail early in `guard-firebase` when it is missing.
 
 ## Layout
 `lib/features/*`, `lib/core/*`, `lib/crypto/*` (E2EE), `docs/`, `tools/`, `.opencode/`.

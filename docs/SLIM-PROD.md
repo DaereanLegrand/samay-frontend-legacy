@@ -4,6 +4,11 @@ Everything on this page describes the `slim-prod` branch as it exists today.
 It records **what was done** and **what this branch is for**. It does not plan
 future work.
 
+> **Clean-room note.** This build ships the pass-the-phone tier only. The
+> multi-device (QR / 6-char code) session tier described below was part of the
+> pre-split tree and is intentionally absent here — re-add it via
+> [`RE-ADD-FEATURES.md`](RE-ADD-FEATURES.md).
+
 ---
 
 ## 1. What I want (in plain terms)
@@ -41,8 +46,8 @@ The rules I set for this build:
 
 | Area | State |
 |---|---|
-| Games | 4 games: Verdad o Reto, Brújula, 2 Mentiras 1 Verdad, Charadas |
-| Play modes | Single device (pass the phone) and multi-device (QR / 6-char code) |
+| Games | Verdad o Reto |
+| Play modes | Single device (pass the phone) |
 | Auth | Anonymous guest by default; optional Apple/Google that links to the same account |
 | Onboarding | One button: accepts 18+ / Terms / Privacy and creates the guest account |
 | Profile / settings | Kept |
@@ -287,12 +292,11 @@ prompts; paid pack returns `locked`.
 Both `main` branches are protected: changes must arrive by pull request, and
 force-push and deletion are blocked. Only the repository owner can bypass.
 
-Two former contributors had write access during early development. Their work
-has been retired: every file they authored in the minigame subsystem was
-deleted and re-implemented from scratch (the compass, the multi-device charades
-screen, the two-truths screen and the migrations behind them), and the shared
-files they touched were rewritten. The current tree therefore contains no code
-authored by them; git history is unchanged (their old commits remain in the
+Two former contributors had write access during early development. Their work is
+retired: this tree ships none of it — every multiplayer minigame screen, the
+game features they added and the migrations behind them are absent, and the
+shared files they touched were rewritten. git history is unchanged (their old
+commits remain in the
 log, which is expected — history is not rewritten).
 
 ---

@@ -37,9 +37,10 @@ NotificationTimeSpan notificationTimeSpan(DateTime createdAt, DateTime now) {
 /// target is derived from the type + id
 /// fields. Returns null when the row carries no navigable target.
 ///
-/// Only the kept surfaces resolve: friends, groups and minigames. Removed
-/// feature types (events, chat, rankings, shards, social) carry no arm and
-/// therefore navigate nowhere — their rows still render generically.
+/// Only the kept surfaces resolve: friends and groups. Removed feature types
+/// (events, chat, rankings, shards, social) and the removed multi-device
+/// minigame notifications carry no arm and therefore navigate nowhere — their
+/// rows still render generically.
 String? notificationDeepLink(String type, Map<String, dynamic>? data) {
   if (data == null) return null;
   final explicit = data['deepLink'];
@@ -47,21 +48,12 @@ String? notificationDeepLink(String type, Map<String, dynamic>? data) {
 
   final groupId = _firstId(data, const ['group_id', 'groupId']);
   final userId = _firstId(data, const ['user_id', 'userId']);
-  final sessionId = _firstId(data, const ['session_id', 'sessionId']);
 
   switch (type) {
     case 'friend_request':
       // Spec deep link is `/user/{userId}/friend` — a route that does not
       // exist yet, so it resolves to the registered public profile instead.
       return userId == null ? null : RoutePaths.userProfile(userId);
-    case 'minigame_invite':
-      // 140_minigame_invites: the invite notification carries the session,
-      // so it lands on the session detail (accept/decline) — not the group.
-      if (sessionId != null) return RoutePaths.minigameSession(sessionId);
-      return groupId == null ? null : RoutePaths.groupDetail(groupId);
-    case 'minigame_turn':
-      // Generic turn notice: every minigame routes to its session.
-      return sessionId == null ? null : RoutePaths.minigameSession(sessionId);
     default:
       if (groupId != null) return RoutePaths.groupDetail(groupId);
       if (userId != null) return RoutePaths.userProfile(userId);
@@ -96,17 +88,6 @@ bool isRegisteredRoutePath(String path) {
   if (segments.length == 2 && segments[0] == 'group') return true;
   if (segments.length == 3 && segments[0] == 'group') {
     return const {'members', 'theme', 'invite'}.contains(segments[2]);
-  }
-  if (segments.length == 3 &&
-      segments[0] == 'minigames' &&
-      segments[1] == 'session') {
-    return true;
-  }
-  if (segments.length == 4 &&
-      segments[0] == 'minigames' &&
-      segments[1] == 'play' &&
-      segments[2] == 'truth-dare') {
-    return true;
   }
   if (segments.length == 2 && segments[0] == 'user') return true;
   return false;

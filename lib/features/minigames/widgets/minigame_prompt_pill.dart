@@ -107,8 +107,8 @@ String minigamePromptPillText(
 );
 
 /// The round's prompt as a card: the kind label (`VERDAD` / `RETO`) over the
-/// body, on the sanctioned rounded card surface (`AppRadius.card`, the same
-/// shell the 2 Lies statements use) with the play voice (Quicksand).
+/// body, on the sanctioned rounded card surface (`AppRadius.card`) with the
+/// play voice (Quicksand).
 ///
 /// Use this whenever the prompt sits on a plain page (pass-the-phone play);
 /// [MinigamePromptPill] is for a prompt over a full-bleed picture, where the

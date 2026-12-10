@@ -47,10 +47,6 @@
 	<string>384058632735-a8m49o8s6q7s5hmbbic0or2so64qedaj.apps.googleusercontent.com</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSCameraUsageDescription</key>
-	<string>Samay usa la cámara para escanear códigos QR de asistencia a eventos.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Samay usa tu ubicación para fijar el punto exacto de un evento y filtrar eventos cercanos a ti.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Samay necesita acceso a tus fotos para que puedas elegir la portada de tus grupos.</string>
 	<key>UIApplicationSceneManifest</key>

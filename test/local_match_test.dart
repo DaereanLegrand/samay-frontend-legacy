@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:samay/core/services/minigame_service.dart';
+import 'package:samay/features/minigames/logic/minigame_type.dart';
 import 'package:samay/features/minigames/local/local_game_rules.dart';
 import 'package:samay/features/minigames/local/local_match.dart';
 import 'package:samay/features/minigames/local/local_match_config.dart';
@@ -306,7 +306,7 @@ void main() {
     test('JSON round-trips', () {
       final summary = LocalMatchSummary(
         id: 'match-1',
-        gameType: MinigameType.twoTruths,
+        gameType: MinigameType.truthDare,
         playerNames: const ['Ana', 'Beto'],
         scores: const {'Ana': 2, 'Beto': 1},
         rounds: 3,
@@ -325,7 +325,7 @@ void main() {
       final store = InMemoryLocalMatchStore();
       final older = LocalMatchSummary(
         id: 'old',
-        gameType: MinigameType.charadas,
+        gameType: MinigameType.truthDare,
         playerNames: const ['Ana'],
         scores: const {'Ana': 1},
         rounds: 1,
@@ -333,7 +333,7 @@ void main() {
       );
       final newer = LocalMatchSummary(
         id: 'new',
-        gameType: MinigameType.charadas,
+        gameType: MinigameType.truthDare,
         playerNames: const ['Ana'],
         scores: const {'Ana': 2},
         rounds: 2,
@@ -376,61 +376,6 @@ void main() {
       expect((round1 as TruthDareRoundShape).promptType, 'reto');
     });
 
-    test('two_truths describes 3 statements with 1 truth', () {
-      final shape = localRoundShapeFor(
-        gameType: MinigameType.twoTruths,
-        pack: _truthDarePack(),
-        players: players,
-        round: 0,
-        judge: judge,
-        subject: subject,
-        random: Random(1),
-      );
-      expect(shape, isA<TwoLiesRoundShape>());
-      final twoLies = shape as TwoLiesRoundShape;
-      expect(twoLies.subjectId, 'b');
-      expect(twoLies.statementCount, 3);
-      expect(twoLies.truthCount, 1);
-    });
-
-    test('compass spin is deterministic and never targets the spinner', () {
-      DrunkBottleRoundShape spin() =>
-          localRoundShapeFor(
-                gameType: MinigameType.compass,
-                pack: _truthDarePack(),
-                players: players,
-                round: 0,
-                judge: judge,
-                subject: subject,
-                random: Random(9),
-              )
-              as DrunkBottleRoundShape;
-
-      final first = spin();
-      final second = spin();
-      expect(first.targetId, second.targetId);
-      expect(first.angle, second.angle);
-      expect(first.targetId, isNot(first.spinnerId));
-      expect(first.angle, inInclusiveRange(0, 360));
-    });
-
-    test('charades describes a word and a timer', () {
-      final shape = localRoundShapeFor(
-        gameType: MinigameType.charadas,
-        pack: _truthDarePack(),
-        players: players,
-        round: 0,
-        judge: judge,
-        subject: subject,
-        charadesSeconds: 45,
-        random: Random(2),
-      );
-      expect(shape, isA<CharadesRoundShape>());
-      final charades = shape as CharadesRoundShape;
-      expect(charades.actorId, 'b');
-      expect(charades.word, isNotEmpty);
-      expect(charades.seconds, 45);
-    });
   });
 
   group('LocalMatch larger rosters and seeding', () {
@@ -518,7 +463,7 @@ void main() {
       final store = HiveLocalMatchStore(openBox: () async => box);
       final older = LocalMatchSummary(
         id: 'old',
-        gameType: MinigameType.compass,
+        gameType: MinigameType.truthDare,
         playerNames: const ['Ana', 'Beto'],
         scores: const {'Ana': 1, 'Beto': 0},
         rounds: 1,
@@ -558,13 +503,13 @@ void main() {
     test('summary JSON tolerates a missing finished_at', () {
       final copy = LocalMatchSummary.fromJson({
         'id': 'm',
-        'game_type': 'charadas',
+        'game_type': 'truth_dare',
         'player_names': ['Ana'],
         'scores': {'Ana': 0},
         'rounds': 1,
       });
       expect(copy.finishedAt, DateTime.utc(1970));
-      expect(copy.gameType, MinigameType.charadas);
+      expect(copy.gameType, MinigameType.truthDare);
     });
 
     test('fromJson falls back to truth_dare on an unknown game type', () {

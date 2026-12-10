@@ -3,17 +3,14 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/material.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/design_tokens/app_typography.dart';
-import 'package:samay/core/theme/samay_durations.dart';
 import 'package:samay/shared/widgets/v_display_text.dart';
 import 'package:samay/shared/widgets/v_glass_pill.dart';
-import 'package:samay/core/theme/app_palette_context.dart';
 
 /// Single source of truth for every top-header dimension in the app.
 ///
-/// Both header presentations (the fixed title bar and the iOS-style
-/// collapsing header) share these values so they can never drift. Screens
-/// only ever reference these (or [VDisplayText] / [VHeaderBar] /
-/// [VHeaderSliver]) instead of inventing their own insets.
+/// Every screen's header is the one fixed pill bar ([VHeaderBar]); these
+/// values are shared so it can never drift. Screens only ever reference these
+/// (or [VDisplayText] / [VHeaderBar]) instead of inventing their own insets.
 abstract final class VHeaderMetrics {
   /// Horizontal inset for every title row AND every hero title. 24px
   /// (`AppSpacing.screenHorizontal` — the Feed/Eventos hero pad), so
@@ -191,8 +188,8 @@ const double _arrowBackIosInkRight = (512 - 368.25) / 512 * _kBackArrowIconSize;
 /// back arrow, title (shrunk to [VHeaderMetrics.pillTitleSize]) and every
 /// action each in their own [VGlassPill] over a transparent bar. Intermediate
 /// values interpolate the title size, the capsule paddings/gaps and the bubble
-/// opacity/scale, so the transition animates smoothly both ways. [VHeaderBar]
-/// holds it at `1`; the pinned [VHeaderSliver] animates `0 → 1` on scroll.
+/// opacity/scale. [VHeaderBar] always holds it at `1`; the app has no other
+/// header presentation.
 class VHeaderTitleRow extends StatelessWidget {
   final String? title;
   final Widget? titleWidget;
@@ -347,75 +344,6 @@ class VHeaderTitleRow extends StatelessWidget {
   }
 }
 
-/// Animates [VHeaderTitleRow]'s glass-pill morph from the enclosing list's
-/// scroll state.
-///
-/// The pinned [SliverPersistentHeader] cannot rebuild per scroll frame itself
-/// (its geometry is constant when `minExtent == maxExtent`), so this stateful
-/// wrapper listens to the [ScrollPosition] and drives an [AnimationController]
-/// `0 → 1` when the list moves and `1 → 0` when it returns to the top. The
-/// controller's value is the row's [VHeaderTitleRow.pillProgress].
-class _AnimatedPillHeaderRow extends StatefulWidget {
-  const _AnimatedPillHeaderRow({required this.builder});
-
-  final Widget Function(BuildContext context, double progress) builder;
-
-  @override
-  State<_AnimatedPillHeaderRow> createState() => _AnimatedPillHeaderRowState();
-}
-
-class _AnimatedPillHeaderRowState extends State<_AnimatedPillHeaderRow>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: SamayDurations.standard,
-  );
-  ScrollPosition? _position;
-  bool _scrolled = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _controller.duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : SamayDurations.standard;
-    final position = Scrollable.maybeOf(context)?.position;
-    if (position != _position) {
-      _position?.removeListener(_handleScroll);
-      _position = position;
-      _position?.addListener(_handleScroll);
-      _scrolled = (position?.pixels ?? 0) > 0.5;
-      _controller.value = _scrolled ? 1 : 0;
-    }
-  }
-
-  void _handleScroll() {
-    final scrolled = (_position?.pixels ?? 0) > 0.5;
-    if (scrolled == _scrolled) return;
-    _scrolled = scrolled;
-    if (scrolled) {
-      _controller.forward();
-    } else {
-      _controller.reverse();
-    }
-  }
-
-  @override
-  void dispose() {
-    _position?.removeListener(_handleScroll);
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) => widget.builder(context, _controller.value),
-    );
-  }
-}
-
 /// Whether [action] is a text-labeled button (align by its label band) vs an
 /// icon/composite (align by box center). Unwraps a single [Padding] so a padded
 /// [TextButton] still counts. Icons and composite rows (icon + text) use the
@@ -506,194 +434,5 @@ class VHeaderBar extends StatelessWidget {
           );
 
     return SafeArea(bottom: false, child: content);
-  }
-}
-
-/// Always-transparent pinned header for scrollable tab roots (Feed 'samay',
-/// Eventos 'mis eventos', Perfil, Notificaciones, Social). Use as the FIRST
-/// sliver of a `CustomScrollView`.
-///
-/// There is NO collapse and NO opaque band: the shared title row (title +
-/// actions) stays pinned at the SAME y at rest and while scrolling, over a top
-/// scrim gradient that keeps it legible above the content passing beneath. At
-/// REST the row is bare (the large display title, unfilled icons); once the
-/// list is SCROLLED the row switches to Apple-style [VGlassPill]s — back arrow,
-/// title (shrunk to [VHeaderMetrics.pillTitleSize]) and actions each blur their
-/// own backdrop. Geometry matches the fixed [VHeaderBar]: the title sits at
-/// [VHeaderMetrics.heroTopPad] below the OS inset and
-/// [VHeaderMetrics.headerOuterPad], with a trailing
-/// [VHeaderMetrics.headerOuterPad] band under the row.
-class VHeaderSliver extends StatelessWidget {
-  final String? title;
-  final Widget? titleWidget;
-  final List<Widget>? actions;
-  final bool showBack;
-  final VoidCallback? onBack;
-  final int? maxLines;
-
-  /// A permanently visible strip pinned at the BOTTOM of the header (e.g. the
-  /// Social pill tab bar). Mirrors `SliverAppBar.bottom`: only the title
-  /// region above it collapses — [bottom] stays fixed. The caller must supply
-  /// its exact [bottomHeight] so the header extents are correct.
-  final Widget? bottom;
-
-  /// Height of [bottom], included in both min and max extents.
-  final double? bottomHeight;
-
-  const VHeaderSliver({
-    super.key,
-    this.title,
-    this.titleWidget,
-    this.actions,
-    this.showBack = false,
-    this.onBack,
-    this.maxLines = 1,
-    this.bottom,
-    this.bottomHeight,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final statusTop = MediaQuery.paddingOf(context).top;
-    return SliverPersistentHeader(
-      pinned: true,
-      delegate: _TransparentHeaderDelegate(
-        title: title,
-        titleWidget: titleWidget,
-        actions: actions,
-        showBack: showBack,
-        onBack: onBack,
-        maxLines: maxLines,
-        statusTop: statusTop,
-        bottom: bottom,
-        bottomHeight: bottomHeight ?? 0,
-      ),
-    );
-  }
-}
-
-/// [VHeaderSliver]'s delegate: a fixed, transparent, pinned header
-/// (`minExtent == maxExtent`).
-class _TransparentHeaderDelegate extends SliverPersistentHeaderDelegate {
-  final String? title;
-  final Widget? titleWidget;
-  final List<Widget>? actions;
-  final bool showBack;
-  final VoidCallback? onBack;
-  final int? maxLines;
-  final double statusTop;
-  final Widget? bottom;
-  final double bottomHeight;
-
-  _TransparentHeaderDelegate({
-    required this.title,
-    required this.titleWidget,
-    required this.actions,
-    required this.showBack,
-    required this.onBack,
-    required this.maxLines,
-    required this.statusTop,
-    required this.bottom,
-    required this.bottomHeight,
-  });
-
-  /// Title band + the external top/bottom [VHeaderMetrics.headerOuterPad].
-  double get _extent =>
-      statusTop +
-      VHeaderMetrics.headerOuterPad +
-      VHeaderMetrics.heroTopPad(statusTop) +
-      VHeaderMetrics.titleRowHeight +
-      VHeaderMetrics.headerOuterPad;
-
-  @override
-  double get minExtent => _extent + bottomHeight;
-
-  @override
-  double get maxExtent => _extent + bottomHeight;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    final statusTop = MediaQuery.paddingOf(context).top;
-    final topGap = VHeaderMetrics.heroTopPad(statusTop);
-
-    // The shared title row (title + actions) at the SAME y at rest and while
-    // scrolling. `_AnimatedPillHeaderRow` morphs it into glass pills once the
-    // list moves.
-    final titleRow = Positioned(
-      top: 0,
-      left: 0,
-      right: 0,
-      child: Padding(
-        padding: VHeaderMetrics.titleInset,
-        child: Padding(
-          padding: EdgeInsets.only(
-            top: statusTop + VHeaderMetrics.headerOuterPad + topGap,
-          ),
-          child: SizedBox(
-            height: VHeaderMetrics.titleRowHeight,
-            child: _AnimatedPillHeaderRow(
-              builder: (context, progress) => VHeaderTitleRow(
-                title: title,
-                titleWidget: titleWidget,
-                actions: actions,
-                showBack: showBack,
-                onBack: onBack,
-                maxLines: maxLines,
-                pillProgress: progress,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-
-    // A top scrim gradient keeps the bare row legible over the content passing
-    // beneath; the pills carry their own blur. No opaque surface, no collapse.
-    final band = Stack(
-      fit: StackFit.expand,
-      children: [
-        Positioned.fill(
-          child: IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    context.palette.background.withValues(alpha: 0.45),
-                    context.palette.background.withValues(alpha: 0.0),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-        titleRow,
-      ],
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SizedBox(height: _extent, child: band),
-        if (bottom != null) ...[SizedBox(height: bottomHeight, child: bottom)],
-      ],
-    );
-  }
-
-  @override
-  bool shouldRebuild(covariant _TransparentHeaderDelegate oldDelegate) {
-    return title != oldDelegate.title ||
-        titleWidget != oldDelegate.titleWidget ||
-        actions != oldDelegate.actions ||
-        showBack != oldDelegate.showBack ||
-        maxLines != oldDelegate.maxLines ||
-        statusTop != oldDelegate.statusTop ||
-        bottom != oldDelegate.bottom ||
-        bottomHeight != oldDelegate.bottomHeight;
   }
 }

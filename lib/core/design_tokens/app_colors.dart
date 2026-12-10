@@ -76,12 +76,10 @@ abstract final class AppColors {
   /// Fully transparent — shader-mask stops and `dividerColor` no-op fills.
   static const Color transparent = Color(0x00000000);
 
-  /// Background for tags.
-  ///
-  /// Flutter's `Color(int)` is 0xAARRGGBB, so the CSS-style `0xf2f2f2FF`
-  /// written here read as alpha 0xF2 over blue 0xFF — a 95%-opaque bluish
-  /// white, not the intended opaque #F2F2F2.
-  static const Color softGray = Color(0xFFF2F2F2);
+  /// Background for tags. Flutter's `Color(int)` is 0xAARRGGBB; an
+  /// `0xf2f2f2FF` literal would read as alpha 0xF2 over blue 0xFF, so the
+  /// opaque token is written explicitly.
+  static const Color softGray = Color(0xFFF2F2F2); // #F2F2F2, opaque
 
   /// **The signature.** Display titles with glow, brand accents,
   /// selected/highlight states, glow buttons. 6.00:1 — AA.

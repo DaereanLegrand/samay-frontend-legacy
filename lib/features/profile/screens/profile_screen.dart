@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:samay/core/design_tokens/app_icon_sizes.dart';
+import 'package:samay/core/design_tokens/app_radius.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/design_tokens/app_typography.dart';
 import 'package:samay/core/extensions/error_mapper.dart';
@@ -12,14 +13,25 @@ import 'package:samay/features/profile/providers/profile_providers.dart';
 import 'package:samay/shared/widgets/profile_avatar.dart';
 import 'package:samay/l10n/app_localizations.dart';
 import 'package:samay/shared/widgets/error_view.dart';
+import 'package:samay/shared/widgets/guest_upsell.dart';
 import 'package:samay/shared/widgets/state_views.dart';
+import 'package:samay/shared/widgets/v_button.dart';
 import 'package:samay/shared/widgets/v_header_bar.dart';
 import 'package:samay/core/theme/app_palette_context.dart';
 
-class ProfileScreen extends ConsumerWidget {
+/// The guest upsell popup is shown at most once per app session, so opening
+/// the profile repeatedly is not a dialog loop.
+bool _guestPromptShown = false;
+
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
-  Future<void> _refresh(WidgetRef ref) async {
+  @override
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  Future<void> _refresh() async {
     final profileFuture = ref.read(myProfileProvider.notifier).refresh();
     final groupsFuture = ref.read(myGroupsProvider.notifier).refresh();
     try {
@@ -31,11 +43,30 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final authState = ref.watch(authStateProvider);
     final profileAsync = ref.watch(myProfileProvider);
     final groupsAsync = ref.watch(myGroupsProvider);
     final l10n = AppLocalizations.of(context);
+    final isGuest = authState.valueOrNull?.isGuest ?? false;
+
+    // Guests get one prompt per session: create an account for full features.
+    if (isGuest && !_guestPromptShown) {
+      _guestPromptShown = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) promptGuestUpgrade(context);
+      });
+    }
+
+    // Account-only affordance: guests are asked to create an account instead
+    // of opening the editor (the account upgrade keeps the same uid).
+    void openEdit() {
+      if (isGuest) {
+        promptGuestUpgrade(context);
+      } else {
+        context.push(RoutePaths.profileEdit);
+      }
+    }
 
     final showLoading =
         (profileAsync.isLoading && !profileAsync.hasValue) ||
@@ -59,45 +90,47 @@ class ProfileScreen extends ConsumerWidget {
         .toUpperCase();
 
     return Scaffold(
-      // Always-transparent pinned header (shared mechanism) with the profile
-      // body scrolling beneath it. Pull-to-refresh wraps the whole scroll view.
-      body: RefreshIndicator(
-        onRefresh: () => _refresh(ref),
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            VHeaderSliver(
-              title: l10n.profileTitle,
-              actions: [
-                // The gear is icon-only — the tooltip is its accessibility
-                // name for screen readers.
-                IconButton(
-                  icon: const Icon(Icons.settings),
-                  tooltip: l10n.profileSettingsTitle,
-                  onPressed: () => context.push(RoutePaths.settings),
+      // Fixed pill header (the app's only header presentation); the profile
+      // body scrolls below it. Pull-to-refresh wraps the whole scroll view.
+      body: VHeaderBar(
+        title: l10n.profileTitle,
+        actions: [
+          // The gear is icon-only — the tooltip is its accessibility name for
+          // screen readers.
+          IconButton(
+            icon: const Icon(Icons.settings),
+            tooltip: l10n.profileSettingsTitle,
+            onPressed: () => context.push(RoutePaths.settings),
+          ),
+        ],
+        child: RefreshIndicator(
+          onRefresh: _refresh,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              if (showLoading)
+                // First load shows the shared spinner.
+                const SliverToBoxAdapter(child: VLoadingView())
+              else if (error != null)
+                SliverToBoxAdapter(
+                  child: ErrorView(
+                    message: error.toAppError().message,
+                    onRetry: _refresh,
+                  ),
+                )
+              else
+                ..._profileSlivers(
+                  context,
+                  l10n,
+                  profile,
+                  groups,
+                  displayName,
+                  initials,
+                  isGuest: isGuest,
+                  onEdit: openEdit,
                 ),
-              ],
-            ),
-            if (showLoading)
-              // First load shows the shared spinner.
-              const SliverToBoxAdapter(child: VLoadingView())
-            else if (error != null)
-              SliverToBoxAdapter(
-                child: ErrorView(
-                  message: error.toAppError().message,
-                  onRetry: () => _refresh(ref),
-                ),
-              )
-            else
-              ..._profileSlivers(
-                context,
-                l10n,
-                profile,
-                groups,
-                displayName,
-                initials,
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -111,8 +144,10 @@ class ProfileScreen extends ConsumerWidget {
     Map<String, dynamic>? profile,
     List<Map<String, dynamic>> groups,
     String displayName,
-    String initials,
-  ) {
+    String initials, {
+    required bool isGuest,
+    required VoidCallback onEdit,
+  }) {
     final bio = profile?['bio'] as String?;
     final horizontal = AppSpacing.screenHorizontal;
     return [
@@ -123,7 +158,7 @@ class ProfileScreen extends ConsumerWidget {
           initials: initials,
           imageUrl: profile?['avatar_url'] as String?,
           tooltip: l10n.profileEditTitle,
-          onTap: () => context.push(RoutePaths.profileEdit),
+          onTap: onEdit,
         ),
       ),
       SliverPadding(
@@ -134,7 +169,7 @@ class ProfileScreen extends ConsumerWidget {
             children: [
               Center(
                 child: InkWell(
-                  onTap: () => context.push(RoutePaths.profileEdit),
+                  onTap: onEdit,
                   child: Text(
                     displayName,
                     style: Theme.of(
@@ -143,6 +178,17 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                 ),
               ),
+              if (isGuest) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Center(
+                  child: Text(
+                    l10n.guestProfileLabel,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: context.palette.mutedForeground,
+                    ),
+                  ),
+                ),
+              ],
               if (bio != null && bio.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.md),
                 Text(
@@ -151,6 +197,14 @@ class ProfileScreen extends ConsumerWidget {
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.palette.mutedForeground,
                   ),
+                ),
+              ],
+              if (isGuest) ...[
+                const SizedBox(height: AppSpacing.xl),
+                _GuestBanner(
+                  hint: l10n.guestProfileHint,
+                  cta: l10n.guestUpsellCta,
+                  onTap: () => promptGuestUpgrade(context),
                 ),
               ],
               const SizedBox(height: AppSpacing.xl),
@@ -225,6 +279,44 @@ class _CoverHero extends StatelessWidget {
           onTap: onTap,
           child: ProfileAvatar(initials: initials, imageUrl: imageUrl),
         ),
+      ),
+    );
+  }
+}
+
+/// Guest-only card: the always-visible "create account" affordance, separate
+/// from the one-time popup.
+class _GuestBanner extends StatelessWidget {
+  const _GuestBanner({
+    required this.hint,
+    required this.cta,
+    required this.onTap,
+  });
+
+  final String hint;
+  final String cta;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: context.palette.surfaceAlt,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: Column(
+        children: [
+          Text(
+            hint,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: context.palette.mutedForeground,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          VButton.outlined(label: cta, onPressed: onTap),
+        ],
       ),
     );
   }

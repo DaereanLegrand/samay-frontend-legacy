@@ -16,7 +16,7 @@ token changes in code, change it here in the same commit.
 
 | # | Rule |
 |---|------|
-| 1 | **Monochrome.** Black page (`AppColors.discoBlack` #000000), white text, grey depth surfaces (`surface` #0A0A0A, `surfaceAlt` #111111). No decorative gradients, no glows, no decorative hue — user directive 2026-08-26 ("all color stripped down"). A few functional scrim/overlay gradients remain (see §3), and the multi-device charades screen still carries a small hue accent, while the compass and single-device surfaces stay monochrome (see §3). The deck titles use `AppColors.pastel*`, blended 35% toward white. |
+| 1 | **Monochrome.** Black page (`AppColors.discoBlack` #000000), white text, grey depth surfaces (`surface` #0A0A0A, `surfaceAlt` #111111). No decorative gradients, no glows, no decorative hue — user directive 2026-08-26 ("all color stripped down"). A few functional scrim/overlay gradients remain (see §3). The deck titles use `AppColors.pastel*`, blended 35% toward white. |
 | 2 | **Minimal.** One idea per screen. Generous empty space, no decorative chrome. |
 | 3 | **Color = meaning only.** The surviving hues are semantic flat tokens: error (`error`), status (`statusOnline`, `statusLive`, `statusRead`, `statusGrey`), currency/rank (`currencyShards`, `discoGold/Silver/Bronze`), VIP (`statusVip`). Never as fills for whole surfaces or default button colors. The three minigame screens named in §3 still use `glowPink` / `discoGold` / `discoViolet` / `mint` as game-surface accents pending cleanup; the deck titles use `AppColors.pastel*`. |
 | 4 | **Type:** Inter for everything functional. Playfair Display bold for display/hero titles via the shared `VDisplayText` widget — rendered **verbatim** (no case transformation; 'samay', 'Crea tu cuenta') in flat white. No italics (2026-08-14). |
@@ -41,13 +41,10 @@ token changes in code, change it here in the same commit.
   build guard** for this — the old `test/meta/conventions_test.dart` guard was
   deleted with the Flutter test trees (directive 2026-08-31). Known raw
   literals outside the token files: the scrim stops in the sanctioned
-  functional gradients of `truth_dare_screen.dart` (`Color(0xFF000000)` /
-  `Color(0xE6000000)` and `Colors.transparent` at lines 106, 116) and the
-  compass dial art in `widgets/compass_dial.dart` and the single-device bottle in `widgets/bottle_board.dart` (glass/metal gradients, lines
-  303-446). `Colors.transparent` / `Colors.white` still appear as semantic
-  clears and marks in `local_lobby_screen.dart` (557, 747, 1029, 1421),
-  `minigame_session_detail_screen.dart` (995, 1000), `bottle_board.dart:170`
-  and `group_theme_colors.dart:9` (`Colors.black` fallback); `app_palette.dart`
+  functional scrims of `local_match_screen.dart` and the header bar.
+  `Colors.transparent` / `Colors.white` still appear as semantic clears and
+  marks in `local_lobby_screen.dart` and `group_theme_colors.dart:9`
+  (`Colors.black` fallback); `app_palette.dart`
   uses `Colors.black`/`Colors.white` only for relative-luminance and contrast
   math (142, 143, 191-193, 249-251). The `Color(0xFF000000 | value)` packing appears
   in `core/theme/app_theme_presets.dart:120` and
@@ -64,16 +61,10 @@ token changes in code, change it here in the same commit.
 - **No gradients as a system.** The monochrome refactor removed the gradient
   system (`app_gradients.dart`); do not recreate it. The sanctioned exceptions
   are the functional scrims — `games_home_screen.dart` (top scrim),
-  `shared/widgets/v_header_bar.dart` (header scrim), `truth_dare_screen.dart`
-  and `finished_leaderboard.dart` — the left-edge dissolve `ShaderMask` in
-  `groups_tab_screen.dart`, and the shader art in `widgets/bottle_board.dart`
-  (the bottle rendering).
-- **Hue on the game surfaces.** `lib/features/minigames/screens/charades_screen.dart`
-  and `lib/features/minigames/screens/local_charades_screen.dart` keep a couple
-  of accent hues (`glowPink` / `mint`, e.g. the urgent-timer ink) as documented
-  exceptions. The compass dial (`widgets/compass_dial.dart`) draws its resting
-  wedge with `discoGold`; everything else on the minigame surfaces is
-  monochrome. These are exceptions, not a licence for new hue usage.
+  `shared/widgets/v_header_bar.dart` (header scrim) and the left-edge dissolve
+  `ShaderMask` in `groups_tab_screen.dart`.
+- **Hue on the game surfaces.** The minigame surfaces are monochrome; the only
+  hues are the `error` semantics below.
 - **Pink is not a general UI color.** Outside those legacy screens, `glowPink`
   appears only through `AppColors.error`/`errorFill` semantics.
 - **Rounded surfaces are scoped to minigame cards.** `lib/features/minigames/
@@ -85,7 +76,7 @@ token changes in code, change it here in the same commit.
   there are pending sessions (user directive 2026-11-19).
   The title is *fitted*, not clipped: its size is solved against the real text
   metrics so one line is preferred, and only names that cannot read well on one
-  line take a second one (`minigamesGameTwoLiesOneTruth`). The button is
+  line take a second one. The button is
   **symbol-only** — a `palette.foreground` circle carrying a play triangle, no
   label; the text `minigamesPlayNow` survives only as its accessibility label. The
   control is positioned by the card itself (bottom-right inset of
@@ -96,9 +87,9 @@ token changes in code, change it here in the same commit.
   is the §2.3 gradient token **blended 35% toward white** (`_DeckTitle.
   tinted`), so the hue survives but the title reads as a tint instead of a
   saturated glyph. The circulating
-  name bands and the nested match bubbles were removed with that directive. The 2 Lies statement cards
-  (`two_lies_screen.dart`) use the same `AppRadius.card` so an input
-  reads as a card; every other surface stays sharp
+  name bands and the nested match bubbles were removed with that directive. The
+  minigame card deck uses `AppRadius.card` so a card reads as a card; every
+  other surface stays sharp
   (`AppRadius.none`) and every other title stays Inter. The deck stays strictly
   monochrome: every card is a `surfaceAlt` fill outlined by a 1px
   `mutedForeground` border. The root is a vertical finger-tracked stack: the
@@ -150,17 +141,14 @@ token changes in code, change it here in the same commit.
   `MinigameHeaderTitle` positions its line 1 with
   `VHeaderMetrics.opticalShiftFor`, so a two-line minigame header sits at the
   exact same glyph position as every plain header.
-- **Header bars always carry `AppSpacing.sm` (8px) above and below.**
-  `VHeaderMetrics.headerOuterPad` is applied *outside* `barHeight`, so the
-  bar's own geometry never changes; call sites that must reserve the header's
-  footprint use `VHeaderMetrics.barOuterHeight`. The OS top safe-area inset is
-  additional, and the per-device `heroTopPad` fallback (16px only when the OS
-  reserves no inset) is unchanged inside the bar. The
-  `VHeaderSliver` keeps the same 8px bands, so fixed bars and scroll headers
-  share one footprint.
-- **Tab-root scroll headers are pinned; their rows become Apple-style glass
-  pills on scroll.** `VHeaderSliver` pins the shared title row (title + actions)
-  at a fixed y; content scrolls beneath it and the actions are never lost.
+- **One header presentation: the fixed pill bar (`VHeaderBar`).** Every screen
+  uses `VHeaderBar`; there is no collapsing or scroll header. Header bars always
+  carry `AppSpacing.sm` (8px) above and below: `VHeaderMetrics.headerOuterPad`
+  is applied *outside* `barHeight`, so the bar's own geometry never changes;
+  call sites that must reserve the header's footprint use
+  `VHeaderMetrics.barOuterHeight`. The OS top safe-area inset is additional, and
+  the per-device `heroTopPad` fallback (16px only when the OS reserves no inset)
+  is unchanged inside the bar.
 - **Headers are transparent; the title and each action float in their own
   glass pill.** `VHeaderTitleRow` has two presentations. **Bare** (rest): the
   glyphs sit directly on the bar over the top scrim. **Pills** (Apple "liquid
@@ -168,16 +156,10 @@ token changes in code, change it here in the same commit.
   `VGlassPill`, a stadium capsule (`BackdropFilter` blur 20, `surface` α0.1
   fill, white α0.15 hairline; `lib/shared/widgets/v_glass_pill.dart`), so each
   blurs only what is directly behind it. (`VPillTabBar` shares the flat-glass
-  *look* — `surface` α0.85 track + white α0.15 hairline — but has no blur.) The bar itself paints nothing but the scrim. In pill mode the title
-  shrinks from the 40px display to `VHeaderMetrics.pillTitleSize` (Playfair 28)
-  and the pill diameter matches `titleRowHeight` (48), so the row never grows.
-  `VHeaderBar` is ALWAYS pills (a fixed bar is permanently docked over its
-  body); `VHeaderSliver` morphs into pills as soon as its list is scrolled and
-  back to the bare large title at the top. The morph is ANIMATED both ways
-  (`_AnimatedPillHeaderRow` watches the `ScrollPosition` and drives an
-  `AnimationController` 0→1 / 1→0 over `SamayDurations.standard`, instant under
-  reduced motion): the title size lerps 40→28, the capsule padding/gaps grow,
-  and each bubble materialises while scaling up. `VGlassPill.reveal` ramps the
+  *look* — `surface` α0.85 track + white α0.15 hairline — but has no blur.)
+  The bar itself paints nothing. The title uses
+  `VHeaderMetrics.pillTitleSize` (Playfair 28) and the pill diameter matches
+  `titleRowHeight` (48), so the row never grows. `VGlassPill.reveal` ramps the
   blur sigma and the fill/border alpha — deliberately NOT an `Opacity` widget,
   because `BackdropFilter` under `Opacity` (or any saveLayer-pushing filter) does
   not blur (flutter#31706); `VGlassPill.scale` is a plain `Transform` of the

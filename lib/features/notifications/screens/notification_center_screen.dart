@@ -22,18 +22,12 @@ import 'package:samay/core/theme/app_palette_context.dart';
 /// (inserted by the push pipeline with the spec copy); unknown types fall back
 /// to the bell.
 ///
-/// Only the kept surfaces have an arm: friends, groups, minigames and the QR
-/// attendance code. Removed feature types (events, chat, rankings, shards,
-/// social) render through the generic bell fallback.
+/// Only the kept surfaces have an arm: friends and moderation. Removed feature
+/// types (events, chat, rankings, shards, social, multi-device minigames) render
+/// through the generic bell fallback.
 IconData notificationIconForType(String type) {
   return switch (type) {
     'friend_request' => Icons.person_add,
-    'qr_active' => Icons.qr_code,
-    'attendance_confirmed' => Icons.check_circle,
-    'minigame_invite' => Icons.sports_esports,
-    // Generic "it's your turn" across every minigame (truth_dare,
-    // compass, two_truths, charades).
-    'minigame_turn' => Icons.sports_esports,
     'poke_received' => Icons.bolt,
     // Server emits a single `feature_request` carrying data.status; the spec
     // split it into approved/rejected.
@@ -118,31 +112,30 @@ class _NotificationCenterScreenState
     final unread = ref.watch(unreadCountProvider);
 
     return Scaffold(
-      // Always-transparent pinned header (shared mechanism); notifications
-      // scroll beneath it.
-      body: RefreshIndicator(
-        onRefresh: () => ref.read(notificationsProvider.notifier).refresh(),
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            VHeaderSliver(
-              title: l10n.notificationsTitle,
-              actions: [
-                if (unread > 0)
-                  TextButton(
-                    onPressed: () =>
-                        ref.read(notificationsProvider.notifier).markAllRead(),
-                    child: Text(l10n.notificationsMarkAllRead),
-                  ),
-              ],
+      // Fixed pill header (the app's only header presentation).
+      body: VHeaderBar(
+        title: l10n.notificationsTitle,
+        actions: [
+          if (unread > 0)
+            TextButton(
+              onPressed: () =>
+                  ref.read(notificationsProvider.notifier).markAllRead(),
+              child: Text(l10n.notificationsMarkAllRead),
             ),
-            ..._contentSlivers(context, ref, l10n, notifications),
-            // Clear the floating shell nav bar so the last row can scroll
-            // above it (nav-bar height + 16).
-            SliverToBoxAdapter(
-              child: SizedBox(height: pageBottomInset(context)),
-            ),
-          ],
+        ],
+        child: RefreshIndicator(
+          onRefresh: () => ref.read(notificationsProvider.notifier).refresh(),
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              ..._contentSlivers(context, ref, l10n, notifications),
+              // Clear the OS home-indicator area so the last row can scroll
+              // above it.
+              SliverToBoxAdapter(
+                child: SizedBox(height: pageBottomInset(context)),
+              ),
+            ],
+          ),
         ),
       ),
     );

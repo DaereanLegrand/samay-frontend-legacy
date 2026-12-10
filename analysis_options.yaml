@@ -16,15 +16,16 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   errors:
     invalid_annotation_target: ignore
-  exclude:
-    - build/**
-    - android/**
-    - ios/**
-    - web/**
-    - windows/**
-    - macos/**
-    - linux/**
-    - .dart_tool/**
+  # Generated and platform shell directories are intentionally not linted.
+  exclude:  # see the per-line notes below
+    - .dart_tool/**   # build cache
+    - build/**        # output
+    - android/**      # platform shell
+    - ios/**          # platform shell
+    - linux/**        # platform shell
+    - macos/**        # platform shell
+    - web/**          # platform shell
+    - windows/**      # platform shell
 
 linter:
   # The lint rules applied to this project can be customized in the

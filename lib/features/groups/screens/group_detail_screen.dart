@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:samay/core/config/feature_flags.dart';
 import 'package:samay/core/design_tokens/app_colors.dart';
 import 'package:samay/core/design_tokens/app_spacing.dart';
 import 'package:samay/core/extensions/error_mapper.dart';
@@ -239,16 +238,17 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen> {
             child: SafeArea(
               bottom: false,
               child: Padding(
-                // Reserve the header's own top gap: some platforms report no
-                // status-bar inset, and without this the overlay hugs the very
-                // top edge and clips the tops of the title glyphs. This mirrors
-                // the spacing every other header keeps.
-                padding: EdgeInsets.fromLTRB(
-                  VHeaderMetrics.titleInset.left,
-                  VHeaderMetrics.heroTopPad(MediaQuery.paddingOf(context).top),
-                  VHeaderMetrics.titleInset.right,
-                  0,
-                ),
+                // Reserve the header's own top gap. Some platforms report no
+                // status-bar inset; without this the overlay hugs the very top
+                // edge and clips the title glyphs. This mirrors the spacing
+                // every other header keeps.
+                padding: EdgeInsets.only(
+                  left: VHeaderMetrics.titleInset.left,
+                  right: VHeaderMetrics.titleInset.right,
+                  top: VHeaderMetrics.heroTopPad(
+                    MediaQuery.paddingOf(context).top,
+                  ),
+                ), // header inset
                 child: VHeaderTitleRow(
                   title: g.name,
                   actions: [_menu(l10n, g)],
@@ -356,10 +356,10 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen> {
     }
   }
 
-  /// The group action row: Miembros · Crear partida, each an icon over its
-  /// label. The top pad keeps it clear of the description.
+  /// The group action row: Miembros. The group minigames action was a
+  /// multi-device entry (group-scoped partidas) and is absent from this build;
+  /// pass-the-phone play is started from the deck, not per group.
   Widget _actionRow(AppLocalizations l10n, AppPalette? palette) {
-    final showGames = ref.isEnabled(AppFeatureFlag.minigames);
     final iconInk = palette?.foreground ?? context.palette.foreground;
     final labelInk = palette?.mutedForeground ?? context.palette.mutedForeground;
     return Padding(
@@ -375,14 +375,6 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen> {
             labelInk: labelInk,
             onTap: () => context.push(RoutePaths.groupMembers(widget.groupId)),
           ),
-          if (showGames)
-            _ActionIcon(
-              icon: Icons.sports_esports_outlined,
-              label: l10n.minigamesNewPartida,
-              ink: iconInk,
-              labelInk: labelInk,
-              onTap: () => context.push(RoutePaths.minigames(widget.groupId)),
-            ),
         ],
       ),
     );
